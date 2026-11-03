@@ -128,3 +128,10 @@ MIT License — free for personal and commercial use.
 - [Google ML Kit](https://developers.google.com/ml-kit) — offline OCR
 - [Syncfusion](https://www.syncfusion.com/) — PDF processing
 - [Hugging Face](https://huggingface.co/) — model hosting
+
+## Project documentation
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security](SECURITY.md)
+- [Changelog](CHANGELOG.md)
