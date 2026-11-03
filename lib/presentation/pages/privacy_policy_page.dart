@@ -83,7 +83,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             title: 'Security',
             body:
                 'Smriti uses Android\'s EncryptedSharedPreferences and AES-GCM encryption to protect sensitive settings. '
-                'Optional biometric authentication (fingerprint / face unlock) can be enabled in Settings to restrict access to the app.\n\n'
+                'An optional PIN lock can be enabled in Settings to restrict access to the app.\n\n'
                 'No network connections are made by the core app. Model downloads (when you choose to download AI models) connect only to Hugging Face Hub using HTTPS.',
           ),
 
@@ -105,8 +105,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 'Smriti requests the following Android permissions:\n\n'
                 '• Camera — to capture document photos for OCR\n'
                 '• Storage (READ) — to open documents from your files\n'
-                '• Internet — only for model downloads (optional)\n'
-                '• Biometric — to enable fingerprint/face unlock (optional)\n\n'
+                '• Internet — only for model downloads (optional)\n\n'
                 'All permissions are requested only when needed and can be revoked in your device settings.',
           ),
 

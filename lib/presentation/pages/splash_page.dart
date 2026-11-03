@@ -20,9 +20,9 @@ class _SplashPageState extends State<SplashPage> {
   String _status = 'Initializing...';
   bool _hasError = false;
   List<Map<String, dynamic>> _failedSteps = [];
-  bool _needsAuth = false;
-  bool _authFailed = false;
+  bool _needsPinAuth = false;
 
+  final _pinController = TextEditingController();
   StreamSubscription<double>? _progressSub;
 
   @override
@@ -30,9 +30,6 @@ class _SplashPageState extends State<SplashPage> {
     super.initState();
     _initializeApp();
   }
-
-  bool _needsPinAuth = false;
-  final _pinController = TextEditingController();
 
   @override
   void dispose() {
@@ -64,21 +61,9 @@ class _SplashPageState extends State<SplashPage> {
       await Future.delayed(const Duration(seconds: 1));
     }
 
-    final appLockEnabled = await SecureStorageService.isAppLockEnabled();
     final hasPin = await SecureStorageService.hasAppPin();
 
-    if (appLockEnabled && mounted) {
-      setState(() => _needsAuth = true);
-      final authed = await SecureStorageService.authenticateWithBiometrics(
-        reason: 'Authenticate to unlock Smriti',
-      );
-      if (authed && mounted) { _navigateHome(); return; }
-      if (hasPin && mounted) {
-        setState(() => _needsPinAuth = true);
-        return;
-      }
-      if (!hasPin && mounted) await _runBiometricAuth();
-    } else if (hasPin && mounted) {
+    if (hasPin && mounted) {
       setState(() => _needsPinAuth = true);
     } else {
       _navigateHome();
@@ -95,22 +80,6 @@ class _SplashPageState extends State<SplashPage> {
         );
       }
     });
-  }
-
-  Future<void> _runBiometricAuth() async {
-    final authenticated = await SecureStorageService.authenticateWithBiometrics(
-      reason: 'Authenticate to unlock Smriti',
-    );
-
-    if (!mounted) return;
-
-    if (authenticated) {
-      _navigateHome();
-    } else {
-      setState(() => _authFailed = true);
-      await Future.delayed(const Duration(seconds: 1));
-      if (mounted) await _runBiometricAuth();
-    }
   }
 
   void _navigateHome() {
@@ -151,7 +120,7 @@ class _SplashPageState extends State<SplashPage> {
               children: [
                 const Spacer(),
 
-                AnimatedLogo(size: 120, animate: !_hasError && !_needsAuth),
+                AnimatedLogo(size: 120, animate: !_hasError && !_needsPinAuth),
                 const SizedBox(height: 32),
 
                 Text(
@@ -192,28 +161,6 @@ class _SplashPageState extends State<SplashPage> {
                   ),
                   const SizedBox(height: 12),
                   FilledButton(onPressed: _verifyPin, child: const Text('Unlock')),
-                ] else if (_needsAuth) ...[
-                  Icon(
-                    Icons.fingerprint,
-                    size: 64,
-                    color: _authFailed ? Colors.red : colorScheme.primary,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _authFailed
-                        ? 'Authentication failed. Retrying...'
-                        : 'Tap to authenticate',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w500,
-                      color: _authFailed ? Colors.red : colorScheme.onSurface,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  OutlinedButton.icon(
-                    onPressed: _runBiometricAuth,
-                    icon: const Icon(Icons.lock_open),
-                    label: const Text('Retry Authentication'),
-                  ),
                 ] else if (!_hasError) ...[
                   LinearProgressIndicator(
                     value: _progress,

@@ -85,12 +85,12 @@ class ModelManager {
   static final List<ModelInfo> availableModels = [
     const ModelInfo(
       id: 'gemma-2b-q4',
-      name: 'Gemma 2B (Q4)',
+      name: 'Gemma 2 2B (Q4)',
       description:
-          'Google Gemma 2B quantized to 4-bit. Best accuracy for most queries. Requires ≥6 GB RAM.',
-      sizeBytes: 1370000000,
+          'Google Gemma 2 2B quantized to 4-bit. Best accuracy for most queries. Requires ≥6 GB RAM.',
+      sizeBytes: 1300000000,
       downloadUrl:
-          'https://huggingface.co/lmstudio-community/gemma-2b-GGUF/resolve/main/gemma-2b-Q4_K_M.gguf',
+          'https://huggingface.co/QuantFactory/gemma-2-2b-it-GGUF/resolve/main/gemma-2-2b-it.Q4_K_M.gguf',
       checksum: 'sha256_placeholder',
       isDefault: true,
       minRamMB: 6144,

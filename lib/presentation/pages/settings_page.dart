@@ -31,7 +31,6 @@ class _SettingsPageState extends State<SettingsPage> {
   String _storageUsed = '—';
   bool _loadingSettings = true;
   ThemeMode _themeMode = ThemeMode.system;
-  bool _appLockEnabled = false;
 
   final _openaiController = TextEditingController();
   final _anthropicController = TextEditingController();
@@ -59,14 +58,12 @@ class _SettingsPageState extends State<SettingsPage> {
         SecureStorageService.getOpenAIKey(),
         SecureStorageService.getAnthropicKey(),
         SecureStorageService.getGoogleKey(),
-        SecureStorageService.isAppLockEnabled(),
       ]);
 
-      final activeProvider = secureResults[0] as String;
-      final openaiKey = secureResults[1] as String?;
-      final anthropicKey = secureResults[2] as String?;
-      final googleKey = secureResults[3] as String?;
-      final appLockEnabled = secureResults[4] as bool;
+      final activeProvider = secureResults[0] as String? ?? 'local';
+      final openaiKey = secureResults[1];
+      final anthropicKey = secureResults[2];
+      final googleKey = secureResults[3];
 
       if (openaiKey != null) _openaiController.text = openaiKey;
       if (anthropicKey != null) _anthropicController.text = anthropicKey;
@@ -102,7 +99,6 @@ class _SettingsPageState extends State<SettingsPage> {
               : themeModeStr == 'dark'
                   ? ThemeMode.dark
                   : ThemeMode.system;
-          _appLockEnabled = appLockEnabled;
           _loadingSettings = false;
         });
       }
@@ -149,26 +145,6 @@ class _SettingsPageState extends State<SettingsPage> {
     if (mounted) {
       context.findAncestorStateOfType<SmritiAppState>()?.setThemeMode(mode);
     }
-  }
-
-  Future<void> _toggleAppLock(bool enabled) async {
-    if (enabled) {
-      final canAuth = await SecureStorageService.canAuthenticateWithBiometrics();
-      if (!canAuth) {
-        _snack('Biometric authentication is not available on this device');
-        return;
-      }
-      final authenticated = await SecureStorageService.authenticateWithBiometrics(
-        reason: 'Enable app lock',
-      );
-      if (!authenticated) {
-        _snack('Authentication failed. App lock not enabled.');
-        return;
-      }
-    }
-    await SecureStorageService.setAppLockEnabled(enabled);
-    setState(() => _appLockEnabled = enabled);
-    _snack(enabled ? 'App lock enabled' : 'App lock disabled');
   }
 
   Future<void> _showPinDialog() async {
@@ -342,13 +318,6 @@ class _SettingsPageState extends State<SettingsPage> {
                   ),
 
                   _sectionHeader('Security'),
-                  SwitchListTile(
-                    secondary: const Icon(Icons.fingerprint),
-                    title: const Text('Biometric Lock'),
-                    subtitle: const Text('Require fingerprint/face to unlock'),
-                    value: _appLockEnabled,
-                    onChanged: _toggleAppLock,
-                  ),
                   ListTile(
                     leading: const Icon(Icons.pin_outlined),
                     title: const Text('PIN Lock'),

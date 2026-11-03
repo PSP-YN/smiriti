@@ -3,9 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:local_auth/local_auth.dart';
 
-/// Secure storage service for non-biometric data.
 class SecureStorageService {
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(
@@ -19,14 +17,11 @@ class SecureStorageService {
     ),
   );
 
-  static final LocalAuthentication _localAuth = LocalAuthentication();
-
   static const _encryptionKeyKey = 'smriti_enc_key_v2';
   static const _openaiKeyKey = 'smriti_openai_key';
   static const _anthropicKeyKey = 'smriti_anthropic_key';
   static const _googleKeyKey = 'smriti_google_key';
   static const _activeProviderKey = 'smriti_active_provider';
-  static const _appLockEnabledKey = 'smriti_app_lock';
   static const _appPinKey = 'smriti_app_pin';
 
   static Future<void> initialize() async {
@@ -63,42 +58,6 @@ class SecureStorageService {
       _storage.write(key: _activeProviderKey, value: provider);
   static Future<String> getActiveProvider() async =>
       (await _storage.read(key: _activeProviderKey)) ?? 'local';
-
-  static Future<void> setAppLockEnabled(bool enabled) async {
-    await _storage.write(key: _appLockEnabledKey, value: enabled.toString());
-  }
-
-  static Future<bool> isAppLockEnabled() async {
-    final val = await _storage.read(key: _appLockEnabledKey);
-    return val == 'true';
-  }
-
-  static Future<bool> canAuthenticateWithBiometrics() async {
-    try {
-      return await _localAuth.canCheckBiometrics ||
-             await _localAuth.isDeviceSupported();
-    } catch (_) {
-      return false;
-    }
-  }
-
-  static Future<bool> isBiometricEnabled() async {
-    return await isAppLockEnabled() && await canAuthenticateWithBiometrics();
-  }
-
-  static Future<bool> authenticateWithBiometrics({String reason = ''}) async {
-    try {
-      return await _localAuth.authenticate(
-        localizedReason: reason.isNotEmpty ? reason : 'Authenticate to unlock Smriti',
-        options: const AuthenticationOptions(
-          biometricOnly: true,
-          stickyAuth: true,
-        ),
-      );
-    } catch (_) {
-      return false;
-    }
-  }
 
   static Future<void> setAppPin(String pin) async {
     final bytes = _secureRandomBytes(32);

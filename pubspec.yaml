@@ -39,7 +39,6 @@ dependencies:
   encrypt: ^5.0.3
   uuid: ^4.3.3
   share_plus: ^10.0.0
-  local_auth: ^2.3.0
 
   # Network and I/O
   ffi: ^2.1.0
