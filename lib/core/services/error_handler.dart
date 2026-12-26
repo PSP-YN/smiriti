@@ -17,7 +17,8 @@ class AppException implements Exception {
 }
 
 class ErrorHandler {
-  static void handleError(Object error, StackTrace stackTrace, {String? context}) {
+  static void handleError(Object error, StackTrace stackTrace,
+      {String? context}) {
     debugPrint('═══ Error in $context ═══');
     debugPrint('Error: $error');
     debugPrint('Stack trace:\n$stackTrace');

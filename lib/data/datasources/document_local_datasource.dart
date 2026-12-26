@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
+import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/services/audio_transcription_service.dart';
@@ -15,11 +17,14 @@ abstract class DocumentLocalDataSource {
   Future<Document?> getDocumentById(String id);
   Future<Document> saveDocument(File file);
   Future<void> deleteDocument(String id);
-  Future<void> saveDocumentChunks(String documentId, List<DocumentChunk> chunks);
+  Future<void> saveDocumentChunks(
+      String documentId, List<DocumentChunk> chunks);
   Future<List<DocumentChunk>> getDocumentChunks(String documentId);
 }
 
 class DocumentLocalDataSourceImpl implements DocumentLocalDataSource {
+  static const _uuid = Uuid();
+
   DocumentLocalDataSourceImpl();
 
   @override
@@ -53,11 +58,12 @@ class DocumentLocalDataSourceImpl implements DocumentLocalDataSource {
     final docsDir = Directory('${appDir.path}/documents');
     if (!await docsDir.exists()) await docsDir.create(recursive: true);
 
-    final origName = file.path.split('/').last;
-    final extension = origName.contains('.')
-        ? origName.split('.').last.toLowerCase()
-        : 'bin';
-    final id = DateTime.now().millisecondsSinceEpoch.toString();
+    final origName = file.uri.pathSegments.isNotEmpty
+        ? file.uri.pathSegments.last
+        : file.path.split(Platform.pathSeparator).last;
+    final extension =
+        origName.contains('.') ? origName.split('.').last.toLowerCase() : 'bin';
+    final id = _uuid.v4();
     final destPath = '${docsDir.path}/${id}_$origName';
 
     await file.copy(destPath);
@@ -129,38 +135,41 @@ class DocumentLocalDataSourceImpl implements DocumentLocalDataSource {
   @override
   Future<List<DocumentChunk>> getDocumentChunks(String documentId) async {
     final obChunks = ObjectBoxStore.getChunksForDocument(documentId);
-    return obChunks.map((c) => DocumentChunk(
-      id: c.id.toString(),
-      documentId: c.documentId,
-      content: c.content,
-      pageNumber: c.pageNumber,
-      position: c.position,
-      embedding: c.embeddingFloats,
-      createdAt: DateTime.parse(c.createdAt),
-    )).toList();
+    return obChunks
+        .map((c) => DocumentChunk(
+              id: c.id.toString(),
+              documentId: c.documentId,
+              content: c.content,
+              pageNumber: c.pageNumber,
+              position: c.position,
+              embedding: c.embeddingFloats,
+              createdAt: DateTime.parse(c.createdAt),
+            ))
+        .toList();
   }
 
   Future<List<String>> _extractPdf(String path) async {
+    PdfDocument? document;
     try {
       final bytes = await File(path).readAsBytes();
-      final content = String.fromCharCodes(bytes);
+      document = PdfDocument(inputBytes: bytes);
+      final extractor = PdfTextExtractor(document);
       final pages = <String>[];
-      final pageMatches = RegExp(r'\((.*?)\)\s*Tj', dotAll: true).allMatches(content);
-      final buffer = StringBuffer();
-      for (final m in pageMatches) {
-        final text = m.group(1)!.trim();
-        if (text.isNotEmpty) {
-          buffer.write('$text ');
-        }
+
+      for (var i = 0; i < document.pages.count; i++) {
+        final text =
+            extractor.extractText(startPageIndex: i, endPageIndex: i).trim();
+        pages.add(text);
       }
-      if (buffer.isNotEmpty) {
-        pages.add(buffer.toString().trim());
-      } else {
-        pages.add('[PDF - text extraction limited]');
+
+      if (pages.isEmpty || pages.every((p) => p.isEmpty)) {
+        return ['[PDF contains no selectable text — try image OCR]'];
       }
       return pages;
     } catch (e) {
       return ['[PDF extraction error: $e]'];
+    } finally {
+      document?.dispose();
     }
   }
 
@@ -177,7 +186,9 @@ class DocumentLocalDataSourceImpl implements DocumentLocalDataSource {
     try {
       await OCRService.initialize();
       final result = await OCRService.processImage(path, preprocess: true);
-      return result.hasContent ? [result.text] : ['[No text detected in image]'];
+      return result.hasContent
+          ? [result.text]
+          : ['[No text detected in image]'];
     } catch (e) {
       return ['[OCR error: $e]'];
     }

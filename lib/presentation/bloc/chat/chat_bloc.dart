@@ -62,7 +62,8 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     try {
       final result = await RAGOrchestrator.generateAnswer(
         event.query,
-        documentIds: event.documentIds?.isEmpty == true ? null : event.documentIds,
+        documentIds:
+            event.documentIds?.isEmpty == true ? null : event.documentIds,
       );
 
       final botMsg = ChatMessageData(
@@ -104,7 +105,8 @@ class ChatBloc extends Bloc<ChatEvent, ChatState> {
     }
   }
 
-  void _saveMessage(String text, bool isUser, String? sourcesJson, double? confidence) {
+  void _saveMessage(
+      String text, bool isUser, String? sourcesJson, double? confidence) {
     ObjectBoxStore.insertChatMessage(ObjectBoxChatMessage(
       sessionId: _sessionId,
       message: text,

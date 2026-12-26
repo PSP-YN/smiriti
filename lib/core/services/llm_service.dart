@@ -75,7 +75,8 @@ class LLMService {
     if (Platform.isLinux) return DynamicLibrary.open('libllama.so');
     if (Platform.isMacOS) return DynamicLibrary.open('libllama.dylib');
     if (Platform.isWindows) return DynamicLibrary.open('llama.dll');
-    throw UnsupportedError('Platform not supported: ${Platform.operatingSystem}');
+    throw UnsupportedError(
+        'Platform not supported: ${Platform.operatingSystem}');
   }
 
   static Future<void> _initContext(String modelPath) async {
@@ -114,7 +115,8 @@ class LLMService {
       try {
         await initialize();
       } catch (e) {
-        throw StateError('Local LLM not initialized and failed to auto-initialize: $e');
+        throw StateError(
+            'Local LLM not initialized and failed to auto-initialize: $e');
       }
     }
 
@@ -227,9 +229,6 @@ class LLMService {
     }
     _isInitialized = false;
     _isGenerating = false;
-    if (!_tokenStreamController.isClosed) {
-      _tokenStreamController.close();
-    }
   }
 
   // ── Model info ────────────────────────────────────────────────────────────

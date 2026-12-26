@@ -4,7 +4,7 @@ import 'package:smriti/core/services/error_handler.dart';
 void main() {
   group('AppException', () {
     test('creates exception with context and original error', () {
-      final original = FormatException('invalid input');
+      const original = FormatException('invalid input');
       final exc = AppException(
         'Something went wrong',
         context: 'Parsing',
@@ -32,7 +32,7 @@ void main() {
 
   group('ErrorHandler', () {
     test('userFacingMessage returns AppException message', () {
-      final exc = AppException('Custom error message');
+      const exc = AppException('Custom error message');
       expect(ErrorHandler.userFacingMessage(exc), 'Custom error message');
     });
 

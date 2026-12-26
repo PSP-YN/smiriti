@@ -38,7 +38,8 @@ class ObjectBoxStore {
   }
 
   static Box<ObjectBoxDocument> get documentBox {
-    if (_documentBox == null) throw StateError('ObjectBoxStore not initialized.');
+    if (_documentBox == null)
+      throw StateError('ObjectBoxStore not initialized.');
     return _documentBox!;
   }
 
@@ -53,12 +54,14 @@ class ObjectBoxStore {
   }
 
   static Box<ObjectBoxChatMessage> get chatMessageBox {
-    if (_chatMessageBox == null) throw StateError('ObjectBoxStore not initialized.');
+    if (_chatMessageBox == null)
+      throw StateError('ObjectBoxStore not initialized.');
     return _chatMessageBox!;
   }
 
   static Box<ObjectBoxNotebook> get notebookBox {
-    if (_notebookBox == null) throw StateError('ObjectBoxStore not initialized.');
+    if (_notebookBox == null)
+      throw StateError('ObjectBoxStore not initialized.');
     return _notebookBox!;
   }
 
@@ -83,9 +86,11 @@ class ObjectBoxStore {
   static int insertDocument(ObjectBoxDocument doc) => documentBox.put(doc);
 
   static ObjectBoxDocument? getDocument(String documentId) {
-    final query = documentBox.query(
-      ObjectBoxDocument_.documentId.equals(documentId),
-    ).build();
+    final query = documentBox
+        .query(
+          ObjectBoxDocument_.documentId.equals(documentId),
+        )
+        .build();
     final result = query.findFirst();
     query.close();
     return result;
@@ -93,9 +98,11 @@ class ObjectBoxStore {
 
   static List<ObjectBoxDocument> getAllDocuments({String? search}) {
     if (search != null && search.isNotEmpty) {
-      final query = documentBox.query(
-        ObjectBoxDocument_.name.contains(search, caseSensitive: false),
-      ).build();
+      final query = documentBox
+          .query(
+            ObjectBoxDocument_.name.contains(search, caseSensitive: false),
+          )
+          .build();
       final results = query.find();
       query.close();
       return results;
@@ -116,24 +123,30 @@ class ObjectBoxStore {
       chunkBox.putMany(chunks);
 
   static void deleteChunksForDocument(String documentId) {
-    final query = chunkBox.query(
-      ObjectBoxChunk_.documentId.equals(documentId),
-    ).build();
+    final query = chunkBox
+        .query(
+          ObjectBoxChunk_.documentId.equals(documentId),
+        )
+        .build();
     final toDelete = query.find().map((c) => c.id).toList();
     query.close();
     chunkBox.removeMany(toDelete);
   }
 
   static List<ObjectBoxChunk> getChunksForDocument(String documentId) {
-      final query = chunkBox.query(
-        ObjectBoxChunk_.documentId.equals(documentId),
-      ).order(ObjectBoxChunk_.position).build();
+    final query = chunkBox
+        .query(
+          ObjectBoxChunk_.documentId.equals(documentId),
+        )
+        .order(ObjectBoxChunk_.position)
+        .build();
     final results = query.find();
     query.close();
     return results;
   }
 
-  static List<ObjectBoxChunk> getAllChunksWithEmbeddings({String? documentId, int? limit}) {
+  static List<ObjectBoxChunk> getAllChunksWithEmbeddings(
+      {String? documentId, int? limit}) {
     var condition = ObjectBoxChunk_.embedding.notNull();
     if (documentId != null) {
       condition = condition & ObjectBoxChunk_.documentId.equals(documentId);
@@ -155,10 +168,12 @@ class ObjectBoxStore {
 
   static List<ObjectBoxNote> getAllNotes({String? search}) {
     if (search != null && search.isNotEmpty) {
-      final query = noteBox.query(
-        ObjectBoxNote_.title.contains(search, caseSensitive: false) |
-        ObjectBoxNote_.content.contains(search, caseSensitive: false),
-      ).build();
+      final query = noteBox
+          .query(
+            ObjectBoxNote_.title.contains(search, caseSensitive: false) |
+                ObjectBoxNote_.content.contains(search, caseSensitive: false),
+          )
+          .build();
       final results = query.find();
       query.close();
       return results;
@@ -179,7 +194,8 @@ class ObjectBoxStore {
     return noteBox.remove(note.id);
   }
 
-  static void updateNote(String noteId, String title, String content, {String? notebookId}) {
+  static void updateNote(String noteId, String title, String content,
+      {String? notebookId}) {
     final note = getNoteById(noteId);
     if (note == null) return;
     note.title = title;
@@ -191,30 +207,38 @@ class ObjectBoxStore {
 
   // ── Chat Messages ─────────────────────────────────────────────────────────
 
-  static int insertChatMessage(ObjectBoxChatMessage msg) => chatMessageBox.put(msg);
+  static int insertChatMessage(ObjectBoxChatMessage msg) =>
+      chatMessageBox.put(msg);
 
   static List<ObjectBoxChatMessage> getAllChatMessages(String sessionId) {
-    final query = chatMessageBox.query(
-      ObjectBoxChatMessage_.sessionId.equals(sessionId),
-    ).order(ObjectBoxChatMessage_.id).build();
+    final query = chatMessageBox
+        .query(
+          ObjectBoxChatMessage_.sessionId.equals(sessionId),
+        )
+        .order(ObjectBoxChatMessage_.id)
+        .build();
     final results = query.find();
     query.close();
     return results;
   }
 
   static void clearChatSession(String sessionId) {
-    final query = chatMessageBox.query(
-      ObjectBoxChatMessage_.sessionId.equals(sessionId),
-    ).build();
+    final query = chatMessageBox
+        .query(
+          ObjectBoxChatMessage_.sessionId.equals(sessionId),
+        )
+        .build();
     final ids = query.find().map((m) => m.id).toList();
     query.close();
     chatMessageBox.removeMany(ids);
   }
 
   static List<ObjectBoxNote> getAllNotebookNotes(String notebookId) {
-    final query = noteBox.query(
-      ObjectBoxNote_.notebookId.equals(notebookId),
-    ).build();
+    final query = noteBox
+        .query(
+          ObjectBoxNote_.notebookId.equals(notebookId),
+        )
+        .build();
     final results = query.find();
     query.close();
     return results;
@@ -222,14 +246,17 @@ class ObjectBoxStore {
 
   // ── Notebooks ─────────────────────────────────────────────────────────────
 
-  static int insertNotebook(ObjectBoxNotebook notebook) => notebookBox.put(notebook);
+  static int insertNotebook(ObjectBoxNotebook notebook) =>
+      notebookBox.put(notebook);
 
   static List<ObjectBoxNotebook> getAllNotebooks() => notebookBox.getAll();
 
   static ObjectBoxNotebook? getNotebook(String notebookId) {
-    final query = notebookBox.query(
-      ObjectBoxNotebook_.notebookId.equals(notebookId),
-    ).build();
+    final query = notebookBox
+        .query(
+          ObjectBoxNotebook_.notebookId.equals(notebookId),
+        )
+        .build();
     final result = query.findFirst();
     query.close();
     return result;

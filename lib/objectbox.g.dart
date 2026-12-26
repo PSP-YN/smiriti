@@ -25,44 +25,44 @@ export 'package:objectbox/objectbox.dart'; // so that callers only have to impor
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
-      id: const obx_int.IdUid(1, 70095912219849092),
+      id: const obx_int.IdUid(1, 5808944687100275866),
       name: 'ObjectBoxChatMessage',
-      lastPropertyId: const obx_int.IdUid(7, 6093146786832257992),
+      lastPropertyId: const obx_int.IdUid(7, 2060951303271792464),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(1, 5346717029957293011),
+            id: const obx_int.IdUid(1, 1742415765071977135),
             name: 'id',
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 1965734523196384118),
+            id: const obx_int.IdUid(2, 2080469206141185103),
             name: 'sessionId',
             type: 9,
             flags: 2048,
-            indexId: const obx_int.IdUid(1, 9068471583488060269)),
+            indexId: const obx_int.IdUid(1, 7421662178263247039)),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(3, 5560146610673051466),
+            id: const obx_int.IdUid(3, 566093789547947393),
             name: 'message',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 818321753896265822),
+            id: const obx_int.IdUid(4, 8035963099541138361),
             name: 'isUser',
             type: 1,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 2803501313511912332),
+            id: const obx_int.IdUid(5, 6267869260913685138),
             name: 'createdAt',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 6170705226249217933),
+            id: const obx_int.IdUid(6, 560137582221843347),
             name: 'sourcesJson',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(7, 6093146786832257992),
+            id: const obx_int.IdUid(7, 2060951303271792464),
             name: 'confidence',
             type: 8,
             flags: 0)
@@ -70,104 +70,99 @@ final _entities = <obx_int.ModelEntity>[
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
   obx_int.ModelEntity(
-      id: const obx_int.IdUid(2, 4796042999216434710),
+      id: const obx_int.IdUid(2, 314919805663132862),
       name: 'ObjectBoxChunk',
-      lastPropertyId: const obx_int.IdUid(8, 9121788393007115759),
+      lastPropertyId: const obx_int.IdUid(7, 1841274335115614134),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(1, 4307113531567201693),
+            id: const obx_int.IdUid(1, 7959193081403921077),
             name: 'id',
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 1774447171834683449),
+            id: const obx_int.IdUid(2, 2171302707474414417),
             name: 'documentId',
             type: 9,
             flags: 2048,
-            indexId: const obx_int.IdUid(2, 6687821231403540417)),
+            indexId: const obx_int.IdUid(2, 1834649314042636358)),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(3, 8297291578769547082),
+            id: const obx_int.IdUid(3, 245670336267320117),
             name: 'content',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 8434153329814476627),
+            id: const obx_int.IdUid(4, 6887925318991310869),
             name: 'pageNumber',
             type: 6,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 7842181079355753024),
+            id: const obx_int.IdUid(5, 5255339382402397870),
             name: 'position',
             type: 6,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 7202735217592393453),
+            id: const obx_int.IdUid(6, 6289802458628769252),
             name: 'embedding',
             type: 23,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(7, 8529600925162216924),
+            id: const obx_int.IdUid(7, 1841274335115614134),
             name: 'createdAt',
             type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(8, 9121788393007115759),
-            name: 'embeddingFloats',
-            type: 29,
             flags: 0)
       ],
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
   obx_int.ModelEntity(
-      id: const obx_int.IdUid(3, 5330809989755394351),
+      id: const obx_int.IdUid(3, 2044067911471768691),
       name: 'ObjectBoxDocument',
-      lastPropertyId: const obx_int.IdUid(9, 4043302295713942750),
+      lastPropertyId: const obx_int.IdUid(9, 1589111383795265716),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(1, 3811255988186749926),
+            id: const obx_int.IdUid(1, 6637062660060465937),
             name: 'id',
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 6521089612894478879),
+            id: const obx_int.IdUid(2, 1277314502393024145),
             name: 'documentId',
             type: 9,
             flags: 2080,
-            indexId: const obx_int.IdUid(3, 4197572228611052261)),
+            indexId: const obx_int.IdUid(3, 4173026020898311793)),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(3, 3176713901964846548),
+            id: const obx_int.IdUid(3, 3865419821586402820),
             name: 'name',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 1658903238872802620),
+            id: const obx_int.IdUid(4, 4728308141004678759),
             name: 'path',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 4037048565733709517),
+            id: const obx_int.IdUid(5, 4587256392988788989),
             name: 'type',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 8180085581317642945),
+            id: const obx_int.IdUid(6, 8436072665711080517),
             name: 'createdAt',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(7, 8945226198595954440),
+            id: const obx_int.IdUid(7, 596243665578834251),
             name: 'pageCount',
             type: 6,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(8, 8165363350766095828),
+            id: const obx_int.IdUid(8, 3671316916943256991),
             name: 'thumbnailPath',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(9, 4043302295713942750),
+            id: const obx_int.IdUid(9, 1589111383795265716),
             name: 'notebookId',
             type: 9,
             flags: 0)
@@ -175,44 +170,44 @@ final _entities = <obx_int.ModelEntity>[
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
   obx_int.ModelEntity(
-      id: const obx_int.IdUid(4, 4252879101888351892),
+      id: const obx_int.IdUid(4, 3026880890336665476),
       name: 'ObjectBoxNote',
-      lastPropertyId: const obx_int.IdUid(7, 7611451638583772033),
+      lastPropertyId: const obx_int.IdUid(7, 2737673677866219329),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(1, 9163981027641885986),
+            id: const obx_int.IdUid(1, 7944564267916203879),
             name: 'id',
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 4150022998850826023),
+            id: const obx_int.IdUid(2, 3340965014630959800),
             name: 'noteId',
             type: 9,
             flags: 2080,
-            indexId: const obx_int.IdUid(4, 1487626603794264060)),
+            indexId: const obx_int.IdUid(4, 1569798923422514083)),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(3, 6451756692923894220),
+            id: const obx_int.IdUid(3, 743153719509722223),
             name: 'title',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 3832096583350316204),
+            id: const obx_int.IdUid(4, 1771141973651725405),
             name: 'content',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 8297876183018602166),
+            id: const obx_int.IdUid(5, 5380526283203358207),
             name: 'createdAt',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 1333399944421522239),
+            id: const obx_int.IdUid(6, 6910121036767615340),
             name: 'updatedAt',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(7, 7611451638583772033),
+            id: const obx_int.IdUid(7, 2737673677866219329),
             name: 'notebookId',
             type: 9,
             flags: 0)
@@ -220,34 +215,34 @@ final _entities = <obx_int.ModelEntity>[
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[]),
   obx_int.ModelEntity(
-      id: const obx_int.IdUid(5, 9086876459550883693),
+      id: const obx_int.IdUid(5, 182705758668381026),
       name: 'ObjectBoxNotebook',
-      lastPropertyId: const obx_int.IdUid(5, 2729481667307228356),
+      lastPropertyId: const obx_int.IdUid(5, 5207996706917951518),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(1, 7278731792085442890),
+            id: const obx_int.IdUid(1, 7341392521684645752),
             name: 'id',
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 6623244921349918242),
+            id: const obx_int.IdUid(2, 3467497068116853675),
             name: 'notebookId',
             type: 9,
             flags: 2080,
-            indexId: const obx_int.IdUid(5, 4251581811241878659)),
+            indexId: const obx_int.IdUid(5, 6542663456442204027)),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(3, 4730773956970474990),
+            id: const obx_int.IdUid(3, 6707751619356145414),
             name: 'name',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 4057729883797477419),
+            id: const obx_int.IdUid(4, 1513917053103876731),
             name: 'description',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 2729481667307228356),
+            id: const obx_int.IdUid(5, 5207996706917951518),
             name: 'createdAt',
             type: 9,
             flags: 0)
@@ -291,8 +286,8 @@ Future<obx.Store> openStore(
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
-      lastEntityId: const obx_int.IdUid(5, 9086876459550883693),
-      lastIndexId: const obx_int.IdUid(5, 4251581811241878659),
+      lastEntityId: const obx_int.IdUid(5, 182705758668381026),
+      lastIndexId: const obx_int.IdUid(5, 6542663456442204027),
       lastRelationId: const obx_int.IdUid(0, 0),
       lastSequenceId: const obx_int.IdUid(0, 0),
       retiredEntityUids: const [],
@@ -372,10 +367,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
               ? null
               : fbb.writeListInt8(object.embedding!);
           final createdAtOffset = fbb.writeString(object.createdAt);
-          final embeddingFloatsOffset = object.embeddingFloats == null
-              ? null
-              : fbb.writeListFloat64(object.embeddingFloats!);
-          fbb.startTable(9);
+          fbb.startTable(8);
           fbb.addInt64(0, object.id);
           fbb.addOffset(1, documentIdOffset);
           fbb.addOffset(2, contentOffset);
@@ -383,7 +375,6 @@ obx_int.ModelDefinition getObjectBoxModel() {
           fbb.addInt64(4, object.position);
           fbb.addOffset(5, embeddingOffset);
           fbb.addOffset(6, createdAtOffset);
-          fbb.addOffset(7, embeddingFloatsOffset);
           fbb.finish(fbb.endTable());
           return object.id;
         },
@@ -410,10 +401,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
               position: positionParam,
               embedding: embeddingParam,
               createdAt: createdAtParam)
-            ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0)
-            ..embeddingFloats =
-                const fb.ListReader<double>(fb.Float64Reader(), lazy: false)
-                    .vTableGetNullable(buffer, rootOffset, 18);
+            ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
 
           return object;
         }),
@@ -645,10 +633,6 @@ class ObjectBoxChunk_ {
   /// see [ObjectBoxChunk.createdAt]
   static final createdAt =
       obx.QueryStringProperty<ObjectBoxChunk>(_entities[1].properties[6]);
-
-  /// see [ObjectBoxChunk.embeddingFloats]
-  static final embeddingFloats =
-      obx.QueryDoubleVectorProperty<ObjectBoxChunk>(_entities[1].properties[7]);
 }
 
 /// [ObjectBoxDocument] entity fields to define ObjectBox queries.

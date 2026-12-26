@@ -5,11 +5,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
 
-import '../../core/services/ocr_service.dart';
 import '../../data/datasources/document_local_datasource.dart';
-import '../../data/models/objectbox_document.dart';
 import '../../data/models/objectbox_note.dart';
 import '../../data/objectbox_store.dart';
+import '../../domain/services/rag_orchestrator.dart';
 
 class ImageCapturePage extends StatefulWidget {
   const ImageCapturePage({super.key});
@@ -29,10 +28,10 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
     if (files.isNotEmpty) {
       setState(() {
         _selectedFiles.addAll(files.map((f) => PlatformFile(
-          name: f.name,
-          path: f.path,
-          size: 0,
-        )));
+              name: f.name,
+              path: f.path,
+              size: 0,
+            )));
       });
     }
   }
@@ -53,7 +52,7 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
   Future<void> _pickDocuments() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['pdf', 'txt', 'md', 'doc', 'docx'],
+      allowedExtensions: ['pdf', 'txt', 'md'],
       allowMultiple: true,
     );
     if (result != null && result.files.isNotEmpty) {
@@ -67,7 +66,8 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
 
   String _fileIcon(PlatformFile file) {
     final ext = p.extension(file.name).toLowerCase();
-    if (['.jpg', '.jpeg', '.png', '.gif', '.webp'].contains(ext)) return 'image';
+    if (['.jpg', '.jpeg', '.png', '.gif', '.webp'].contains(ext))
+      return 'image';
     if (ext == '.pdf') return 'pdf';
     if (['.txt', '.md'].contains(ext)) return 'text';
     if (['.doc', '.docx'].contains(ext)) return 'doc';
@@ -86,45 +86,44 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
     final datasource = DocumentLocalDataSourceImpl();
 
     for (final file in _selectedFiles) {
-      setState(() {
-        _processingStatus = 'Processing ${processed + 1} of ${_selectedFiles.length}...';
-      });
+      if (mounted) {
+        setState(() {
+          _processingStatus =
+              'Processing ${processed + 1} of ${_selectedFiles.length}...';
+        });
+      }
 
       try {
         final filePath = file.path;
         if (filePath == null) continue;
 
         final ext = p.extension(filePath).toLowerCase();
-        String text;
-
-        if (['.jpg', '.jpeg', '.png', '.gif', '.webp'].contains(ext)) {
-          final result = await OCRService.processImage(filePath);
-          text = result.text;
-        } else if (ext == '.pdf') {
-          final extracted = await datasource.saveDocument(File(filePath));
-          text = extracted.extractedText.join('\n');
-        } else {
-          text = await File(filePath).readAsString();
+        if (['.doc', '.docx'].contains(ext)) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                    '${file.name}: please export .doc/.docx as PDF or TXT to import.'),
+              ),
+            );
+          }
+          continue;
         }
 
-        final docDir = Directory(p.dirname(filePath));
-        final storedPath = '${docDir.path}/documents/${p.basename(filePath)}';
-        await File(filePath).copy(storedPath);
+        final savedDoc = await datasource.saveDocument(File(filePath));
+        final text = savedDoc.extractedText.join('\n').trim();
 
-        ObjectBoxStore.insertDocument(ObjectBoxDocument(
-          documentId: DateTime.now().millisecondsSinceEpoch.toString(),
-          name: p.basename(filePath),
-          path: storedPath,
-          type: ext.replaceAll('.', ''),
-          createdAt: DateTime.now().toIso8601String(),
-        ));
+        if (savedDoc.extractedText.isNotEmpty) {
+          await RAGOrchestrator.indexDocument(savedDoc, savedDoc.extractedText);
+        }
 
-        if (text.trim().isNotEmpty) {
+        if (text.isNotEmpty) {
           final title = p.basenameWithoutExtension(filePath);
           ObjectBoxStore.insertNote(ObjectBoxNote(
-            noteId: DateTime.now().millisecondsSinceEpoch.toString() + '_$processed',
+            noteId: '${savedDoc.id}_note',
             title: title.length > 100 ? '${title.substring(0, 100)}...' : title,
-            content: text.length > 5000 ? '${text.substring(0, 5000)}...' : text,
+            content:
+                text.length > 5000 ? '${text.substring(0, 5000)}...' : text,
             createdAt: DateTime.now().toIso8601String(),
             updatedAt: DateTime.now().toIso8601String(),
           ));
@@ -140,16 +139,16 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
       }
     }
 
-    setState(() {
-      _isProcessing = false;
-      _selectedFiles.clear();
-    });
-
     if (mounted) {
+      setState(() {
+        _isProcessing = false;
+        _selectedFiles.clear();
+      });
+
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Processed $processed files')),
+        SnackBar(content: Text('Processed $processed file(s)')),
       );
-      Navigator.pop(context);
+      Navigator.pop(context, processed > 0);
     }
   }
 
@@ -182,9 +181,11 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.upload_file, size: 64, color: Colors.grey),
+                      const Icon(Icons.upload_file,
+                          size: 64, color: Colors.grey),
                       const SizedBox(height: 16),
-                      const Text('Import images, PDFs, or documents', style: TextStyle(color: Colors.grey)),
+                      const Text('Import images, PDFs, or documents',
+                          style: TextStyle(color: Colors.grey)),
                       const SizedBox(height: 24),
                       FilledButton.icon(
                         onPressed: _pickImages,
@@ -215,10 +216,15 @@ class _ImageCapturePageState extends State<ImageCapturePage> {
                     return Card(
                       child: ListTile(
                         leading: Icon(
-                          iconType == 'image' ? Icons.image : iconType == 'pdf' ? Icons.picture_as_pdf : Icons.description,
+                          iconType == 'image'
+                              ? Icons.image
+                              : iconType == 'pdf'
+                                  ? Icons.picture_as_pdf
+                                  : Icons.description,
                           size: 32,
                         ),
-                        title: Text(file.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        title: Text(file.name,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
                         trailing: IconButton(
                           icon: const Icon(Icons.close),
                           onPressed: () => _removeFile(i),

@@ -1,40 +1,28 @@
-# Smriti — Deployment Guide
+# Smriti — Deployment Guide (Android & iOS)
 
-**Version:** 1.0.0 (Build 1)  
-**Platform:** Android 5.0+ (API 21+)  
-**Architecture:** Flutter + ObjectBox + ML Kit + TFLite
+**Version:** `1.0.0+1` (defined in `pubspec.yaml`)  
+**Platforms:** Android 6.0+ (API 23+) · iOS 15.5+  
+**Architecture:** Flutter + ObjectBox + Syncfusion PDF + Google ML Kit OCR + Optional BYOK Cloud LLM / Local Models
 
 ---
 
 ## Build Outputs
 
-| Artifact | Path | Size |
-|----------|------|------|
-| APK (sideload / test) | `build/app/outputs/flutter-apk/app-release.apk` | ~50 MB |
-| AAB (Play Store) | `build/app/outputs/bundle/release/app-release.aab` | ~58 MB |
+| Platform | Artifact | Path |
+| :--- | :--- | :--- |
+| Android (sideload) | Split Release APKs | `build/app/outputs/flutter-apk/app-*-release.apk` |
+| Android (Play Store) | Signed AAB | `build/app/outputs/bundle/release/app-release.aab` |
+| iOS (App Store / TestFlight) | Signed IPA (on macOS / Xcode) | `build/ios/ipa/smriti.ipa` |
 
 ---
 
-## Quick Install (Sideload)
+## Android — Google Play Store Submission
 
-```bash
-# Connect Android phone with USB debugging enabled
-adb install build/app/outputs/flutter-apk/app-release.apk
-```
-
-**Requirements:** Android 5.0+ (API 21), 50–4000 MB free storage.
-
----
-
-## Google Play Store Submission
-
-### Step 1 — Create Release Keystore
-
-> Do this once. Store the keystore file safely — it cannot be recovered.
+### Step 1 — Generate Upload Keystore (once)
 
 ```bash
 keytool -genkey -v \
-  -keystore ~/smriti-release.jks \
+  -keystore ~/smriti-upload-keystore.jks \
   -keyalg RSA -keysize 2048 \
   -validity 10000 \
   -alias smriti
@@ -42,146 +30,78 @@ keytool -genkey -v \
 
 ### Step 2 — Configure Signing
 
-In `android/app/build.gradle`, add inside `android {}`:
+Copy `android/key.properties.example` to `android/key.properties` (gitignored) and fill in your credentials:
 
-```groovy
-signingConfigs {
-    release {
-        keyAlias      System.getenv("KEY_ALIAS")        ?: "smriti"
-        keyPassword   System.getenv("KEY_PASSWORD")     ?: ""
-        storeFile     file(System.getenv("KEYSTORE_PATH") ?: "~/smriti-release.jks")
-        storePassword System.getenv("STORE_PASSWORD")   ?: ""
-    }
-}
-buildTypes {
-    release {
-        signingConfig signingConfigs.release
-        minifyEnabled true
-        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-    }
-}
+```properties
+storePassword=<STORE_PASSWORD>
+keyPassword=<KEY_PASSWORD>
+keyAlias=smriti
+storeFile=/absolute/path/to/smriti-upload-keystore.jks
 ```
 
-### Step 3 — Build Signed AAB
+Alternatively, `android/app/build.gradle.kts` also accepts CI environment variables: `KEYSTORE_PATH`, `KEY_ALIAS`, `STORE_PASSWORD`, and `KEY_PASSWORD`.
+
+### Step 3 — Verify & Build Release Artifacts
 
 ```bash
-export KEY_ALIAS=smriti
-export KEY_PASSWORD=<your-key-password>
-export KEYSTORE_PATH=~/smriti-release.jks
-export STORE_PASSWORD=<your-store-password>
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --no-fatal-infos
+flutter test
 
+# Split APKs for direct ARM64/ARMv7 testing
+flutter build apk --release --split-per-abi
+
+# Play Store App Bundle (AAB)
 flutter build appbundle --release
 ```
 
 ### Step 4 — Play Console Checklist
 
-- [ ] Upload `app-release.aab` to **Production** or **Internal Testing** track
-- [ ] Screenshots: phone (min 2), 7-inch tablet (optional)
-- [ ] Short description (80 chars): *"Offline AI notebook — ask questions about your PDFs and documents."*
-- [ ] Content rating: **Everyone** (no user content, no violence)
-- [ ] **Data safety form:** select *"No data collected"* — app is fully offline
-- [ ] Privacy policy URL — host the text from the in-app Privacy Policy page
-- [ ] Category: **Productivity**
+- [ ] Upload `app-release.aab` to **Internal Testing** track first
+- [ ] Enroll in **Google Play App Signing**
+- [ ] Upload screenshots (phone min 2, tablet optional), 512x512 icon, 1024x500 feature graphic
+- [ ] Privacy Policy URL (public HTTPS page matching in-app `PrivacyPolicyPage`)
+- [ ] **Data Safety Form**: disclose optional BYOK cloud AI queries (OpenAI / Anthropic / Google Gemini) sent directly by user-supplied API keys; no developer telemetry or servers
+- [ ] Content Rating questionnaire & Category: **Productivity**
 
 ---
 
-## Rebuild Commands
+## iOS — Apple App Store & TestFlight Submission
+
+> **Note:** Building signed `.ipa` archives requires macOS with Xcode 16+ and an Apple Developer account. A ready-to-run macOS CI workflow is included in `.github/workflows/ios.yml`.
+
+### Step 1 — Install Dependencies on macOS
 
 ```bash
-# Clean rebuild (if errors after code changes)
-flutter clean && flutter pub get && flutter build apk --release
-
-# Debug run (hot reload)
-flutter run
-
-# Release APK
-flutter build apk --release
-
-# Release AAB (Play Store)
-flutter build appbundle --release
-
-# Code analysis (should show 0 errors, 0 warnings)
-flutter analyze
+flutter pub get
+cd ios
+pod install --repo-update
+cd ..
 ```
 
----
+### Step 2 — Configure Signing in Xcode
 
-## Feature Status
+1. Open `ios/Runner.xcworkspace` in Xcode.
+2. Select **Runner → Signing & Capabilities**.
+3. Set your **Team** and confirm **Bundle Identifier** (`com.smriti.app.smriti`).
+4. Verify `Info.plist` usage descriptions (`NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSMicrophoneUsageDescription`, `NSFaceIDUsageDescription`, `ITSAppUsesNonExemptEncryption = false`) and `ios/Runner/PrivacyInfo.xcprivacy`.
 
-### Works Fully (No Downloads Required)
+### Step 3 — Build IPA & Upload to App Store Connect
 
-| Feature | Detail |
-|---------|--------|
-| PDF import & text extraction | Syncfusion PDF |
-| Image OCR (camera + gallery) | ML Kit, fully offline |
-| Document management | Add, delete, list |
-| App Lock + Biometrics | Enforced on every cold start |
-| Dark / Light mode | Follows system preference |
-| Privacy Policy page | Full in-app page |
-| Clear All Data | Wipes ObjectBox + files + models |
-| Storage usage display | Real disk size shown |
-| Copy summary to clipboard | Working |
-
-### Requires First-Time Model Download
-
-| Feature | Model | Size |
-|---------|-------|------|
-| AI chat answers | Gemma 2B Q4 or Llama 3.2 1B Q4 | 800 MB – 1.4 GB |
-| Semantic search | all-MiniLM-L6-v2 (embedding) | ~25 MB |
-| Audio transcription | Whisper Tiny | ~75 MB |
-
-Download from: **Settings → AI Models → Download**
-
----
-
-## Security Summary
-
-| Control | Implementation |
-|---------|---------------|
-| Data storage | Android EncryptedSharedPreferences (AES-GCM) |
-| Keystore | RSA-OAEP-SHA-256 |
-| App lock | Biometric gate enforced on every cold start |
-| Biometric | `local_auth` with PIN/pattern fallback |
-| Password hashing | SHA-256 + 16-byte random salt |
-| Network | HTTPS-only via `network_security_config.xml` |
-| Backup | `allowBackup=false` — blocks ADB backup |
-| File access | Scoped storage (no MANAGE_EXTERNAL_STORAGE) |
-
----
-
-## Architecture
-
-```
-lib/
-├── core/
-│   ├── animations/       # Reusable animation widgets
-│   ├── constants/        # AppConstants (version, keys, extensions)
-│   ├── di/               # GetIt dependency injection
-│   ├── services/         # App-level services (auth, models, OCR, LLM)
-│   └── theme/            # Light + dark MaterialTheme
-├── data/
-│   ├── datasources/      # SharedPreferences + file I/O
-│   ├── models/           # ObjectBox entity models
-│   ├── objectbox_store.dart
-│   └── repositories/     # DocumentRepository implementation
-├── domain/
-│   ├── entities/         # Pure Dart domain models
-│   ├── repositories/     # Abstract interfaces
-│   └── services/         # RAG orchestrator (retrieve + generate)
-└── presentation/
-    ├── bloc/             # DocumentBloc (events, states)
-    ├── pages/            # All screens
-    └── widgets/          # Reusable UI components
+```bash
+flutter build ipa --release
 ```
 
+Upload `build/ios/ipa/smriti.ipa` via **Transporter** or **Xcode Organizer → Distribute App → TestFlight & App Store**.
+
 ---
 
-## Environment
+## CI/CD Secrets (GitHub Actions)
 
-| Tool | Version |
-|------|---------|
-| Flutter | 3.19+ |
-| Dart | 3.3+ |
-| Android minSdk | 21 (Android 5.0) |
-| Android targetSdk | 34 (Android 14) |
-| Build tool | Gradle + R8 minification |
+For automated signed Android builds in `.github/workflows/android.yml`, add these repository secrets:
+
+- `ANDROID_KEYSTORE_BASE64` — base64 of your `.jks` upload keystore
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_STORE_PASSWORD`
+- `ANDROID_KEY_PASSWORD`

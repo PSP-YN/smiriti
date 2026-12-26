@@ -58,9 +58,8 @@ app.*.map.json
 *.gguf
 /models/
 
-# ObjectBox generated files
+# ObjectBox runtime database files (keep objectbox-model.json tracked for migrations)
 *.objectbox
-objectbox-model.json
 
 # IDE
 .vscode/settings.json

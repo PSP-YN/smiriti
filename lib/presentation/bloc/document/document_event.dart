@@ -31,9 +31,10 @@ class DeleteDocument extends DocumentEvent {
 
 class ProcessDocument extends DocumentEvent {
   final String documentId;
+  final List<String> extractedText;
 
-  const ProcessDocument(this.documentId);
+  const ProcessDocument(this.documentId, {this.extractedText = const []});
 
   @override
-  List<Object?> get props => [documentId];
+  List<Object?> get props => [documentId, extractedText];
 }

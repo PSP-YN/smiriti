@@ -2,6 +2,8 @@ import '../../core/constants/app_constants.dart';
 import '../../core/services/embedding_service.dart';
 import '../../core/services/llm_service.dart';
 import '../../core/services/model_manager.dart';
+import '../../core/services/remote_llm_service.dart';
+import '../../core/services/secure_storage_service.dart';
 import '../../data/models/objectbox_chunk.dart';
 import '../../data/models/objectbox_document.dart';
 import '../../data/objectbox_store.dart';
@@ -49,13 +51,13 @@ class RAGOrchestrator {
     List<String>? documentIds,
     String? notebookId,
   }) async {
-    final queryEmbedding = await EmbeddingService.embed(query);
-    var allChunks = ObjectBoxStore.getAllChunksWithEmbeddings();
+    var allChunks = EmbeddingService.isInitialized
+        ? ObjectBoxStore.getAllChunksWithEmbeddings()
+        : ObjectBoxStore.chunkBox.getAll();
 
     if (documentIds != null && documentIds.isNotEmpty) {
-      allChunks = allChunks
-          .where((c) => documentIds.contains(c.documentId))
-          .toList();
+      allChunks =
+          allChunks.where((c) => documentIds.contains(c.documentId)).toList();
     } else if (notebookId != null) {
       final notebookDocIds = ObjectBoxStore.getAllDocuments()
           .where((d) => d.notebookId == notebookId)
@@ -69,19 +71,24 @@ class RAGOrchestrator {
     if (allChunks.isEmpty) return [];
 
     final vectorResults = <_ScoredChunk>[];
-    for (final chunk in allChunks) {
-      final embedding = chunk.embeddingFloats;
-      if (embedding == null || embedding.isEmpty) continue;
-      final similarity =
-          EmbeddingService.cosineSimilarity(queryEmbedding, embedding);
-      if (similarity >= threshold) {
-        vectorResults.add(_ScoredChunk(chunk, similarity));
+    if (EmbeddingService.isInitialized) {
+      final queryEmbedding = await EmbeddingService.embed(query);
+      for (final chunk in allChunks) {
+        final embedding = chunk.embeddingFloats;
+        if (embedding == null || embedding.isEmpty) continue;
+        final similarity =
+            EmbeddingService.cosineSimilarity(queryEmbedding, embedding);
+        if (similarity >= threshold) {
+          vectorResults.add(_ScoredChunk(chunk, similarity));
+        }
       }
     }
 
     final keywordResults = _keywordSearch(query, allChunks);
 
-    final fusedChunks = _reciprocalRankFusion(vectorResults, keywordResults);
+    final fusedChunks = vectorResults.isNotEmpty
+        ? _reciprocalRankFusion(vectorResults, keywordResults)
+        : keywordResults;
 
     fusedChunks.sort((a, b) => b.score.compareTo(a.score));
     final topChunks = fusedChunks.take(limit).toList();
@@ -99,9 +106,14 @@ class RAGOrchestrator {
         .toList();
   }
 
-  static List<_ScoredChunk> _keywordSearch(String query, List<ObjectBoxChunk> chunks) {
+  static List<_ScoredChunk> _keywordSearch(
+      String query, List<ObjectBoxChunk> chunks) {
     final results = <_ScoredChunk>[];
-    final queryTerms = query.toLowerCase().split(RegExp(r'\s+')).where((t) => t.length > 2).toList();
+    final queryTerms = query
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((t) => t.length > 2)
+        .toList();
 
     if (queryTerms.isEmpty) return [];
 
@@ -130,7 +142,8 @@ class RAGOrchestrator {
 
     for (final sc in keyword) {
       if (map.containsKey(sc.chunk.id)) {
-        map[sc.chunk.id] = _ScoredChunk(sc.chunk, map[sc.chunk.id]!.score + (sc.score * 0.3));
+        map[sc.chunk.id] =
+            _ScoredChunk(sc.chunk, map[sc.chunk.id]!.score + (sc.score * 0.3));
       } else {
         map[sc.chunk.id] = _ScoredChunk(sc.chunk, sc.score * 0.3);
       }
@@ -144,8 +157,8 @@ class RAGOrchestrator {
     List<DocumentChunk>? chunks,
     List<String>? documentIds,
   }) async {
-    final relevantChunks = chunks ??
-        await retrieveRelevantChunks(query, documentIds: documentIds);
+    final relevantChunks =
+        chunks ?? await retrieveRelevantChunks(query, documentIds: documentIds);
 
     if (relevantChunks.isEmpty) {
       return const RAGResult(
@@ -182,19 +195,29 @@ class RAGOrchestrator {
       ));
     }
 
-    final activeModel = await ModelManager.getActiveModel();
-    final isDownloaded =
-        activeModel != null && await ModelManager.isModelDownloaded(activeModel.id);
+    final providerStr = await SecureStorageService.getActiveProvider();
+    final provider = LLMProvider.values.firstWhere(
+      (e) => e.name == providerStr,
+      orElse: () => LLMProvider.local,
+    );
+    final isCloudReady = provider != LLMProvider.local &&
+        await RemoteLLMService.isConfigured(provider);
 
-    if (!isDownloaded) {
-      return _placeholderAnswer(query, relevantChunks, citations);
-    }
+    if (!isCloudReady) {
+      final activeModel = await ModelManager.getActiveModel();
+      final isDownloaded = activeModel != null &&
+          await ModelManager.isModelDownloaded(activeModel.id);
 
-    if (!LLMService.isInitialized) {
-      try {
-        await LLMService.initialize();
-      } catch (_) {
+      if (!isDownloaded) {
         return _placeholderAnswer(query, relevantChunks, citations);
+      }
+
+      if (!LLMService.isInitialized) {
+        try {
+          await LLMService.initialize();
+        } catch (_) {
+          return _placeholderAnswer(query, relevantChunks, citations);
+        }
       }
     }
 
@@ -224,7 +247,8 @@ class RAGOrchestrator {
     final coverage = (citations.length / _maxChunks).clamp(0.5, 1.0);
     final confidence = avgScore * coverage;
 
-    return RAGResult(answer: answer, citations: citations, confidence: confidence);
+    return RAGResult(
+        answer: answer, citations: citations, confidence: confidence);
   }
 
   static RAGResult _placeholderAnswer(
@@ -257,7 +281,7 @@ class RAGOrchestrator {
 
   static Future<void> indexDocument(
       Document document, List<String> extractedText) async {
-    if (document.extractedText.isNotEmpty) {
+    if (ObjectBoxStore.getDocument(document.id) == null) {
       ObjectBoxStore.insertDocument(ObjectBoxDocument(
         documentId: document.id,
         name: document.name,
@@ -270,15 +294,19 @@ class RAGOrchestrator {
       ));
     }
 
+    ObjectBoxStore.deleteChunksForDocument(document.id);
+
     final chunks = _createChunks(document.id, extractedText);
     if (chunks.isEmpty) return;
 
-    final texts = chunks.map((c) => c.content).toList();
-    final embeddings = await EmbeddingService.embedBatch(texts);
+    if (EmbeddingService.isInitialized) {
+      final texts = chunks.map((c) => c.content).toList();
+      final embeddings = await EmbeddingService.embedBatch(texts);
 
-    for (var i = 0; i < chunks.length; i++) {
-      if (i < embeddings.length) {
-        chunks[i].embeddingFloats = embeddings[i];
+      for (var i = 0; i < chunks.length; i++) {
+        if (i < embeddings.length) {
+          chunks[i].embeddingFloats = embeddings[i];
+        }
       }
     }
 

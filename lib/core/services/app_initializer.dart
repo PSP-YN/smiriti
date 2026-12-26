@@ -39,14 +39,14 @@ class AppInitializer {
   static final List<InitStep> _steps = [];
   static final _progressController = StreamController<double>.broadcast();
   static final _stateController = StreamController<InitState>.broadcast();
-  
+
   static Stream<double> get progressStream => _progressController.stream;
   static Stream<InitState> get stateStream => _stateController.stream;
 
   /// Initialize all services with progress tracking
   static Future<bool> initialize() async {
     _stateController.add(InitState.loading);
-    
+
     _steps.clear();
     _steps.addAll([
       InitStep(
@@ -123,13 +123,13 @@ class AppInitializer {
         step.state = InitState.error;
         step.error = e.toString();
         hasErrors = true;
-        
+
         ErrorHandler.handleError(e, stackTrace, context: step.name);
-        
+
         // Continue even if one step fails
         debugPrint('Init step "${step.name}" failed: $e');
       }
-      
+
       // Update progress
       final progress = completed / _steps.length;
       _progressController.add(progress);
@@ -152,11 +152,15 @@ class AppInitializer {
   static Map<String, dynamic> getInitReport() {
     return {
       'totalSteps': _steps.length,
-      'completedSteps': _steps.where((s) => s.state == InitState.success).length,
-      'failedSteps': _steps.where((s) => s.state == InitState.error).map((s) => {
-        'name': s.name,
-        'error': s.error,
-      }).toList(),
+      'completedSteps':
+          _steps.where((s) => s.state == InitState.success).length,
+      'failedSteps': _steps
+          .where((s) => s.state == InitState.error)
+          .map((s) => {
+                'name': s.name,
+                'error': s.error,
+              })
+          .toList(),
     };
   }
 
@@ -164,7 +168,7 @@ class AppInitializer {
   static Future<void> dispose() async {
     _progressController.close();
     _stateController.close();
-    
+
     try {
       ObjectBoxStore.close();
     } catch (e) {

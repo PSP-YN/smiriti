@@ -5,12 +5,13 @@ import '../../core/constants/app_constants.dart';
 import '../../data/models/objectbox_note.dart';
 import '../../data/models/objectbox_notebook.dart';
 import '../../data/objectbox_store.dart';
+import 'audio_recorder_page.dart';
 import 'chat_page.dart';
+import 'image_capture_page.dart';
 import 'note_editor_page.dart';
+import 'notebook_detail_page.dart';
 import 'settings_page.dart';
 import 'summarize_page.dart';
-import 'notebook_detail_page.dart';
-import 'image_capture_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -82,7 +83,9 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, nameController.text.isNotEmpty),
             child: const Text('Create'),
@@ -111,7 +114,9 @@ class _HomePageState extends State<HomePage> {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsPage())).then((_) => _loadData()),
+            onPressed: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const SettingsPage()))
+                .then((_) => _loadData()),
           ),
         ],
       ),
@@ -126,7 +131,8 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     const Icon(Icons.auto_stories, size: 48),
                     const SizedBox(height: 8),
-                    Text(AppConstants.appName, style: Theme.of(context).textTheme.titleLarge),
+                    Text(AppConstants.appName,
+                        style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),
               ),
@@ -134,40 +140,62 @@ class _HomePageState extends State<HomePage> {
             ListTile(
               leading: const Icon(Icons.chat_bubble_outline),
               title: const Text('AI Chat'),
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatPage())),
+              onTap: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => const ChatPage())),
             ),
             ListTile(
               leading: const Icon(Icons.summarize_outlined),
               title: const Text('Summarize'),
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SummarizePage())),
+              onTap: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const SummarizePage())),
             ),
             ListTile(
               leading: const Icon(Icons.document_scanner),
               title: const Text('Import Documents'),
-              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ImageCapturePage())).then((_) => _loadData()),
+              onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const ImageCapturePage()))
+                  .then((_) => _loadData()),
+            ),
+            ListTile(
+              leading: const Icon(Icons.mic_outlined),
+              title: const Text('Voice Recorder'),
+              onTap: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const AudioRecorderPage())),
             ),
             const Divider(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Text('NOTEBOOKS', style: Theme.of(context).textTheme.labelSmall),
+              child: Text('NOTEBOOKS',
+                  style: Theme.of(context).textTheme.labelSmall),
             ),
             Expanded(
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
                   ..._notebooks.map((n) => ListTile(
-                    leading: const Icon(Icons.folder_outlined),
-                    title: Text(n.name),
-                    subtitle: n.description.isNotEmpty ? Text(n.description, maxLines: 1, overflow: TextOverflow.ellipsis) : null,
-                    trailing: IconButton(
-                      icon: const Icon(Icons.delete_outline, size: 18),
-                      onPressed: () async {
-                        await ObjectBoxStore.deleteNotebook(n.notebookId);
-                        await _loadData();
-                      },
-                    ),
-                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => NotebookDetailPage(notebookId: n.notebookId, notebookName: n.name))).then((_) => _loadData()),
-                  )),
+                        leading: const Icon(Icons.folder_outlined),
+                        title: Text(n.name),
+                        subtitle: n.description.isNotEmpty
+                            ? Text(n.description,
+                                maxLines: 1, overflow: TextOverflow.ellipsis)
+                            : null,
+                        trailing: IconButton(
+                          icon: const Icon(Icons.delete_outline, size: 18),
+                          onPressed: () async {
+                            ObjectBoxStore.deleteNotebook(n.notebookId);
+                            await _loadData();
+                          },
+                        ),
+                        onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (_) => NotebookDetailPage(
+                                        notebookId: n.notebookId,
+                                        notebookName: n.name)))
+                            .then((_) => _loadData()),
+                      )),
                   ListTile(
                     leading: const Icon(Icons.add),
                     title: const Text('Create Notebook'),
@@ -200,10 +228,11 @@ class _HomePageState extends State<HomePage> {
                           },
                         )
                       : null,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12)),
                   contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   filled: true,
-                  fillColor: colorScheme.surfaceVariant.withAlpha(80),
+                  fillColor: colorScheme.surfaceContainerHighest.withAlpha(80),
                 ),
                 onChanged: (val) {
                   setState(() => _searchQuery = val);
@@ -238,21 +267,30 @@ class _HomePageState extends State<HomePage> {
         Center(
           child: Column(
             children: [
-              Icon(Icons.note_alt_outlined, size: 64, color: Colors.grey.withAlpha(100)),
+              Icon(Icons.note_alt_outlined,
+                  size: 64, color: Colors.grey.withAlpha(100)),
               const SizedBox(height: 16),
               Text(
-                _searchQuery.isNotEmpty ? 'No notes match your search' : 'No notes yet',
+                _searchQuery.isNotEmpty
+                    ? 'No notes match your search'
+                    : 'No notes yet',
                 style: const TextStyle(color: Colors.grey, fontSize: 18),
               ),
               const SizedBox(height: 8),
               Text(
-                _searchQuery.isNotEmpty ? 'Try a different search term' : 'Start by creating a new note or notebook',
+                _searchQuery.isNotEmpty
+                    ? 'Try a different search term'
+                    : 'Start by creating a new note or notebook',
                 style: const TextStyle(color: Colors.grey, fontSize: 14),
               ),
               const SizedBox(height: 24),
               if (_searchQuery.isEmpty)
                 FilledButton.icon(
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NoteEditorPage())).then((_) => _loadData()),
+                  onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const NoteEditorPage()))
+                      .then((_) => _loadData()),
                   icon: const Icon(Icons.add),
                   label: const Text('New Note'),
                 ),
@@ -285,7 +323,8 @@ class _HomePageState extends State<HomePage> {
             borderRadius: BorderRadius.circular(12),
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => NoteEditorPage(noteId: note.noteId)),
+              MaterialPageRoute(
+                  builder: (_) => NoteEditorPage(noteId: note.noteId)),
             ).then((_) => _loadData()),
             child: Padding(
               padding: const EdgeInsets.all(12.0),
@@ -297,24 +336,31 @@ class _HomePageState extends State<HomePage> {
                       Expanded(
                         child: Text(
                           note.title,
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 16),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       PopupMenuButton<String>(
-                        icon: Icon(Icons.more_vert, size: 18, color: Colors.grey.withAlpha(150)),
+                        icon: Icon(Icons.more_vert,
+                            size: 18, color: Colors.grey.withAlpha(150)),
                         onSelected: (val) async {
                           if (val == 'share') {
-                            await Share.share('${note.title}\n\n${note.content}');
+                            await Share.share(
+                                '${note.title}\n\n${note.content}');
                           } else if (val == 'delete') {
-                            await ObjectBoxStore.deleteNote(note.noteId);
+                            ObjectBoxStore.deleteNote(note.noteId);
                             await _loadData();
                           }
                         },
                         itemBuilder: (_) => [
-                          const PopupMenuItem(value: 'share', child: Text('Share')),
-                          const PopupMenuItem(value: 'delete', child: Text('Delete', style: TextStyle(color: Colors.red))),
+                          const PopupMenuItem(
+                              value: 'share', child: Text('Share')),
+                          const PopupMenuItem(
+                              value: 'delete',
+                              child: Text('Delete',
+                                  style: TextStyle(color: Colors.red))),
                         ],
                       ),
                     ],
@@ -323,7 +369,8 @@ class _HomePageState extends State<HomePage> {
                   Expanded(
                     child: Text(
                       note.content,
-                      style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                      style:
+                          TextStyle(color: Colors.grey.shade600, fontSize: 14),
                       maxLines: 6,
                       overflow: TextOverflow.ellipsis,
                     ),

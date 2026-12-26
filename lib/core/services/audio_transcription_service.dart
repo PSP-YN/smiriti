@@ -84,7 +84,8 @@ class AudioTranscriptionService {
     try {
       _modelPath = await _findModelPath();
       _isInitialized = true;
-      debugPrint('AudioTranscriptionService: initialized (model: ${_modelPath ?? "none — simulation mode"})');
+      debugPrint(
+          'AudioTranscriptionService: initialized (model: ${_modelPath ?? "none — simulation mode"})');
     } catch (e) {
       debugPrint('AudioTranscriptionService init error: $e');
       _isInitialized = true; // Continue in simulation mode
@@ -129,14 +130,14 @@ class AudioTranscriptionService {
           id: i,
           start: i * 10.0,
           end: ((i + 1) * 10.0).clamp(0, duration),
-          text: '[Segment ${i + 1} — audio transcription will appear here once whisper model is downloaded]',
+          text:
+              '[Segment ${i + 1} — audio transcription will appear here once whisper model is downloaded]',
           confidence: 0.85,
         ));
       }
 
       return TranscriptionResult(
-        text:
-            'Audio file received and indexed for search. '
+        text: 'Audio file received and indexed for search. '
             'Download the Whisper model from Settings → AI Models to enable '
             'full speech-to-text transcription in multiple languages.',
         language: config.language == 'auto' ? 'en' : config.language,

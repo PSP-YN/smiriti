@@ -39,7 +39,11 @@ class SmritiAppState extends State<SmritiApp> {
     final val = prefs.getString('theme_mode') ?? 'system';
     if (mounted) {
       setState(() {
-        _themeMode = val == 'light' ? ThemeMode.light : val == 'dark' ? ThemeMode.dark : ThemeMode.system;
+        _themeMode = val == 'light'
+            ? ThemeMode.light
+            : val == 'dark'
+                ? ThemeMode.dark
+                : ThemeMode.system;
       });
     }
   }
@@ -60,8 +64,11 @@ class SmritiAppState extends State<SmritiApp> {
         home: FutureBuilder<bool>(
           future: _hasSeenOnboarding(),
           builder: (_, snap) {
-            if (snap.connectionState != ConnectionState.done) return const SplashPage();
-            return snap.data == true ? const SplashPage() : const OnboardingPage();
+            if (snap.connectionState != ConnectionState.done)
+              return const SplashPage();
+            return snap.data == true
+                ? const SplashPage()
+                : const OnboardingPage();
           },
         ),
       ),

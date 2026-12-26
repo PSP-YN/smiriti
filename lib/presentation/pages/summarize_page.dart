@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/services/embedding_service.dart';
 import '../../core/services/llm_service.dart';
-import '../../domain/services/rag_orchestrator.dart';
+import '../../core/services/remote_llm_service.dart';
+import '../../core/services/secure_storage_service.dart';
 import '../../data/objectbox_store.dart';
 
 class SummarizePage extends StatefulWidget {
@@ -41,19 +41,28 @@ class _SummarizePageState extends State<SummarizePage> {
       }
 
       final allText = notes.map((n) => '${n.title}: ${n.content}').join('\n\n');
-      final truncated = allText.length > 8000 ? '${allText.substring(0, 8000)}...' : allText;
+      final truncated =
+          allText.length > 8000 ? '${allText.substring(0, 8000)}...' : allText;
 
-      final llmReady = LLMService.isInitialized;
-      final embeddingReady = EmbeddingService.isInitialized;
+      final providerStr = await SecureStorageService.getActiveProvider();
+      final provider = LLMProvider.values.firstWhere(
+        (e) => e.name == providerStr,
+        orElse: () => LLMProvider.local,
+      );
+      final cloudReady = provider != LLMProvider.local &&
+          await RemoteLLMService.isConfigured(provider);
+      final llmReady = LLMService.isInitialized || cloudReady;
 
-      if (llmReady || embeddingReady) {
-        final result = await RAGOrchestrator.generateAnswer(
-          'Summarize the following notes concisively, highlighting the main points:\n\n$truncated',
+      if (llmReady) {
+        final summary = await LLMService.generate(
+          'Summarize the following notes concisely, highlighting the main points:\n\n$truncated',
         );
-        setState(() {
-          _summary = result.answer;
-          _isLoading = false;
-        });
+        if (mounted) {
+          setState(() {
+            _summary = summary;
+            _isLoading = false;
+          });
+        }
       } else {
         // Keyword-based fallback summary
         final words = allText.split(RegExp(r'\s+'));
@@ -64,7 +73,8 @@ class _SummarizePageState extends State<SummarizePage> {
             wordFreq[clean] = (wordFreq[clean] ?? 0) + 1;
           }
         }
-        final sorted = wordFreq.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+        final sorted = wordFreq.entries.toList()
+          ..sort((a, b) => b.value.compareTo(a.value));
         final topTopics = sorted.take(5).map((e) => e.key).join(', ');
 
         setState(() {
@@ -86,10 +96,36 @@ class _SummarizePageState extends State<SummarizePage> {
   }
 
   static const _stopWords = {
-    'this', 'that', 'with', 'from', 'have', 'been', 'were', 'they', 'their',
-    'what', 'when', 'where', 'which', 'there', 'about', 'would', 'could',
-    'should', 'also', 'than', 'then', 'into', 'more', 'some', 'such', 'just',
-    'because', 'these', 'those', 'while',
+    'this',
+    'that',
+    'with',
+    'from',
+    'have',
+    'been',
+    'were',
+    'they',
+    'their',
+    'what',
+    'when',
+    'where',
+    'which',
+    'there',
+    'about',
+    'would',
+    'could',
+    'should',
+    'also',
+    'than',
+    'then',
+    'into',
+    'more',
+    'some',
+    'such',
+    'just',
+    'because',
+    'these',
+    'those',
+    'while',
   };
 
   @override
@@ -113,11 +149,13 @@ class _SummarizePageState extends State<SummarizePage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                        const Icon(Icons.error_outline,
+                            size: 48, color: Colors.red),
                         const SizedBox(height: 16),
                         Text('Error: $_error', textAlign: TextAlign.center),
                         const SizedBox(height: 16),
-                        FilledButton(onPressed: _summarize, child: const Text('Retry')),
+                        FilledButton(
+                            onPressed: _summarize, child: const Text('Retry')),
                       ],
                     ),
                   ),

@@ -79,7 +79,8 @@ class _SettingsPageState extends State<SettingsPage> {
 
       final storageInfo = await ModelManager.getStorageInfo();
       final modelsMB = int.tryParse(
-              (storageInfo['totalSizeMB'] as String?)?.split('.').first ?? '0') ??
+              (storageInfo['totalSizeMB'] as String?)?.split('.').first ??
+                  '0') ??
           0;
       final docSizeMB = await _getDocumentDirSizeMB();
 
@@ -93,8 +94,7 @@ class _SettingsPageState extends State<SettingsPage> {
           _embeddingStatus = embeddingReady ? '✓ Ready' : 'Not downloaded';
           _llmModelName = activeModel?.name ?? 'None selected';
           _llmModelStatus = llmDownloaded ? '✓ Ready' : 'Not downloaded';
-          _llmModelSize =
-              activeModel != null ? '${activeModel.sizeMB} MB' : '';
+          _llmModelSize = activeModel != null ? '${activeModel.sizeMB} MB' : '';
           _storageUsed =
               '${modelsMB + docSizeMB} MB ($modelsMB MB models · $docSizeMB MB docs)';
           _themeMode = themeModeStr == 'light'
@@ -134,7 +134,8 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> _saveAPIKey(String provider, String key) async {
     if (provider == 'openai') await SecureStorageService.setOpenAIKey(key);
-    if (provider == 'anthropic') await SecureStorageService.setAnthropicKey(key);
+    if (provider == 'anthropic')
+      await SecureStorageService.setAnthropicKey(key);
     if (provider == 'google') await SecureStorageService.setGoogleKey(key);
     _snack('API Key saved for $provider');
   }
@@ -153,12 +154,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> _toggleAppLock(bool enabled) async {
     if (enabled) {
-      final canAuth = await SecureStorageService.canAuthenticateWithBiometrics();
+      final canAuth =
+          await SecureStorageService.canAuthenticateWithBiometrics();
       if (!canAuth) {
         _snack('Biometric authentication is not available on this device');
         return;
       }
-      final authenticated = await SecureStorageService.authenticateWithBiometrics(
+      final authenticated =
+          await SecureStorageService.authenticateWithBiometrics(
         reason: 'Enable app lock',
       );
       if (!authenticated) {
@@ -176,63 +179,98 @@ class _SettingsPageState extends State<SettingsPage> {
     final newPinController = TextEditingController();
     final confirmPinController = TextEditingController();
 
-    final hasPin = await SecureStorageService.hasAppPin();
-    final save = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(hasPin ? 'Change PIN' : 'Set PIN'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (hasPin)
+    try {
+      final hasPin = await SecureStorageService.hasAppPin();
+      if (!mounted) return;
+      final save = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(hasPin ? 'Change PIN' : 'Set PIN'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (hasPin)
+                TextField(
+                  controller: oldPinController,
+                  decoration: const InputDecoration(
+                    labelText: 'Current PIN',
+                    border: OutlineInputBorder(),
+                  ),
+                  obscureText: true,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                ),
+              if (hasPin) const SizedBox(height: 8),
               TextField(
-                controller: oldPinController,
-                decoration: const InputDecoration(labelText: 'Current PIN', border: OutlineInputBorder()),
+                controller: newPinController,
+                decoration: InputDecoration(
+                  labelText: hasPin ? 'New PIN (blank to remove)' : 'New PIN',
+                  border: const OutlineInputBorder(),
+                ),
                 obscureText: true,
                 keyboardType: TextInputType.number,
                 maxLength: 6,
               ),
-            if (hasPin) const SizedBox(height: 8),
-            TextField(
-              controller: newPinController,
-              decoration: const InputDecoration(labelText: 'New PIN', border: OutlineInputBorder()),
-              obscureText: true,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: confirmPinController,
-              decoration: const InputDecoration(labelText: 'Confirm PIN', border: OutlineInputBorder()),
-              obscureText: true,
-              keyboardType: TextInputType.number,
-              maxLength: 6,
-            ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: confirmPinController,
+                decoration: const InputDecoration(
+                  labelText: 'Confirm PIN',
+                  border: OutlineInputBorder(),
+                ),
+                obscureText: true,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel')),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Save')),
           ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
-        ],
-      ),
-    );
+      );
 
-    if (save != true) return;
+      if (save != true) return;
 
-    if (hasPin) {
-      final valid = await SecureStorageService.verifyAppPin(oldPinController.text);
-      if (!valid) { _snack('Current PIN is incorrect'); return; }
-    }
+      if (hasPin) {
+        final valid =
+            await SecureStorageService.verifyAppPin(oldPinController.text);
+        if (!valid) {
+          _snack('Current PIN is incorrect');
+          return;
+        }
+      }
 
-    if (newPinController.text.length < 4) { _snack('PIN must be at least 4 digits'); return; }
-    if (newPinController.text != confirmPinController.text) { _snack('PINs do not match'); return; }
+      if (newPinController.text.isEmpty) {
+        if (hasPin) {
+          await SecureStorageService.removeAppPin();
+          _snack('PIN removed');
+        } else {
+          _snack('PIN must be at least 4 digits');
+        }
+        return;
+      }
 
-    if (newPinController.text.isEmpty) {
-      await SecureStorageService.removeAppPin();
-      _snack('PIN removed');
-    } else {
+      if (newPinController.text.length < 4) {
+        _snack('PIN must be at least 4 digits');
+        return;
+      }
+      if (newPinController.text != confirmPinController.text) {
+        _snack('PINs do not match');
+        return;
+      }
+
       await SecureStorageService.setAppPin(newPinController.text);
       _snack('PIN saved');
+    } finally {
+      oldPinController.dispose();
+      newPinController.dispose();
+      confirmPinController.dispose();
     }
   }
 
@@ -265,7 +303,11 @@ class _SettingsPageState extends State<SettingsPage> {
       barrierDismissible: false,
       builder: (_) => const AlertDialog(
         content: Row(
-          children: [CircularProgressIndicator(), SizedBox(width: 16), Text('Clearing…')],
+          children: [
+            CircularProgressIndicator(),
+            SizedBox(width: 16),
+            Text('Clearing…')
+          ],
         ),
       ),
     );
@@ -320,7 +362,11 @@ class _SettingsPageState extends State<SettingsPage> {
                   ListTile(
                     leading: const Icon(Icons.dark_mode),
                     title: const Text('Theme'),
-                    subtitle: Text(_themeMode == ThemeMode.system ? 'Follow system' : _themeMode == ThemeMode.light ? 'Light' : 'Dark'),
+                    subtitle: Text(_themeMode == ThemeMode.system
+                        ? 'Follow system'
+                        : _themeMode == ThemeMode.light
+                            ? 'Light'
+                            : 'Dark'),
                     trailing: ToggleButtons(
                       isSelected: [
                         _themeMode == ThemeMode.system,
@@ -328,11 +374,16 @@ class _SettingsPageState extends State<SettingsPage> {
                         _themeMode == ThemeMode.dark,
                       ],
                       onPressed: (i) {
-                        final modes = [ThemeMode.system, ThemeMode.light, ThemeMode.dark];
+                        final modes = [
+                          ThemeMode.system,
+                          ThemeMode.light,
+                          ThemeMode.dark
+                        ];
                         _setThemeMode(modes[i]);
                       },
                       borderRadius: BorderRadius.circular(8),
-                      constraints: const BoxConstraints(minWidth: 40, minHeight: 36),
+                      constraints:
+                          const BoxConstraints(minWidth: 40, minHeight: 36),
                       children: const [
                         Icon(Icons.brightness_auto, size: 18),
                         Icon(Icons.light_mode, size: 18),
@@ -340,7 +391,6 @@ class _SettingsPageState extends State<SettingsPage> {
                       ],
                     ),
                   ),
-
                   _sectionHeader('Security'),
                   SwitchListTile(
                     secondary: const Icon(Icons.fingerprint),
@@ -358,42 +408,47 @@ class _SettingsPageState extends State<SettingsPage> {
                       child: const Text('Set PIN'),
                     ),
                   ),
-
                   _sectionHeader('AI Provider'),
-
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                     child: DropdownButtonFormField<String>(
-                      value: _activeProvider,
+                      initialValue: _activeProvider,
                       decoration: const InputDecoration(
                         labelText: 'Active AI Provider',
                         border: OutlineInputBorder(),
                       ),
                       items: const [
-                        DropdownMenuItem(value: 'local', child: Text('Local (Offline)')),
-                        DropdownMenuItem(value: 'openai', child: Text('OpenAI (Cloud)')),
-                        DropdownMenuItem(value: 'anthropic', child: Text('Anthropic (Cloud)')),
-                        DropdownMenuItem(value: 'google', child: Text('Google Gemini (Cloud)')),
+                        DropdownMenuItem(
+                            value: 'local', child: Text('Local (Offline)')),
+                        DropdownMenuItem(
+                            value: 'openai', child: Text('OpenAI (Cloud)')),
+                        DropdownMenuItem(
+                            value: 'anthropic',
+                            child: Text('Anthropic (Cloud)')),
+                        DropdownMenuItem(
+                            value: 'google',
+                            child: Text('Google Gemini (Cloud)')),
                       ],
                       onChanged: _saveProvider,
                     ),
                   ),
-
                   if (_activeProvider == 'openai')
                     _apiKeyTile('OpenAI API Key', _openaiController, 'openai'),
                   if (_activeProvider == 'anthropic')
-                    _apiKeyTile('Anthropic API Key', _anthropicController, 'anthropic'),
+                    _apiKeyTile(
+                        'Anthropic API Key', _anthropicController, 'anthropic'),
                   if (_activeProvider == 'google')
-                    _apiKeyTile('Google AI API Key', _googleController, 'google'),
-
+                    _apiKeyTile(
+                        'Google AI API Key', _googleController, 'google'),
                   const Divider(),
-
                   _sectionHeader('Local AI Models'),
-
                   ListTile(
                     leading: Icon(
                       Icons.hub_rounded,
-                      color: _embeddingModelReady ? Colors.green : colorScheme.onSurface.withAlpha(160),
+                      color: _embeddingModelReady
+                          ? Colors.green
+                          : colorScheme.onSurface.withAlpha(160),
                     ),
                     title: const Text('Embedding Model'),
                     subtitle: Text('all-MiniLM-L6-v2 · $_embeddingStatus'),
@@ -402,20 +457,20 @@ class _SettingsPageState extends State<SettingsPage> {
                         : const Icon(Icons.download_outlined),
                     onTap: _embeddingModelReady ? null : _openModelPage,
                   ),
-
                   ListTile(
                     leading: Icon(
                       Icons.memory_rounded,
-                      color: _llmModelStatus.startsWith('✓') ? Colors.green : colorScheme.onSurface.withAlpha(160),
+                      color: _llmModelStatus.startsWith('✓')
+                          ? Colors.green
+                          : colorScheme.onSurface.withAlpha(160),
                     ),
                     title: Text(_llmModelName),
-                    subtitle: Text('${_llmModelSize.isNotEmpty ? '$_llmModelSize · ' : ''}$_llmModelStatus'),
+                    subtitle: Text(
+                        '${_llmModelSize.isNotEmpty ? '$_llmModelSize · ' : ''}$_llmModelStatus'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: _openModelPage,
                   ),
-
                   _sectionHeader('Storage'),
-
                   ListTile(
                     leading: const Icon(Icons.storage_rounded),
                     title: const Text('Storage Used'),
@@ -426,44 +481,47 @@ class _SettingsPageState extends State<SettingsPage> {
                       onPressed: _loadSettings,
                     ),
                   ),
-
                   ListTile(
-                    leading: const Icon(Icons.delete_forever_rounded, color: Colors.red),
-                    title: const Text('Clear All Data', style: TextStyle(color: Colors.red)),
-                    subtitle: const Text('Permanently delete all documents and models'),
+                    leading: const Icon(Icons.delete_forever_rounded,
+                        color: Colors.red),
+                    title: const Text('Clear All Data',
+                        style: TextStyle(color: Colors.red)),
+                    subtitle: const Text(
+                        'Permanently delete all documents and models'),
                     onTap: _clearAllData,
                   ),
-
                   _sectionHeader('About'),
-
-                  ListTile(
-                    leading: const Icon(Icons.info_outline_rounded),
-                    title: const Text('Version'),
-                    subtitle: const Text('${AppConstants.appVersion} (Build ${AppConstants.buildNumber})'),
+                  const ListTile(
+                    leading: Icon(Icons.info_outline_rounded),
+                    title: Text('Version'),
+                    subtitle: Text(
+                        '${AppConstants.appVersion} (Build ${AppConstants.buildNumber})'),
                   ),
-
                   const ListTile(
                     leading: Icon(Icons.shield_outlined),
                     title: Text('Privacy First'),
-                    subtitle: Text('100% offline · Your data never leaves your device'),
+                    subtitle: Text(
+                        '100% offline · Your data never leaves your device'),
                   ),
-
                   ListTile(
                     leading: const Icon(Icons.privacy_tip_outlined),
                     title: const Text('Privacy Policy'),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrivacyPolicyPage())),
+                    onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const PrivacyPolicyPage())),
                   ),
-
                   ListTile(
                     leading: const Icon(Icons.copy_outlined),
                     title: const Text('Copy App Version'),
                     onTap: () {
-                      Clipboard.setData(const ClipboardData(text: '${AppConstants.appName} v${AppConstants.appVersion}'));
+                      Clipboard.setData(const ClipboardData(
+                          text:
+                              '${AppConstants.appName} v${AppConstants.appVersion}'));
                       _snack('Copied to clipboard');
                     },
                   ),
-
                   const SizedBox(height: 40),
                 ],
               ),
@@ -471,7 +529,8 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  Widget _apiKeyTile(String label, TextEditingController controller, String provider) {
+  Widget _apiKeyTile(
+      String label, TextEditingController controller, String provider) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       child: Row(

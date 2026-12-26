@@ -51,13 +51,25 @@ class MainActivity : FlutterActivity() {
                         val langCode = call.argument<String>("language") ?: "en-US"
                         if (!ttsReady) { result.error("NOT_READY", "TTS not initialized", null); return@setMethodCallHandler }
                         tts?.language = Locale.forLanguageTag(langCode)
+                        val replied = java.util.concurrent.atomic.AtomicBoolean(false)
                         tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                             override fun onStart(id: String?) {}
-                            override fun onDone(id: String?) { runOnUiThread { result.success(true) } }
+                            override fun onDone(id: String?) {
+                                if (replied.compareAndSet(false, true)) {
+                                    runOnUiThread { result.success(true) }
+                                }
+                            }
                             @Deprecated("Deprecated in Java")
-                            override fun onError(id: String?) { runOnUiThread { result.error("TTS_ERROR", "Utterance error", null) } }
+                            override fun onError(id: String?) {
+                                if (replied.compareAndSet(false, true)) {
+                                    runOnUiThread { result.error("TTS_ERROR", "Utterance error", null) }
+                                }
+                            }
                         })
-                        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "smriti_${System.currentTimeMillis()}")
+                        val speakStatus = tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "smriti_${System.currentTimeMillis()}")
+                        if (speakStatus == TextToSpeech.ERROR && replied.compareAndSet(false, true)) {
+                            result.error("TTS_ERROR", "Failed to start speech synthesis", null)
+                        }
                     }
                     "stop" -> {
                         tts?.stop()

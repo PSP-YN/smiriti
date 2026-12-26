@@ -10,17 +10,17 @@ void main() {
     });
 
     test('event classes are properly defined', () {
-      expect(LoadChatHistory(), isA<LoadChatHistory>());
-      expect(SendMessage('test'), isA<SendMessage>());
-      expect(ClearChat(), isA<ClearChat>());
-      expect(ExportChat(), isA<ExportChat>());
+      expect(const LoadChatHistory(), isA<LoadChatHistory>());
+      expect(const SendMessage('test'), isA<SendMessage>());
+      expect(const ClearChat(), isA<ClearChat>());
+      expect(const ExportChat(), isA<ExportChat>());
     });
 
     test('state classes are properly defined', () {
       expect(ChatInitial(), isA<ChatInitial>());
-      expect(ChatLoaded([]), isA<ChatLoaded>());
-      expect(ChatLoading([]), isA<ChatLoading>());
-      expect(ChatExportReady('data'), isA<ChatExportReady>());
+      expect(const ChatLoaded([]), isA<ChatLoaded>());
+      expect(const ChatLoading([]), isA<ChatLoading>());
+      expect(const ChatExportReady('data'), isA<ChatExportReady>());
     });
   });
 }

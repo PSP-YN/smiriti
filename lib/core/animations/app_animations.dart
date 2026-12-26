@@ -7,12 +7,12 @@ class AppAnimations {
   static const Duration normal = Duration(milliseconds: 300);
   static const Duration slow = Duration(milliseconds: 500);
   static const Duration verySlow = Duration(milliseconds: 800);
-  
+
   // Curves
   static const Curve defaultCurve = Curves.easeInOut;
   static const Curve bounceCurve = Curves.elasticOut;
   static const Curve slideCurve = Curves.decelerate;
-  
+
   // Page transitions
   static PageRouteBuilder<T> fadeRoute<T>(Widget page) {
     return PageRouteBuilder<T>(
@@ -26,18 +26,19 @@ class AppAnimations {
       transitionDuration: normal,
     );
   }
-  
-  static PageRouteBuilder<T> slideRoute<T>(Widget page, {bool fromRight = true}) {
+
+  static PageRouteBuilder<T> slideRoute<T>(Widget page,
+      {bool fromRight = true}) {
     return PageRouteBuilder<T>(
       pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         final begin = fromRight ? const Offset(1, 0) : const Offset(-1, 0);
         const end = Offset.zero;
-        
+
         var tween = Tween(begin: begin, end: end).chain(
           CurveTween(curve: slideCurve),
         );
-        
+
         return SlideTransition(
           position: animation.drive(tween),
           child: child,
@@ -46,7 +47,7 @@ class AppAnimations {
       transitionDuration: normal,
     );
   }
-  
+
   static PageRouteBuilder<T> scaleRoute<T>(Widget page) {
     return PageRouteBuilder<T>(
       pageBuilder: (context, animation, secondaryAnimation) => page,
@@ -72,7 +73,7 @@ class AppAnimations {
 class AnimatedLogo extends StatefulWidget {
   final double size;
   final bool animate;
-  
+
   const AnimatedLogo({
     super.key,
     this.size = 120,
@@ -83,11 +84,11 @@ class AnimatedLogo extends StatefulWidget {
   State<AnimatedLogo> createState() => _AnimatedLogoState();
 }
 
-class _AnimatedLogoState extends State<AnimatedLogo> 
+class _AnimatedLogoState extends State<AnimatedLogo>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _pulseAnimation;
-  
+
   @override
   void initState() {
     super.initState();
@@ -95,7 +96,7 @@ class _AnimatedLogoState extends State<AnimatedLogo>
       duration: const Duration(seconds: 2),
       vsync: this,
     );
-    
+
     _pulseAnimation = TweenSequence<double>([
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.05), weight: 50),
       TweenSequenceItem(tween: Tween(begin: 1.05, end: 1.0), weight: 50),
@@ -103,18 +104,18 @@ class _AnimatedLogoState extends State<AnimatedLogo>
       parent: _controller,
       curve: Curves.easeInOut,
     ));
-    
+
     if (widget.animate) {
       _controller.repeat();
     }
   }
-  
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -167,7 +168,7 @@ class FadeAnimation extends StatelessWidget {
   final Duration delay;
   final Duration duration;
   final Curve curve;
-  
+
   const FadeAnimation({
     super.key,
     required this.child,
@@ -198,7 +199,7 @@ class SlideAnimation extends StatelessWidget {
   final Offset begin;
   final Duration delay;
   final Duration duration;
-  
+
   const SlideAnimation({
     super.key,
     required this.child,
@@ -214,7 +215,9 @@ class SlideAnimation extends StatelessWidget {
       builder: (context, snapshot) {
         return TweenAnimationBuilder<Offset>(
           tween: Tween(
-            begin: snapshot.connectionState == ConnectionState.done ? Offset.zero : begin,
+            begin: snapshot.connectionState == ConnectionState.done
+                ? Offset.zero
+                : begin,
             end: Offset.zero,
           ),
           duration: duration,
@@ -223,7 +226,9 @@ class SlideAnimation extends StatelessWidget {
             return Transform.translate(
               offset: Offset(offset.dx * 100, offset.dy * 50),
               child: AnimatedOpacity(
-                opacity: snapshot.connectionState == ConnectionState.done ? 1.0 : 0.0,
+                opacity: snapshot.connectionState == ConnectionState.done
+                    ? 1.0
+                    : 0.0,
                 duration: duration,
                 child: child,
               ),
@@ -241,7 +246,7 @@ class StaggeredListAnimation extends StatelessWidget {
   final List<Widget> children;
   final Duration itemDelay;
   final Duration duration;
-  
+
   const StaggeredListAnimation({
     super.key,
     required this.children,
@@ -255,7 +260,7 @@ class StaggeredListAnimation extends StatelessWidget {
       children: children.asMap().entries.map((entry) {
         final index = entry.key;
         final child = entry.value;
-        
+
         return SlideAnimation(
           delay: Duration(milliseconds: itemDelay.inMilliseconds * index),
           duration: duration,
@@ -270,7 +275,7 @@ class StaggeredListAnimation extends StatelessWidget {
 class ShimmerLoading extends StatefulWidget {
   final Widget child;
   final bool isLoading;
-  
+
   const ShimmerLoading({
     super.key,
     required this.child,
@@ -284,7 +289,7 @@ class ShimmerLoading extends StatefulWidget {
 class _ShimmerLoadingState extends State<ShimmerLoading>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  
+
   @override
   void initState() {
     super.initState();
@@ -292,12 +297,12 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    
+
     if (widget.isLoading) {
       _controller.repeat();
     }
   }
-  
+
   @override
   void didUpdateWidget(ShimmerLoading oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -307,19 +312,19 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
       _controller.stop();
     }
   }
-  
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     if (!widget.isLoading) {
       return widget.child;
     }
-    
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -344,9 +349,9 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
 
 class _SlidingGradientTransform extends GradientTransform {
   final double progress;
-  
+
   const _SlidingGradientTransform(this.progress);
-  
+
   @override
   Matrix4? transform(Rect bounds, {TextDirection? textDirection}) {
     return Matrix4.translationValues(
@@ -362,7 +367,7 @@ class AnimatedButton extends StatefulWidget {
   final Widget child;
   final VoidCallback onPressed;
   final Duration duration;
-  
+
   const AnimatedButton({
     super.key,
     required this.child,
@@ -378,7 +383,7 @@ class _AnimatedButtonState extends State<AnimatedButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
-  
+
   @override
   void initState() {
     super.initState();
@@ -386,25 +391,25 @@ class _AnimatedButtonState extends State<AnimatedButton>
       duration: widget.duration,
       vsync: this,
     );
-    
+
     _scaleAnimation = TweenSequence<double>([
       TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.95), weight: 50),
       TweenSequenceItem(tween: Tween(begin: 0.95, end: 1.0), weight: 50),
     ]).animate(_controller);
   }
-  
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  
+
   void _handleTap() {
     _controller.forward().then((_) {
       widget.onPressed();
     });
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -427,7 +432,7 @@ class SuccessAnimation extends StatefulWidget {
   final Widget child;
   final bool show;
   final VoidCallback? onComplete;
-  
+
   const SuccessAnimation({
     super.key,
     required this.child,
@@ -442,7 +447,7 @@ class SuccessAnimation extends StatefulWidget {
 class _SuccessAnimationState extends State<SuccessAnimation>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  
+
   @override
   void initState() {
     super.initState();
@@ -450,18 +455,18 @@ class _SuccessAnimationState extends State<SuccessAnimation>
       duration: const Duration(milliseconds: 600),
       vsync: this,
     );
-    
+
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed && widget.onComplete != null) {
         widget.onComplete!();
       }
     });
-    
+
     if (widget.show) {
       _controller.forward();
     }
   }
-  
+
   @override
   void didUpdateWidget(SuccessAnimation oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -469,13 +474,13 @@ class _SuccessAnimationState extends State<SuccessAnimation>
       _controller.forward(from: 0);
     }
   }
-  
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(

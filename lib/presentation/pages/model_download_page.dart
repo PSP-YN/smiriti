@@ -145,8 +145,8 @@ class _ModelDownloadPageState extends State<ModelDownloadPage> {
                     decoration: BoxDecoration(
                       color: colorScheme.primaryContainer.withAlpha(60),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                          color: colorScheme.primary.withAlpha(40)),
+                      border:
+                          Border.all(color: colorScheme.primary.withAlpha(40)),
                     ),
                     child: Row(
                       children: [
@@ -321,7 +321,7 @@ class _ModelCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isActive
                         ? colorScheme.primaryContainer
-                        : colorScheme.surfaceVariant,
+                        : colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -353,8 +353,8 @@ class _ModelCard extends StatelessWidget {
                 ),
                 if (isActive)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.green.withAlpha(30),
                       borderRadius: BorderRadius.circular(20),
@@ -377,14 +377,12 @@ class _ModelCard extends StatelessWidget {
                 Icon(Icons.storage_rounded,
                     size: 14, color: colorScheme.outline),
                 const SizedBox(width: 4),
-                Text('${model.sizeMB} MB',
-                    style: textTheme.bodySmall),
+                Text('${model.sizeMB} MB', style: textTheme.bodySmall),
                 const SizedBox(width: 16),
                 Icon(Icons.memory_rounded,
                     size: 14, color: colorScheme.outline),
                 const SizedBox(width: 4),
-                Text('≥${model.minRamMB} MB RAM',
-                    style: textTheme.bodySmall),
+                Text('≥${model.minRamMB} MB RAM', style: textTheme.bodySmall),
               ],
             ),
 
@@ -413,7 +411,6 @@ class _ModelCard extends StatelessWidget {
                       label: const Text('Download'),
                     ),
                   ),
-
                 if (isDownloading)
                   Expanded(
                     child: OutlinedButton.icon(
@@ -426,7 +423,6 @@ class _ModelCard extends StatelessWidget {
                       label: const Text('Downloading…'),
                     ),
                   ),
-
                 if (isDownloaded) ...[
                   if (!isActive)
                     Expanded(

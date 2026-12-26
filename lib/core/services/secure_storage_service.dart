@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:local_auth/local_auth.dart';
@@ -10,7 +11,8 @@ class SecureStorageService {
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(
       encryptedSharedPreferences: true,
-      keyCipherAlgorithm: KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
+      keyCipherAlgorithm:
+          KeyCipherAlgorithm.RSA_ECB_OAEPwithSHA_256andMGF1Padding,
       storageCipherAlgorithm: StorageCipherAlgorithm.AES_GCM_NoPadding,
     ),
     iOptions: IOSOptions(
@@ -50,13 +52,17 @@ class SecureStorageService {
     return base64Decode(str);
   }
 
-  static Future<void> setOpenAIKey(String key) => _storage.write(key: _openaiKeyKey, value: key);
+  static Future<void> setOpenAIKey(String key) =>
+      _storage.write(key: _openaiKeyKey, value: key);
   static Future<String?> getOpenAIKey() => _storage.read(key: _openaiKeyKey);
 
-  static Future<void> setAnthropicKey(String key) => _storage.write(key: _anthropicKeyKey, value: key);
-  static Future<String?> getAnthropicKey() => _storage.read(key: _anthropicKeyKey);
+  static Future<void> setAnthropicKey(String key) =>
+      _storage.write(key: _anthropicKeyKey, value: key);
+  static Future<String?> getAnthropicKey() =>
+      _storage.read(key: _anthropicKeyKey);
 
-  static Future<void> setGoogleKey(String key) => _storage.write(key: _googleKeyKey, value: key);
+  static Future<void> setGoogleKey(String key) =>
+      _storage.write(key: _googleKeyKey, value: key);
   static Future<String?> getGoogleKey() => _storage.read(key: _googleKeyKey);
 
   static Future<void> setActiveProvider(String provider) =>
@@ -76,7 +82,7 @@ class SecureStorageService {
   static Future<bool> canAuthenticateWithBiometrics() async {
     try {
       return await _localAuth.canCheckBiometrics ||
-             await _localAuth.isDeviceSupported();
+          await _localAuth.isDeviceSupported();
     } catch (_) {
       return false;
     }
@@ -89,7 +95,8 @@ class SecureStorageService {
   static Future<bool> authenticateWithBiometrics({String reason = ''}) async {
     try {
       return await _localAuth.authenticate(
-        localizedReason: reason.isNotEmpty ? reason : 'Authenticate to unlock Smriti',
+        localizedReason:
+            reason.isNotEmpty ? reason : 'Authenticate to unlock Smriti',
         options: const AuthenticationOptions(
           biometricOnly: true,
           stickyAuth: true,
@@ -101,20 +108,20 @@ class SecureStorageService {
   }
 
   static Future<void> setAppPin(String pin) async {
-    final bytes = _secureRandomBytes(32);
-    final key = base64Encode(bytes);
-    final iv = _secureRandomBytes(16);
-    final encrypted = _encryptPin(pin, key, iv);
-    await _storage.write(key: _appPinKey, value: '$key:${base64Encode(iv)}:$encrypted');
+    final salt = _secureRandomBytes(16);
+    final hash = _hashPin(pin, salt);
+    await _storage.write(key: _appPinKey, value: '${base64Encode(salt)}:$hash');
   }
 
   static Future<bool> verifyAppPin(String pin) async {
     final stored = await _storage.read(key: _appPinKey);
     if (stored == null) return false;
     final parts = stored.split(':');
-    if (parts.length != 3) return false;
-    final decrypted = _decryptPin(parts[2], parts[0], base64Decode(parts[1]));
-    return decrypted == pin;
+    if (parts.length != 2) return false;
+    final salt = base64Decode(parts[0]);
+    final expected = parts[1];
+    final actual = _hashPin(pin, salt);
+    return _constantTimeEquals(actual, expected);
   }
 
   static Future<bool> hasAppPin() async {
@@ -126,23 +133,22 @@ class SecureStorageService {
     await _storage.delete(key: _appPinKey);
   }
 
-  static String _encryptPin(String pin, String keyB64, List<int> iv) {
-    final key = base64Decode(keyB64);
-    final encrypted = <int>[];
-    for (var i = 0; i < pin.codeUnits.length; i++) {
-      encrypted.add(pin.codeUnits[i] ^ key[i % key.length] ^ iv[i % iv.length]);
+  static String _hashPin(String pin, Uint8List salt) {
+    // 10,000 stretched rounds of SHA-256 with a 16-byte random salt.
+    var digest = sha256.convert([...salt, ...utf8.encode(pin)]).bytes;
+    for (var i = 0; i < 10000; i++) {
+      digest = sha256.convert([...salt, ...digest]).bytes;
     }
-    return base64Encode(encrypted);
+    return base64Encode(digest);
   }
 
-  static String _decryptPin(String encryptedB64, String keyB64, List<int> iv) {
-    final key = base64Decode(keyB64);
-    final encrypted = base64Decode(encryptedB64);
-    final decrypted = <int>[];
-    for (var i = 0; i < encrypted.length; i++) {
-      decrypted.add(encrypted[i] ^ key[i % key.length] ^ iv[i % iv.length]);
+  static bool _constantTimeEquals(String a, String b) {
+    if (a.length != b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) {
+      diff |= a.codeUnitAt(i) ^ b.codeUnitAt(i);
     }
-    return String.fromCharCodes(decrypted);
+    return diff == 0;
   }
 
   static Future<void> write(String key, String value) =>

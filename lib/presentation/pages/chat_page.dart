@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart' show Share, XFile;
 
 import '../../core/constants/app_constants.dart';
+import '../../data/objectbox_store.dart';
 import '../../domain/entities/document.dart';
 import '../../domain/repositories/document_repository.dart';
 import '../bloc/chat/chat_bloc.dart';
@@ -84,17 +85,36 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   Future<void> _exportChat() async {
-    _chatBloc.add(const ExportChat());
-    final state = _chatBloc.state;
-    if (state is ChatExportReady) {
-      final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/smriti_chat_export.md');
-      await file.writeAsString(state.markdown);
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        text: 'Smriti Chat Export',
-      );
+    final allMessages = ObjectBoxStore.getAllChatMessages('default_session');
+    if (allMessages.isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No chat messages to export.')),
+        );
+      }
+      return;
     }
+
+    final buffer = StringBuffer()
+      ..writeln('# Smriti Chat Export')
+      ..writeln('Exported: ${DateTime.now().toIso8601String()}')
+      ..writeln();
+
+    for (final m in allMessages) {
+      final role = m.isUser ? 'You' : 'Smriti';
+      buffer
+        ..writeln('## $role (${m.createdAt})')
+        ..writeln(m.message)
+        ..writeln();
+    }
+
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/smriti_chat_export.md');
+    await file.writeAsString(buffer.toString());
+    await Share.shareXFiles(
+      [XFile(file.path)],
+      text: 'Smriti Chat Export',
+    );
   }
 
   @override
@@ -179,11 +199,13 @@ class _ChatPageState extends State<ChatPage> {
               return Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                     color: colorScheme.primaryContainer.withAlpha(40),
                     child: Row(
                       children: [
-                        Icon(Icons.offline_bolt, size: 14, color: colorScheme.primary),
+                        Icon(Icons.offline_bolt,
+                            size: 14, color: colorScheme.primary),
                         const SizedBox(width: 8),
                         const Expanded(
                           child: Text(
@@ -215,13 +237,16 @@ class _ChatPageState extends State<ChatPage> {
                   if (isProcessing)
                     Container(
                       color: colorScheme.surface,
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
                       child: Row(
                         children: [
                           SizedBox(
-                            width: 14, height: 14,
+                            width: 14,
+                            height: 14,
                             child: CircularProgressIndicator(
-                              strokeWidth: 2, color: colorScheme.primary,
+                              strokeWidth: 2,
+                              color: colorScheme.primary,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -251,7 +276,8 @@ class _ChatPageState extends State<ChatPage> {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: colorScheme.surface,
-        border: Border(top: BorderSide(color: colorScheme.outline.withAlpha(60))),
+        border:
+            Border(top: BorderSide(color: colorScheme.outline.withAlpha(60))),
       ),
       child: SafeArea(
         child: Row(
@@ -261,7 +287,7 @@ class _ChatPageState extends State<ChatPage> {
               child: Container(
                 constraints: const BoxConstraints(maxHeight: 120),
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceVariant.withAlpha(60),
+                  color: colorScheme.surfaceContainerHighest.withAlpha(60),
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: colorScheme.outline.withAlpha(60)),
                 ),
@@ -272,9 +298,11 @@ class _ChatPageState extends State<ChatPage> {
                   onSubmitted: (_) => _sendMessage(),
                   decoration: InputDecoration(
                     hintText: 'Ask about your documents...',
-                    hintStyle: TextStyle(color: colorScheme.onSurface.withAlpha(100)),
+                    hintStyle:
+                        TextStyle(color: colorScheme.onSurface.withAlpha(100)),
                     border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
                   ),
                 ),
               ),
@@ -300,11 +328,15 @@ class _ChatPageState extends State<ChatPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.chat_bubble_outline, size: 72, color: colorScheme.primary.withAlpha(80)),
+            Icon(Icons.chat_bubble_outline,
+                size: 72, color: colorScheme.primary.withAlpha(80)),
             const SizedBox(height: 20),
             Text(
               'Ask about your documents',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             Padding(
@@ -314,7 +346,10 @@ class _ChatPageState extends State<ChatPage> {
                     ? 'Add documents from the home screen first, then return here to ask questions.'
                     : 'Type a question and I\'ll search through your documents and provide answers with citations.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, height: 1.5, color: colorScheme.onSurface.withAlpha(150)),
+                style: TextStyle(
+                    fontSize: 14,
+                    height: 1.5,
+                    color: colorScheme.onSurface.withAlpha(150)),
               ),
             ),
             if (noDocs) ...[
@@ -367,7 +402,8 @@ class _ChatPageState extends State<ChatPage> {
                   padding: const EdgeInsets.all(16),
                   child: Row(
                     children: [
-                      Text('Search In', style: Theme.of(context).textTheme.titleLarge),
+                      Text('Search In',
+                          style: Theme.of(context).textTheme.titleLarge),
                       const Spacer(),
                       TextButton(
                         onPressed: () {
@@ -411,7 +447,8 @@ class _ChatPageState extends State<ChatPage> {
                   padding: const EdgeInsets.all(16),
                   child: FilledButton(
                     onPressed: () => Navigator.pop(context),
-                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                    style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48)),
                     child: const Text('Done'),
                   ),
                 ),

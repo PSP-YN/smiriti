@@ -44,22 +44,20 @@ class DocumentRepositoryImpl implements DocumentRepository {
     Document document,
     List<String> extractedText,
   ) async {
-    if (!EmbeddingService.isInitialized) {
-      throw StateError('Embedding service not initialized. Please download the model first.');
-    }
-
     await RAGOrchestrator.indexDocument(document, extractedText);
 
     final obChunks = ObjectBoxStore.getChunksForDocument(document.id);
-    return obChunks.map((obChunk) => DocumentChunk(
-      id: obChunk.id.toString(),
-      documentId: obChunk.documentId,
-      content: obChunk.content,
-      pageNumber: obChunk.pageNumber,
-      position: obChunk.position,
-      embedding: obChunk.embeddingFloats,
-      createdAt: DateTime.parse(obChunk.createdAt),
-    )).toList();
+    return obChunks
+        .map((obChunk) => DocumentChunk(
+              id: obChunk.id.toString(),
+              documentId: obChunk.documentId,
+              content: obChunk.content,
+              pageNumber: obChunk.pageNumber,
+              position: obChunk.position,
+              embedding: obChunk.embeddingFloats,
+              createdAt: DateTime.parse(obChunk.createdAt),
+            ))
+        .toList();
   }
 
   @override
@@ -96,15 +94,18 @@ class DocumentRepositoryImpl implements DocumentRepository {
 
     scoredChunks.sort((a, b) => b.score.compareTo(a.score));
 
-    return scoredChunks.take(limit).map((sc) => DocumentChunk(
-      id: sc.chunk.id.toString(),
-      documentId: sc.chunk.documentId,
-      content: sc.chunk.content,
-      pageNumber: sc.chunk.pageNumber,
-      position: sc.chunk.position,
-      embedding: sc.chunk.embeddingFloats,
-      createdAt: DateTime.parse(sc.chunk.createdAt),
-    )).toList();
+    return scoredChunks
+        .take(limit)
+        .map((sc) => DocumentChunk(
+              id: sc.chunk.id.toString(),
+              documentId: sc.chunk.documentId,
+              content: sc.chunk.content,
+              pageNumber: sc.chunk.pageNumber,
+              position: sc.chunk.position,
+              embedding: sc.chunk.embeddingFloats,
+              createdAt: DateTime.parse(sc.chunk.createdAt),
+            ))
+        .toList();
   }
 }
 

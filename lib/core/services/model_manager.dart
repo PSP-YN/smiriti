@@ -125,6 +125,7 @@ class ModelManager {
       _progressController;
 
   static StreamSubscription<List<int>>? _currentDownload;
+  static http.Client? _activeClient;
   static bool _cancelRequested = false;
 
   static Future<String> _getModelsDirPath() async {
@@ -172,22 +173,18 @@ class ModelManager {
   static void cancelDownload() {
     _cancelRequested = true;
     _currentDownload?.cancel();
+    _currentDownload = null;
+    _activeClient?.close();
+    _activeClient = null;
   }
 
   static Future<bool> hasInternetConnection() async {
-    final result = await Connectivity().checkConnectivity();
-    return result != ConnectivityResult.none;
+    final results = await Connectivity().checkConnectivity();
+    return results.any((r) => r != ConnectivityResult.none);
   }
 
   static Future<bool> canDownloadModel(ModelInfo model) async {
-    final hasNet = await hasInternetConnection();
-    if (!hasNet) return false;
-
-    final dirPath = await _getModelsDirPath();
-    final stat = await FileStat.stat(dirPath);
-    if (stat.size > 0 && stat.size < model.sizeBytes) return false;
-
-    return true;
+    return hasInternetConnection();
   }
 
   static Future<void> downloadModel(
@@ -198,25 +195,25 @@ class ModelManager {
     final model = availableModels.firstWhere((m) => m.id == modelId);
 
     if (!await hasInternetConnection()) {
-      throw Exception('No internet connection. Please connect to the internet and try again.');
+      throw Exception(
+          'No internet connection. Please connect to the internet and try again.');
     }
 
     final dirPath = await _getModelsDirPath();
     final tempFile = File('$dirPath/$modelId.tmp');
     final finalFile = File('$dirPath/$modelId.gguf');
+    final client = http.Client();
+    _activeClient = client;
 
     try {
       _updateProgress(modelId, 0, model.sizeBytes, 'downloading');
 
       final request = http.Request('GET', Uri.parse(model.downloadUrl));
-      final client = http.Client();
       final streamedResponse = await client.send(request).timeout(
-        const Duration(seconds: 300),
-      );
-      _currentDownload = streamedResponse.stream.listen(null);
+            const Duration(seconds: 300),
+          );
 
       if (streamedResponse.statusCode != 200) {
-        client.close();
         throw Exception('Download failed: HTTP ${streamedResponse.statusCode}');
       }
 
@@ -224,15 +221,19 @@ class ModelManager {
       var downloadedBytes = 0;
 
       final sink = tempFile.openWrite();
-      try {
-        await for (final chunk in streamedResponse.stream) {
+      final completer = Completer<void>();
+
+      _currentDownload = streamedResponse.stream.listen(
+        (chunk) {
           if (_cancelRequested) {
-            throw Exception('Download cancelled by user');
+            if (!completer.isCompleted) completer.complete();
+            return;
           }
           sink.add(chunk);
           downloadedBytes += chunk.length;
 
-          final pct = downloadedBytes / totalBytes * 100;
+          final pct =
+              totalBytes > 0 ? (downloadedBytes / totalBytes * 100) : 0.0;
           _updateProgress(modelId, downloadedBytes, totalBytes, 'downloading');
           onProgress?.call(DownloadProgress(
             modelId: modelId,
@@ -241,16 +242,27 @@ class ModelManager {
             percentage: pct,
             status: 'downloading',
           ));
-        }
+        },
+        onDone: () {
+          if (!completer.isCompleted) completer.complete();
+        },
+        onError: (Object error, StackTrace stack) {
+          if (!completer.isCompleted) completer.completeError(error, stack);
+        },
+        cancelOnError: true,
+      );
+
+      try {
+        await completer.future;
         await sink.flush();
       } finally {
-        await sink.close();
-        client.close();
+        await _currentDownload?.cancel();
         _currentDownload = null;
+        await sink.close();
       }
 
       if (_cancelRequested) {
-        await tempFile.delete();
+        if (await tempFile.exists()) await tempFile.delete();
         _updateProgress(modelId, 0, model.sizeBytes, 'cancelled');
         return;
       }
@@ -259,7 +271,8 @@ class ModelManager {
         final valid = await _verifyChecksum(tempFile, model.checksum);
         if (!valid) {
           await tempFile.delete();
-          throw Exception('Checksum verification failed. Download may be corrupt.');
+          throw Exception(
+              'Checksum verification failed. Download may be corrupt.');
         }
       }
 
@@ -285,15 +298,17 @@ class ModelManager {
       _updateProgress(modelId, 0, model.sizeBytes, 'error',
           error: e.toString());
       if (await tempFile.exists()) await tempFile.delete();
-      _currentDownload = null;
       rethrow;
+    } finally {
+      _currentDownload = null;
+      client.close();
+      if (_activeClient == client) _activeClient = null;
     }
   }
 
   static Future<bool> _verifyChecksum(File file, String expected) async {
-    final bytes = await file.readAsBytes();
-    final digest = sha256.convert(bytes);
-    return digest.toString() == expected;
+    final digest = await sha256.bind(file.openRead()).first;
+    return digest.toString().toLowerCase() == expected.toLowerCase();
   }
 
   static void _updateProgress(
@@ -332,7 +347,12 @@ class ModelManager {
     final dir = Directory(dirPath);
 
     if (!await dir.exists()) {
-      return {'totalModels': 0, 'totalSizeBytes': 0, 'totalSizeMB': '0.0', 'models': []};
+      return {
+        'totalModels': 0,
+        'totalSizeBytes': 0,
+        'totalSizeMB': '0.0',
+        'models': []
+      };
     }
 
     final models = <Map<String, dynamic>>[];

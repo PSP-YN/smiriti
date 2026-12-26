@@ -60,7 +60,8 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: _gold,
           foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
         ),
@@ -69,7 +70,8 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: _gold,
           side: const BorderSide(color: _gold, width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
         ),
@@ -89,21 +91,44 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: _gold, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
       textTheme: const TextTheme(
-        headlineLarge: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xFF1A1814), height: 1.2),
-        headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF1A1814), height: 1.3),
-        headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1A1814)),
-        titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF1A1814)),
-        titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Color(0xFF1A1814)),
-        bodyLarge: TextStyle(fontSize: 16, height: 1.6, color: Color(0xFF252220)),
-        bodyMedium: TextStyle(fontSize: 14, height: 1.5, color: Color(0xFF44413D)),
-        bodySmall: TextStyle(fontSize: 12, height: 1.4, color: Color(0xFF78746E)),
+        headlineLarge: TextStyle(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF1A1814),
+            height: 1.2),
+        headlineMedium: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF1A1814),
+            height: 1.3),
+        headlineSmall: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF1A1814)),
+        titleLarge: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF1A1814)),
+        titleMedium: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF1A1814)),
+        bodyLarge:
+            TextStyle(fontSize: 16, height: 1.6, color: Color(0xFF252220)),
+        bodyMedium:
+            TextStyle(fontSize: 14, height: 1.5, color: Color(0xFF44413D)),
+        bodySmall:
+            TextStyle(fontSize: 12, height: 1.4, color: Color(0xFF78746E)),
         labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
-      dividerTheme: const DividerThemeData(color: Color(0xFFE8DCC8), thickness: 1, space: 1),
-      listTileTheme: const ListTileThemeData(contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 4)),
+      dividerTheme: const DividerThemeData(
+          color: Color(0xFFE8DCC8), thickness: 1, space: 1),
+      listTileTheme: const ListTileThemeData(
+          contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 4)),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -115,7 +140,8 @@ class AppTheme {
         side: BorderSide.none,
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         clipBehavior: Clip.antiAlias,
       ),
       dialogTheme: DialogThemeData(
@@ -175,7 +201,8 @@ class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: _goldDark,
           foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
         ),
@@ -184,7 +211,8 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: _goldDark,
           side: const BorderSide(color: _goldDark, width: 1.5),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
         ),
@@ -204,27 +232,51 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: _goldDark, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: const TextStyle(color: Color(0xFF78746E)),
       ),
       textTheme: const TextTheme(
-        headlineLarge: TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xFFF5F0E6), height: 1.2),
-        headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFFF5F0E6), height: 1.3),
-        headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFFF5F0E6)),
-        titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFFF5F0E6)),
-        titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: Color(0xFFF5F0E6)),
-        bodyLarge: TextStyle(fontSize: 16, height: 1.6, color: Color(0xFFE8E0D4)),
-        bodyMedium: TextStyle(fontSize: 14, height: 1.5, color: Color(0xFFC4BDB2)),
-        bodySmall: TextStyle(fontSize: 12, height: 1.4, color: Color(0xFF78746E)),
+        headlineLarge: TextStyle(
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFF5F0E6),
+            height: 1.2),
+        headlineMedium: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFF5F0E6),
+            height: 1.3),
+        headlineSmall: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFFF5F0E6)),
+        titleLarge: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFFF5F0E6)),
+        titleMedium: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFFF5F0E6)),
+        bodyLarge:
+            TextStyle(fontSize: 16, height: 1.6, color: Color(0xFFE8E0D4)),
+        bodyMedium:
+            TextStyle(fontSize: 14, height: 1.5, color: Color(0xFFC4BDB2)),
+        bodySmall:
+            TextStyle(fontSize: 12, height: 1.4, color: Color(0xFF78746E)),
         labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
-      dividerTheme: const DividerThemeData(color: Color(0xFF3A3733), thickness: 1, space: 1),
-      listTileTheme: const ListTileThemeData(contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 4)),
+      dividerTheme: const DividerThemeData(
+          color: Color(0xFF3A3733), thickness: 1, space: 1),
+      listTileTheme: const ListTileThemeData(
+          contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 4)),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         backgroundColor: _cardDark,
-        contentTextStyle: const TextStyle(color: Color(0xFFF5F0E6), fontSize: 14),
+        contentTextStyle:
+            const TextStyle(color: Color(0xFFF5F0E6), fontSize: 14),
       ),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -232,7 +284,8 @@ class AppTheme {
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: _cardDark,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         clipBehavior: Clip.antiAlias,
       ),
       dialogTheme: DialogThemeData(

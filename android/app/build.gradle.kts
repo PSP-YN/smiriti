@@ -16,8 +16,8 @@ kotlin {
 
 android {
     namespace = "com.smriti.app.smriti"
-    compileSdk = 36
-    ndkVersion = "28.2.13676358"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -26,31 +26,36 @@ android {
 
     defaultConfig {
         applicationId = "com.smriti.app.smriti"
-        minSdk = flutter.minSdkVersion
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        minSdk = maxOf(flutter.minSdkVersion, 23)
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
     }
 
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a")
-            isUniversalApk = false
-        }
-    }
+    val keyPropsFile = rootProject.file("key.properties")
+    val hasKeyProps = keyPropsFile.exists()
+    val envKeystore = System.getenv("KEYSTORE_PATH")
+    val hasEnvSigning = !envKeystore.isNullOrBlank() &&
+        !System.getenv("KEY_ALIAS").isNullOrBlank() &&
+        !System.getenv("STORE_PASSWORD").isNullOrBlank() &&
+        !System.getenv("KEY_PASSWORD").isNullOrBlank()
 
     signingConfigs {
-        create("release") {
-            val keyPropsFile = rootProject.file("key.properties")
-            if (keyPropsFile.exists()) {
-                val keyProps = Properties()
-                keyProps.load(FileInputStream(keyPropsFile))
-                storeFile = rootProject.file(keyProps["storeFile"]!!)
-                keyAlias = keyProps["keyAlias"]!!.toString()
-                storePassword = keyProps["storePassword"]!!.toString()
-                keyPassword = keyProps["keyPassword"]!!.toString()
+        if (hasKeyProps) {
+            val keyProps = Properties()
+            FileInputStream(keyPropsFile).use { keyProps.load(it) }
+            create("release") {
+                storeFile = rootProject.file(keyProps.getProperty("storeFile"))
+                keyAlias = keyProps.getProperty("keyAlias")
+                storePassword = keyProps.getProperty("storePassword")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        } else if (hasEnvSigning) {
+            create("release") {
+                storeFile = file(envKeystore!!)
+                keyAlias = System.getenv("KEY_ALIAS")
+                storePassword = System.getenv("STORE_PASSWORD")
+                keyPassword = System.getenv("KEY_PASSWORD")
             }
         }
     }

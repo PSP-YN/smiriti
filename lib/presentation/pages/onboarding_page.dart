@@ -23,12 +23,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
     _OnboardingPageData(
       icon: Icons.shield_outlined,
       title: 'Privacy First',
-      subtitle: 'All data stays on your device.\nNo cloud, no tracking, no accounts.',
+      subtitle:
+          'All data stays on your device.\nNo cloud, no tracking, no accounts.',
     ),
     _OnboardingPageData(
       icon: Icons.psychology_outlined,
       title: 'AI-Powered',
-      subtitle: 'Chat with your notes, get summaries,\nand search with natural language.\nAll powered by local AI models.',
+      subtitle:
+          'Chat with your notes, get summaries,\nand search with natural language.\nAll powered by local AI models.',
     ),
   ];
 
@@ -73,7 +75,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         const SizedBox(height: 32),
                         Text(
                           page.title,
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
                           textAlign: TextAlign.center,
@@ -81,10 +86,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         const SizedBox(height: 16),
                         Text(
                           page.subtitle,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: colorScheme.onSurface.withAlpha(180),
-                                height: 1.5,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: colorScheme.onSurface.withAlpha(180),
+                                    height: 1.5,
+                                  ),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -93,7 +99,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 },
               ),
             ),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
@@ -104,13 +109,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   width: _currentPage == i ? 24 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: _currentPage == i ? colorScheme.primary : colorScheme.primary.withAlpha(60),
+                    color: _currentPage == i
+                        ? colorScheme.primary
+                        : colorScheme.primary.withAlpha(60),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.all(24),
               child: SizedBox(
@@ -118,11 +124,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 child: FilledButton(
                   onPressed: _currentPage < _pages.length - 1
                       ? () => _controller.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeInOut,
-                        )
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut,
+                          )
                       : _completeOnboarding,
-                  child: Text(_currentPage < _pages.length - 1 ? 'Next' : 'Get Started'),
+                  child: Text(_currentPage < _pages.length - 1
+                      ? 'Next'
+                      : 'Get Started'),
                 ),
               ),
             ),

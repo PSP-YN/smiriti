@@ -117,8 +117,7 @@ class DocumentCard extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  const SummarizePage(),
+                              builder: (_) => const SummarizePage(),
                             ),
                           );
                         case 'delete':
@@ -156,8 +155,7 @@ class DocumentCard extends StatelessWidget {
                             Icon(Icons.delete_outline,
                                 color: Colors.red, size: 18),
                             SizedBox(width: 10),
-                            Text('Delete',
-                                style: TextStyle(color: Colors.red)),
+                            Text('Delete', style: TextStyle(color: Colors.red)),
                           ],
                         ),
                       ),
@@ -201,8 +199,8 @@ class DocumentCard extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 6, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: document.extractedText.isNotEmpty
                           ? Colors.green.withAlpha(25)
@@ -251,8 +249,7 @@ class DocumentCard extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete Document'),
-        content:
-            Text('Delete "${document.name}"? This cannot be undone.'),
+        content: Text('Delete "${document.name}"? This cannot be undone.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),

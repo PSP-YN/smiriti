@@ -9,9 +9,11 @@
         </trust-anchors>
     </base-config>
 
-    <!-- Explicitly allow HTTPS to Hugging Face for model downloads -->
+    <!-- Explicitly allow HTTPS to Hugging Face & CDN redirects for model downloads -->
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">huggingface.co</domain>
+        <domain includeSubdomains="true">hf.co</domain>
         <domain includeSubdomains="true">cdn-lfs.huggingface.co</domain>
+        <domain includeSubdomains="true">xethub.hf.co</domain>
     </domain-config>
 </network-security-config>

@@ -31,7 +31,8 @@ class _AudioRecorderPageState extends State<AudioRecorderPage> {
     }
 
     final dir = await getApplicationDocumentsDirectory();
-    final path = '${dir.path}/recordings/${DateTime.now().millisecondsSinceEpoch}.m4a';
+    final path =
+        '${dir.path}/recordings/${DateTime.now().millisecondsSinceEpoch}.m4a';
     await File(path).parent.create(recursive: true);
 
     await _recorder.start(
@@ -48,12 +49,12 @@ class _AudioRecorderPageState extends State<AudioRecorderPage> {
   Future<void> _stopRecording() async {
     final path = await _recorder.stop();
     if (path != null) {
-    setState(() {
-      _isRecording = false;
-      _hasRecording = true;
-      _recordingPath = path;
-    });
-    _snack('Recording saved');
+      setState(() {
+        _isRecording = false;
+        _hasRecording = true;
+        _recordingPath = path;
+      });
+      _snack('Recording saved');
     }
   }
 
@@ -127,7 +128,8 @@ class _AudioRecorderPageState extends State<AudioRecorderPage> {
                   OutlinedButton.icon(
                     onPressed: _deleteRecording,
                     icon: const Icon(Icons.delete, color: Colors.red),
-                    label: const Text('Delete', style: TextStyle(color: Colors.red)),
+                    label: const Text('Delete',
+                        style: TextStyle(color: Colors.red)),
                   ),
                 ],
               ),

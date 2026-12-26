@@ -21,7 +21,10 @@ class EmptyState extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer.withAlpha(50),
+                color: Theme.of(context)
+                    .colorScheme
+                    .primaryContainer
+                    .withAlpha(50),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -79,7 +82,8 @@ class EmptyState extends StatelessWidget {
               icon: const Icon(Icons.add),
               label: const Text('Add Document'),
               style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
               ),
             ),
           ],

@@ -57,7 +57,8 @@ class EmbeddingService {
       return modelFile.path;
     }
 
-    throw Exception('Embedding model not found. Please download the model first.');
+    throw Exception(
+        'Embedding model not found. Please download the model first.');
   }
 
   static List<int> _wordPieceTokenize(String text) {
@@ -76,7 +77,9 @@ class EmbeddingService {
           while (remaining.isNotEmpty) {
             String bestSub = '';
             for (var i = remaining.length; i > 0; i--) {
-              final sub = i < remaining.length ? '##${remaining.substring(0, i)}' : remaining.substring(0, i);
+              final sub = i < remaining.length
+                  ? '##${remaining.substring(0, i)}'
+                  : remaining.substring(0, i);
               if (_vocab!.containsKey(sub)) {
                 bestSub = sub;
                 break;
@@ -84,7 +87,8 @@ class EmbeddingService {
             }
             if (bestSub.isNotEmpty) {
               tokens.add(_vocab![bestSub]!);
-              remaining = remaining.substring(bestSub.replaceFirst('##', '').length);
+              remaining =
+                  remaining.substring(bestSub.replaceFirst('##', '').length);
             } else {
               tokens.add(_vocab!['[UNK]'] ?? 100);
               break;
@@ -97,7 +101,8 @@ class EmbeddingService {
     } else {
       tokens.addAll([
         101,
-        ...words.expand((w) => w.split('').map((c) => c.codeUnitAt(0) % 30000 + 1)),
+        ...words
+            .expand((w) => w.split('').map((c) => c.codeUnitAt(0) % 30000 + 1)),
         102,
       ]);
     }
@@ -125,8 +130,14 @@ class EmbeddingService {
       attentionMask[i] = 1;
     }
 
-    final input = [inputBuffer.reshape(inputShape), attentionMask.reshape(inputShape), tokenTypeIds.reshape(inputShape)];
-    final outputMap = <int, Object>{0: List.filled(embeddingDim, 0.0).reshape([1, embeddingDim])};
+    final input = [
+      inputBuffer.reshape(inputShape),
+      attentionMask.reshape(inputShape),
+      tokenTypeIds.reshape(inputShape)
+    ];
+    final outputMap = <int, Object>{
+      0: List.filled(embeddingDim, 0.0).reshape([1, embeddingDim])
+    };
 
     _interpreter!.runForMultipleInputs(input, outputMap);
 

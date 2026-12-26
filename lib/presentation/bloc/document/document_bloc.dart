@@ -39,7 +39,7 @@ class DocumentBloc extends Bloc<DocumentEvent, DocumentState> {
     emit(DocumentLoading());
     try {
       final document = await _repository.addDocument(event.file);
-      
+
       final currentState = state;
       if (currentState is DocumentsLoaded) {
         final updatedDocs = [...currentState.documents, document];
@@ -48,8 +48,8 @@ class DocumentBloc extends Bloc<DocumentEvent, DocumentState> {
         final allDocs = await _repository.getAllDocuments();
         emit(DocumentsLoaded(allDocs));
       }
-      
-      add(ProcessDocument(document.id));
+
+      add(ProcessDocument(document.id, extractedText: document.extractedText));
     } catch (e) {
       emit(DocumentError('Failed to add document: $e'));
     }
@@ -78,18 +78,20 @@ class DocumentBloc extends Bloc<DocumentEvent, DocumentState> {
       if (document == null) return;
 
       emit(DocumentProcessing(document, 'Extracting text...'));
-      
-      final extractedText = await _repository.extractTextFromDocument(document);
-      
+
+      final extractedText = event.extractedText.isNotEmpty
+          ? event.extractedText
+          : await _repository.extractTextFromDocument(document);
+
       emit(DocumentProcessing(document, 'Chunking document...'));
-      
+
       await _repository.chunkDocument(
         document.copyWith(extractedText: extractedText),
         extractedText,
       );
 
       emit(DocumentProcessed(document));
-      
+
       final documents = await _repository.getAllDocuments();
       emit(DocumentsLoaded(documents));
     } catch (e) {

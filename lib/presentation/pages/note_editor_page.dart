@@ -102,8 +102,12 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
         title: const Text('Discard changes?'),
         content: const Text('You have unsaved changes.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Discard')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Discard')),
         ],
       ),
     );
@@ -123,9 +127,17 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
         appBar: AppBar(
           title: Text(_isEditing ? 'Edit Note' : 'New Note'),
           actions: [
-            IconButton(icon: const Icon(Icons.share), onPressed: _share, tooltip: 'Share'),
             IconButton(
-              icon: _isSaving ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.save),
+                icon: const Icon(Icons.share),
+                onPressed: _share,
+                tooltip: 'Share'),
+            IconButton(
+              icon: _isSaving
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.save),
               onPressed: _isSaving ? null : _save,
               tooltip: 'Save',
             ),
@@ -150,20 +162,22 @@ class _NoteEditorPageState extends State<NoteEditorPage> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                       child: DropdownButtonFormField<String>(
-                        value: _selectedNotebookId,
+                        initialValue: _selectedNotebookId,
                         decoration: const InputDecoration(
                           labelText: 'Notebook',
                           border: OutlineInputBorder(),
                           isDense: true,
                         ),
                         items: [
-                          const DropdownMenuItem(value: null, child: Text('None')),
+                          const DropdownMenuItem(
+                              value: null, child: Text('None')),
                           ..._notebooks.map((n) => DropdownMenuItem(
                                 value: n.notebookId,
                                 child: Text(n.name),
                               )),
                         ],
-                        onChanged: (v) => setState(() => _selectedNotebookId = v),
+                        onChanged: (v) =>
+                            setState(() => _selectedNotebookId = v),
                       ),
                     ),
                   Expanded(

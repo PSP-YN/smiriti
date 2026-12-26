@@ -16,7 +16,6 @@ dependencies:
   file_picker: ^8.0.5
   path_provider: ^2.1.1
   path: ^1.9.0
-  permission_handler: ^11.3.0
   shared_preferences: ^2.2.2
   intl: ^0.19.0
 
@@ -26,6 +25,7 @@ dependencies:
   equatable: ^2.0.5
 
   # Document parsing
+  syncfusion_flutter_pdf: ^28.1.33
   google_mlkit_text_recognition: ^0.13.0
 
   # Vector database and ML
@@ -36,7 +36,6 @@ dependencies:
   # Security and storage
   crypto: ^3.0.3
   flutter_secure_storage: ^9.2.4
-  encrypt: ^5.0.3
   uuid: ^4.3.3
   share_plus: ^10.0.0
   local_auth: ^2.3.0
@@ -44,7 +43,7 @@ dependencies:
   # Network and I/O
   ffi: ^2.1.0
   http: ^1.2.0
-  connectivity_plus: ^5.0.0
+  connectivity_plus: ^6.1.0
 
   # Media
   image_picker: ^1.1.2

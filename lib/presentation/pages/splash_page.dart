@@ -72,7 +72,10 @@ class _SplashPageState extends State<SplashPage> {
       final authed = await SecureStorageService.authenticateWithBiometrics(
         reason: 'Authenticate to unlock Smriti',
       );
-      if (authed && mounted) { _navigateHome(); return; }
+      if (authed && mounted) {
+        _navigateHome();
+        return;
+      }
       if (hasPin && mounted) {
         setState(() => _needsPinAuth = true);
         return;
@@ -108,8 +111,6 @@ class _SplashPageState extends State<SplashPage> {
       _navigateHome();
     } else {
       setState(() => _authFailed = true);
-      await Future.delayed(const Duration(seconds: 1));
-      if (mounted) await _runBiometricAuth();
     }
   }
 
@@ -150,10 +151,8 @@ class _SplashPageState extends State<SplashPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Spacer(),
-
                 AnimatedLogo(size: 120, animate: !_hasError && !_needsAuth),
                 const SizedBox(height: 32),
-
                 Text(
                   AppConstants.appName,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -167,9 +166,7 @@ class _SplashPageState extends State<SplashPage> {
                         color: colorScheme.onSurface.withAlpha(150),
                       ),
                 ),
-
                 const SizedBox(height: 48),
-
                 if (_needsPinAuth) ...[
                   const Icon(Icons.pin, size: 64),
                   const SizedBox(height: 16),
@@ -191,7 +188,8 @@ class _SplashPageState extends State<SplashPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  FilledButton(onPressed: _verifyPin, child: const Text('Unlock')),
+                  FilledButton(
+                      onPressed: _verifyPin, child: const Text('Unlock')),
                 ] else if (_needsAuth) ...[
                   Icon(
                     Icons.fingerprint,
@@ -218,7 +216,8 @@ class _SplashPageState extends State<SplashPage> {
                   LinearProgressIndicator(
                     value: _progress,
                     backgroundColor: colorScheme.primary.withAlpha(30),
-                    valueColor: AlwaysStoppedAnimation<Color>(colorScheme.primary),
+                    valueColor:
+                        AlwaysStoppedAnimation<Color>(colorScheme.primary),
                     borderRadius: BorderRadius.circular(4),
                     minHeight: 6,
                   ),
@@ -232,7 +231,8 @@ class _SplashPageState extends State<SplashPage> {
                         ),
                   ),
                 ] else ...[
-                  Icon(Icons.warning_amber, size: 48, color: Colors.orange.shade400),
+                  Icon(Icons.warning_amber,
+                      size: 48, color: Colors.orange.shade400),
                   const SizedBox(height: 16),
                   Text(
                     'Some features may be limited',
@@ -246,13 +246,12 @@ class _SplashPageState extends State<SplashPage> {
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
                         '${_failedSteps.length} component(s) failed to initialize',
-                        style: TextStyle(fontSize: 12, color: Colors.orange.shade600),
+                        style: TextStyle(
+                            fontSize: 12, color: Colors.orange.shade600),
                       ),
                     ),
                 ],
-
                 const Spacer(),
-
                 FadeAnimation(
                   delay: const Duration(milliseconds: 300),
                   child: Wrap(

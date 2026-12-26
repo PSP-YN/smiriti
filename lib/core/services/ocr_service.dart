@@ -180,11 +180,20 @@ class OCRService {
       image = img.grayscale(image);
 
       // 2. Sharpen edges
-      image = img.convolution(image, filter: [
-        0, -1, 0,
-        -1, 5, -1,
-        0, -1, 0,
-      ], div: 1, offset: 0);
+      image = img.convolution(image,
+          filter: [
+            0,
+            -1,
+            0,
+            -1,
+            5,
+            -1,
+            0,
+            -1,
+            0,
+          ],
+          div: 1,
+          offset: 0);
 
       // 3. Increase contrast slightly
       image = img.adjustColor(image, contrast: 1.25);
@@ -244,8 +253,7 @@ class OCRService {
     return OCRResult(
       text: recognizedText.text,
       blocks: blocks,
-      detectedScript:
-          preferredScript ?? _detectScript(recognizedText.text),
+      detectedScript: preferredScript ?? _detectScript(recognizedText.text),
       imageWidth: decoded?.width ?? 0,
       imageHeight: decoded?.height ?? 0,
     );

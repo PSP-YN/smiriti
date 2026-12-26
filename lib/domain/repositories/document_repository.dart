@@ -8,10 +8,11 @@ abstract class DocumentRepository {
   Future<Document?> getDocumentById(String id);
   Future<Document> addDocument(File file);
   Future<void> deleteDocument(String id);
-  
+
   Future<List<String>> extractTextFromDocument(Document document);
-  Future<List<DocumentChunk>> chunkDocument(Document document, List<String> extractedText);
-  
+  Future<List<DocumentChunk>> chunkDocument(
+      Document document, List<String> extractedText);
+
   Future<List<DocumentChunk>> searchSimilarChunks(
     String query, {
     int limit = 5,

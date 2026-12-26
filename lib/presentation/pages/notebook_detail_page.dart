@@ -66,22 +66,29 @@ class _NotebookDetailPageState extends State<NotebookDetailPage> {
                   final note = _notes[i];
                   return Card(
                     child: ListTile(
-                      title: Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      subtitle: Text(note.content, maxLines: 2, overflow: TextOverflow.ellipsis),
+                      title: Text(note.title,
+                          maxLines: 1, overflow: TextOverflow.ellipsis),
+                      subtitle: Text(note.content,
+                          maxLines: 2, overflow: TextOverflow.ellipsis),
                       trailing: PopupMenuButton<String>(
                         onSelected: (val) async {
                           if (val == 'delete') {
-                            await ObjectBoxStore.deleteNote(note.noteId);
+                            ObjectBoxStore.deleteNote(note.noteId);
                             await _loadNotes();
                           }
                         },
                         itemBuilder: (_) => [
-                          const PopupMenuItem(value: 'delete', child: Text('Delete', style: TextStyle(color: Colors.red))),
+                          const PopupMenuItem(
+                              value: 'delete',
+                              child: Text('Delete',
+                                  style: TextStyle(color: Colors.red))),
                         ],
                       ),
                       onTap: () => Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => NoteEditorPage(noteId: note.noteId)),
+                        MaterialPageRoute(
+                            builder: (_) =>
+                                NoteEditorPage(noteId: note.noteId)),
                       ).then((_) => _loadNotes()),
                     ),
                   );

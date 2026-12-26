@@ -101,8 +101,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             context,
             icon: Icons.camera_alt,
             title: 'Permissions',
-            body:
-                'Smriti requests the following Android permissions:\n\n'
+            body: 'Smriti requests the following Android permissions:\n\n'
                 '• Camera — to capture document photos for OCR\n'
                 '• Storage (READ) — to open documents from your files\n'
                 '• Internet — only for model downloads (optional)\n'
@@ -128,10 +127,20 @@ class PrivacyPolicyPage extends StatelessWidget {
 
           _section(
             context,
+            icon: Icons.cloud_outlined,
+            title: 'Optional Cloud AI Providers (BYOK)',
+            body:
+                'By default, Smriti runs offline. If you explicitly switch the Active AI Provider in Settings to OpenAI, Anthropic, or Google Gemini and enter your own API key, your query and relevant note excerpts are sent directly over HTTPS to that provider under their privacy policy. '
+                'Your API keys are stored encrypted on-device and are never shared with Smriti.',
+          ),
+
+          _section(
+            context,
             icon: Icons.mail_outline,
             title: 'Contact',
             body:
-                'Questions about privacy? This app was built as part of a college project.\n\n'
+                'For privacy questions or support, please open an issue or contact the maintainer at:\n'
+                'https://github.com/PSP-YN/smiriti\n\n'
                 'App: ${AppConstants.appName} v${AppConstants.appVersion}',
           ),
 
@@ -145,8 +154,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.verified_user,
-                    color: colorScheme.primary, size: 32),
+                Icon(Icons.verified_user, color: colorScheme.primary, size: 32),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
@@ -181,8 +189,7 @@ class PrivacyPolicyPage extends StatelessWidget {
           Row(
             children: [
               Icon(icon,
-                  size: 20,
-                  color: Theme.of(context).colorScheme.primary),
+                  size: 20, color: Theme.of(context).colorScheme.primary),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -201,10 +208,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               height: 1.6,
-              color: Theme.of(context)
-                  .colorScheme
-                  .onSurface
-                  .withAlpha(200),
+              color: Theme.of(context).colorScheme.onSurface.withAlpha(200),
             ),
           ),
         ],

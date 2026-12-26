@@ -30,6 +30,7 @@ class ObjectBoxChunk {
   });
 
   /// Store float64 (double) embeddings as float32 bytes to save space.
+  @Transient()
   List<double>? get embeddingFloats {
     if (embedding == null) return null;
     final bytes = Uint8List.fromList(embedding!);
@@ -69,7 +70,7 @@ class ObjectBoxChunk {
       position: json['position'] as int,
       createdAt: json['createdAt'] as String,
     )..id = json['id'] as int? ?? 0;
-    
+
     final emb = (json['embedding'] as List<dynamic>?)
         ?.map((e) => (e as num).toDouble())
         .toList();
