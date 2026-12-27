@@ -90,3 +90,14 @@ All entries are documentation-only audit activity. Application implementation, u
 - Confirmed README's MIT assertion has no matching root license file; GitHub metadata reports `license: null`. pubspec.lock contains 164 resolved package entries but no SBOM/license/advisory report.
 - Android AGP 9.3.1 / Gradle 9.5.0 / Kotlin 2.4.20 appears compatible on paper according to official documentation; no build was executed. iOS Podfile 15.5 and Xcode project 15.0 targets disagree.
 - No package install, license entitlement check, SBOM, dependency scan, build, CI run or code change was performed.
+
+
+
+## Remote consistency checkpoint — 28 December 2026
+
+- Verified main HEAD: `67f84f89dfd9097e05489eee6f6d83b2030b2ef7`.
+- Recursive tree: 330 entries / 248 blobs / 149 non-audit blobs / 99 audit Markdown files.
+- Compared all blob paths and SHAs against the 28 December starting baseline `7f905feae793fc2eaa58d746932f71080b45c02f`: 23 changed files, all under `audit/`; zero non-audit files changed.
+- Audit index has 102 relative links, zero missing targets; the only unlinked audit Markdown file is INDEX.md itself.
+- Corrected static test inventory remains 22 declared tests / 77 assertions across nine Dart test files; no tests were executed.
+- Audit status remains PARTIAL / NOT COMPLETE.
