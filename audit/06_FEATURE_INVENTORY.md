@@ -24,3 +24,15 @@ Status labels are based on inspected source, not runtime acceptance.
 | Delete document | Partial | File, ObjectBox document and chunks are removed; a separately created extracted-text note may remain. |
 | Android release build | Configured, not verified | Gradle build file exists; fallback may use debug signing when release signing is absent. |
 | iOS release / local inference | Scaffold only / unverified | iOS project files exist; local llama.cpp integration was not found in inspected source. |
+
+## Product-flow continuation — 28 December 2026
+
+| Feature | Updated status | New source evidence |
+|---|---|---|
+| Audio recording playback | NOT IMPLEMENTED | Play action only displays the file path in a snackbar; no playback engine is called. |
+| Audio file import | NOT IMPLEMENTED end-to-end | Import picker accepts PDF/TXT/MD and images; audio recorder writes a separate file but does not submit it to the document/RAG pipeline. |
+| Audio transcript indexing | BROKEN / simulated | Audio datasource persists the transcription service's non-empty placeholder text as extracted content; import flow indexes that text and creates a note from it. |
+| Clear All Data | PARTIAL / BROKEN | Deletes ObjectBox, secure storage, documents and model directories, but leaves `recordings/` and ordinary SharedPreferences values. |
+| Cloud provider consent | INCOMPLETE | Settings changes active provider directly without a point-of-selection consent/data-flow confirmation. |
+| PIN/app-lock toggle | INCONSISTENT | Turning biometric app lock off leaves a configured PIN enforced by SplashPage's separate PIN-presence branch. |
+| Markdown import | NOT IMPLEMENTED | Picker permits `.md`, but AppConstants.documentExtensions excludes `md`; datasource does not extract it. |
