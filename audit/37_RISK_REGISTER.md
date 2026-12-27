@@ -46,3 +46,12 @@ See [product-flow continuation evidence](./evidence/CONTINUATION_PRODUCT_FLOW_RE
 | SM-R26 | Chat history fixed to a single hard-coded session | Certain in inspected code | Low/Medium | P3 | Keep as explicit MVP scope or add conversation/session model. |
 
 See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
+
+
+## Licensing and platform build risks — 28 December 2026
+
+| ID | Risk | Likelihood | Impact | Priority | Mitigation |
+|---|---|---|---|---|---|
+| SM-R27 | README asserts MIT but repository has no root license file and GitHub metadata license is null | Certain from repository metadata/tree | High commercial/legal | P1 | Confirm ownership and add explicit approved license; verify all third-party/model rights. |
+| SM-R28 | iOS Podfile and Xcode project minimum deployment targets disagree (15.5 vs 15.0) | Certain from configuration | Medium | P1 | Align deployment targets and compile/test supported iOS matrix. |
+| SM-R29 | 164-package lockfile lacks SBOM/license/advisory evidence | Certain from current audit artifacts | Medium/High | P1 | Generate SBOM, package license report and dependency advisory scan. |
