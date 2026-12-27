@@ -21,7 +21,7 @@
 | 31_BUSINESS_AND_STARTUP_POTENTIAL.md | Buyer, revenue hypotheses, competitors and validation |
 | 37_RISK_REGISTER.md | Prioritised risk register |
 | 40_FINAL_AUDIT_VERDICT.md | Release and company-readiness verdict |
-| evidence/FILE_INVENTORY.md | Inspected file groups and missing artefacts |
+| 21_APPLICATION_FLOW_AND_FRONTEND_REVIEW.md | App lifecycle, BLoC ownership, import/deletion paths and UI implementation |\n| 22_ANDROID_IOS_NATIVE_AND_RELEASE_REVIEW.md | Native bridges, speech, manifests, signing and CI configuration |\n| 23_MODEL_RETRIEVAL_AND_DATA_INTEGRITY_REVIEW.md | Model integrity, embeddings, RAG, citations and persistence consistency |\n| AUDIT_CHANGELOG.md | Documentation-only audit activity and continuation checkpoints |\n| evidence/FILE_INVENTORY.md | Inspected file groups and missing artefacts |
 | evidence/TEST_EVIDENCE.md | Test files and execution evidence |
 | evidence/AUDIT_LIMITATIONS.md | Scope and limitations |
 
