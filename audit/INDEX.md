@@ -135,3 +135,6 @@
 ## Completion boundary
 
 The documents record inspected evidence, proposed architecture, risks and explicit verification gaps. They do not establish that the application works end-to-end or is production-ready. No tests, builds, device tests, penetration tests, network captures, customer interviews or legal reviews were executed in this continuation. See [00_EXECUTIVE_SUMMARY.md](./00_EXECUTIVE_SUMMARY.md), [40_FINAL_AUDIT_VERDICT.md](./40_FINAL_AUDIT_VERDICT.md) and [evidence/AUDIT_LIMITATIONS.md](./evidence/AUDIT_LIMITATIONS.md).
+
+- [CONTINUATION_SOURCE_REVIEW_2026-12-27.md](./evidence/CONTINUATION_SOURCE_REVIEW_2026-12-27.md)
+- [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md)
