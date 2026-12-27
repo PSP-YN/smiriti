@@ -54,7 +54,7 @@ Evidence: `DocumentLocalDataSourceImpl.saveDocument` copies the source file befo
 
 ### SM-IMPORT-02 — Markdown appears selectable but has no dedicated datasource extraction
 **Severity:** Medium | **Status:** CONFIRMED FROM SOURCE  
-Evidence: import picker allows `md`; datasource dispatches only configured document extensions and text extraction branch checks `txt` only (see `document_local_datasource.dart`). Markdown may therefore fall through to an empty extracted-text list unless its extension is included in the app constants' text set and the dispatch branch handles it. This needs direct verification against `AppConstants.documentExtensions`; do not claim Markdown import works until tested.
+Evidence: import picker allows `md`; datasource dispatches only configured document extensions and text extraction branch checks `txt` only (see `document_local_datasource.dart`). `AppConstants.documentExtensions` contains only `pdf` and `txt`, so `.md` is not handled by the datasource's document branch and falls through to an empty extracted-text list. This is confirmed from `lib/core/constants/app_constants.dart` and `lib/data/datasources/document_local_datasource.dart`.
 
 ## Other observations
 
