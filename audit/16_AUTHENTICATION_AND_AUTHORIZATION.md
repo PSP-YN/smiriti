@@ -30,3 +30,11 @@ For a personal offline app, do not add account registration merely for conventio
 ## Verification status
 
 No device-level biometric/PIN bypass test, brute-force test, root/jailbreak test, keychain inspection or account-system test was performed. Local authentication code exists but is not security-certified.
+
+## Additional auth-flow verification — 28 December 2026
+
+- **SM-AUTH-07 (Medium):** Settings `_toggleAppLock(false)` only writes the biometric app-lock flag. If a PIN remains configured, SplashPage still enforces PIN in its `else if (hasPin)` branch when biometric app lock is disabled. The setting and effective gate therefore disagree. Decide whether PIN is an independent lock or subordinate to the app-lock setting, then make the state machine and copy consistent.
+- The inspected PIN flow still has no attempt counter, progressive delay or lockout; custom repeated SHA-256 remains a weak bespoke construction relative to a reviewed password KDF.
+- Detailed source paths: [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
+
+No device-level authentication bypass test was run.
