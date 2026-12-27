@@ -17,3 +17,13 @@ The source manifest declares Flutter/Dart, ObjectBox, TFLite, Syncfusion PDF, Go
 5. Verify all icon, image, font, dataset and model assets are original or properly licensed.
 
 No legal opinion or licence entitlement was verified. A package's availability on pub.dev does not prove unrestricted commercial usage.
+
+## Online lockfile/license and build-tool review — 28 December 2026
+
+- **SM-LIC-01 (High commercial/legal blocker):** README claims MIT, but recursive tree contains no root LICENSE/COPYING file and GitHub repository metadata reports `license: null`. The MIT claim is unsupported until an explicit license and ownership rights are confirmed.
+- **SM-DEP-01 (Medium):** pubspec.lock pins 164 package entries with resolved versions and hashes, but no SPDX license inventory, SBOM or advisory scan is included.
+- Resolved Syncfusion Flutter PDF/Core version is 28.2.12; ObjectBox packages resolve to 2.5.1. Their commercial/native runtime terms and entitlement remain unverified.
+- Android plugin versions appear compatible on paper: AGP 9.3.1 requires Gradle 9.5.0 and the wrapper is 9.5.0; Kotlin Gradle plugin 2.4.20 is within its published compatibility range for Gradle 9.5.0 and AGP 9.3.1. No build was run.
+- iOS Podfile sets 15.5 while Xcode project build settings include 15.0. Align the minimum deployment target and verify CocoaPods/Xcode compilation.
+
+See [CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md](./evidence/CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md) and official references in [EXTERNAL_REFERENCES.md](./evidence/EXTERNAL_REFERENCES.md).
