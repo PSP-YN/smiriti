@@ -23,3 +23,13 @@
 - A dedicated Android/iOS offline inference integration that passes native model acceptance.
 
 The captured recursive tree contains 325 entries: 149 non-audit application/documentation/configuration blobs and 94 audit Markdown blobs. The inventory is remote default-branch evidence only; not a local working-tree or full dependency SBOM.
+
+## New remote snapshot — 27 December 2026
+
+After the continuation source-review report was added, the verified `main` commit was `cd2d89ae7e3e5d8d72883dadedb7fb22eee20215`, with recursive tree SHA `d8e503a23ef4c941a7f4c62cabcf79fb248fadc5`:
+
+- 326 tree entries.
+- 244 blobs total.
+- 149 non-audit blobs (unchanged from the previous source snapshot).
+- 95 audit Markdown files (one new continuation review).
+- No application source/configuration/test files were changed by the audit-document addition.
