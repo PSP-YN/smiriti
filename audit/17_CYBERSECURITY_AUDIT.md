@@ -37,3 +37,14 @@
 Prioritise encrypted persistence and deletion, model artifact integrity, provider-consent UX, PIN throttling, file/parser resource limits and release-signing enforcement. Test on rooted/non-rooted Android devices and iOS builds as applicable.
 
 No exploit, code execution, secret rotation, penetration test or real-device security test was performed. No credentials were read or changed by this audit.
+
+## Online source continuation — 28 December 2026
+
+Additional source evidence and finding IDs are recorded in [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md).
+
+- **SM-SEC-12 (Medium):** custom 10,000-round salted SHA-256 PIN derivation is used; inspected splash verification has no attempt counter, progressive delay or lockout. Replace with a reviewed password KDF and a deliberate retry policy.
+- **SM-SEC-13 (Medium / verification gap):** a 32-byte secure-storage key is created, but its presence does not prove files and ObjectBox records are encrypted with it. The inspected document/database path remains plaintext absent a demonstrated encryption layer.
+- Reconfirmed **SM-SEC-05**: all three GGUF entries use `sha256_placeholder`, causing checksum verification to be skipped.
+- Reconfirmed **SM-SEC-04**: remote provider requests receive RAG prompts assembled with retrieved document chunks.
+
+No penetration test, runtime test, credential access or device inspection was performed.
