@@ -68,3 +68,18 @@ The repository contains separate pages for home, chat, import/capture, audio rec
 ## Verification limitations
 
 No Flutter runtime, emulator, physical device, accessibility scanner or automated test command was available during this remote source inspection. All runtime claims remain UNVERIFIED until executed locally.
+
+## Product-flow continuation — 28 December 2026
+
+Additional confirmed defects from the user-facing path:
+
+1. **Clear All Data incomplete:** `SettingsPage._clearAllData` removes ObjectBox, secure storage, `documents/` and `models/`, but does not delete `recordings/` or clear SharedPreferences. This leaves audio recordings and ordinary settings such as theme/onboarding state.
+2. **Audio recorder Play button is non-functional:** it only shows the file path; no audio player is invoked.
+3. **Audio import not wired:** the picker allows PDF/TXT/MD plus image selection; recorder output is not sent to the datasource or RAG pipeline.
+4. **Placeholder transcript becomes indexed data:** datasource accepts non-empty placeholder text from AudioTranscriptionService; ImageCapturePage then indexes it and saves a note.
+5. **Cloud provider selection is immediate:** `_saveProvider` persists the selected provider without a consent dialog explaining that query and retrieved document excerpts can be transmitted.
+6. **PIN toggle mismatch:** disabling biometric app lock leaves the PIN gate active if a PIN exists.
+7. **Markdown mismatch confirmed:** `ImageCapturePage` allows MD, but `AppConstants.documentExtensions` contains only PDF/TXT, so datasource falls through without extracting Markdown text.
+8. **Import resource limits:** PDF parser reads the full file into memory; no explicit size/page/resource ceiling was found in the inspected path. Treat exploitability as untested.
+
+Detailed evidence and remediation gates: [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
