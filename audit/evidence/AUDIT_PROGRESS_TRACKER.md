@@ -1,0 +1,90 @@
+# Audit Progress Tracker — Smriti
+
+**Last updated:** 2026-12-28 (Asia/Kolkata)  
+**Repository:** https://github.com/PSP-YN/smiriti  
+**Working branch:** `main`  
+**Last source baseline checked:** `7f905feae793fc2eaa58d746932f71080b45c02f`  
+**Method:** GitHub online integration only. No local machine or Desktop Commander.
+
+## Current status
+
+<badge>PARTIAL / NOT COMPLETE</badge>
+
+The audit pack is substantial, but a complete repository audit cannot be claimed. The source tree contains 149 non-audit blobs, including 59 Dart files and 9 Dart test files. Selected major source paths have been inspected, but not every non-audit blob has been read line-by-line. No tests/builds/device checks/security runtime tests were executed.
+
+## Verified repository snapshot
+
+At the beginning of the 28 December continuation:
+- 326 tree entries / 244 blobs
+- 149 non-audit blobs
+- 95 audit Markdown files
+- Main HEAD: `7f905feae793fc2eaa58d746932f71080b45c02f`
+
+Two continuation evidence reports have since been created:
+- `evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md`
+- `evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md`
+
+Audit-only changes were compared against the source baseline; no file outside `audit/` changed in the continuation.
+
+## Work completed / source paths inspected
+
+| Area | Status | Evidence / boundary |
+|---|---|---|
+| Repository tree, README, pubspec and commit history | PARTIAL / reviewed | Remote tree and selected history; not every blob/history page |
+| Product thesis, feature inventory, roadmap and startup reports | DOCUMENTED | Existing audit documents; customer demand/revenue not independently validated |
+| Core LLM/model/embedding/OCR/audio/security/network services | PARTIAL / key paths reviewed | `llm_service`, `model_manager`, `embedding_service`, `ocr_service`, `audio_transcription_service`, `secure_storage_service`, `remote_llm_service`, `http_client`, `app_initializer` |
+| Frontend screens | PARTIAL / major screens reviewed | Home, chat, import, audio recorder, model download, note editor, notebook detail, onboarding, privacy, settings, splash, summarize |
+| BLoC/state | PARTIAL / reviewed | Chat and document BLoCs, events and states |
+| Data layer | PARTIAL / reviewed | Datasource, repository, ObjectBox store, document/chunk entities and selected models |
+| Android native/platform | PARTIAL / key paths reviewed | Manifest, Gradle, CMake, C++ bridge, Kotlin bridge, network security, FileProvider paths, Android workflow |
+| iOS platform | PARTIAL / selected paths reviewed | Info.plist, privacy manifest, AppDelegate; Podfile/Xcode build/signing not fully inspected |
+| GitHub workflows | CONFIGURATION INSPECTED | Android/iOS workflow metadata reports active; queried run list empty; no workflow executed |
+| Dart test suite | STATIC INVENTORY ONLY | Nine test files, 22 declared tests, corrected 77 assertions; tests not run |
+| Security/privacy | STATIC SOURCE REVIEW ONLY | No device/penetration/network/deletion-forensics tests |
+| Business/market | HYPOTHESES DOCUMENTED | No interviews, paid pilots, pricing tests or validated revenue |
+| Architecture and diagrams | DOCUMENTED | Source-derived current and proposed design; not runtime validated |
+
+## Verified high-priority findings
+
+1. Local LLM inference is simulated; the native bridge is a stub and is not connected to Dart FFI.
+2. Audio transcription returns fabricated duration/segments/text; that placeholder can be persisted and indexed.
+3. Embedding model is absent from the download catalogue and repository tree; tokenizer fallback is synthetic.
+4. All GGUF catalogue hashes are placeholders; download checksum verification is bypassed and URLs are mutable.
+5. Android release configuration falls back to debug signing if production signing is absent.
+6. Cloud provider selection has no point-of-selection consent; RAG prompt can include retrieved document excerpts.
+7. README, onboarding, settings and privacy policy make absolute offline claims that conflict with optional cloud providers.
+8. Clear All Data omits recordings and ordinary SharedPreferences.
+9. Audio recorder Play action does not play audio; audio recording is not connected to document import/RAG.
+10. PIN app-lock state is inconsistent: disabling biometric app lock does not remove an existing PIN startup gate.
+11. Markdown is selectable in the import picker but not supported by AppConstants/datasource dispatch.
+12. PDF import reads the entire file into memory; explicit size/page/resource limits were not found in the reviewed path.
+13. AppInitializer can mark optional services successful after inner catch blocks swallow initialization errors.
+
+See the two continuation reports and linked security, privacy, AI, DevOps, feature and application-flow audits for file-level evidence.
+
+## Remaining work before audit completion
+
+### Static source review
+- Read every remaining non-audit blob or explicitly classify generated/binary/metadata files as not applicable.
+- Finish all remaining data models, UI widgets, BLoC paths, error handling and generated ObjectBox schema review.
+- Review full Android Gradle settings, ProGuard, wrapper, native channels and all manifest variants.
+- Review iOS Podfile, project build settings, entitlements, signing and platform privacy requirements.
+- Review pubspec.lock and dependency tree for exact versions, transitive dependencies, known advisories and license compatibility.
+- Reconcile all README/onboarding/privacy/settings claims with actual source behavior.
+- Reconcile feature matrix, risk register, task breakdown, acceptance criteria and final verdict.
+
+### Runtime and operational evidence
+- Run formatter, analyzer, tests, Android build and iOS build only through a user-authorized, cost-safe execution route. GitHub workflow definitions are active; do not trigger them without explicit permission because the user's Actions usage constraint remains important.
+- Device test document import, OCR, RAG, citation quality, audio, app lock, deletion, backup/restore, low-memory and offline behavior.
+- Network capture local vs cloud mode.
+- Security test file parsing, model integrity, data-at-rest, PIN throttling, lifecycle lock and deletion.
+- Validate model licences, API provider terms and app-store disclosures.
+- Conduct customer interviews and willingness-to-pay tests before treating startup feasibility as validated.
+
+## Operating controls
+
+- Use GitHub online integration only; do not use Desktop Commander or the user's computer.
+- Do not trigger/enable/disable Actions or change repository settings.
+- Do not modify application source, tests, secrets, deployments, releases or production data.
+- Continue documentation-only commits under `audit/`.
+- Preserve PARTIAL status until every required area has evidence and limitations are reconciled.
