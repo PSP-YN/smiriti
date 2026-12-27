@@ -54,3 +54,16 @@ Do not add agentic workflows, fine-tuning or a vector database service. First ma
 ## Limitations
 
 No model was downloaded, loaded or benchmarked. No dataset, model license or provider API was accessed. All runtime AI claims remain UNVERIFIED unless explicitly marked as simulated/stubbed from source.
+
+## Additional source verification — 28 December 2026
+
+Detailed evidence: [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md).
+
+- **SM-AI-01:** `LLMService._initContext` does not bind the native functions; local generation calls a simulation path. JNI bridge is not connected to the Dart service.
+- **SM-AI-02:** all three GGUF catalogue hashes are literal placeholders; download integrity checks are skipped. URLs are mutable `resolve/main` references and byte-size limits are not enforced.
+- **SM-AI-03:** model `minRamMB` metadata is not checked by `canDownloadModel`; that method only checks connectivity.
+- **SM-AI-04:** embedding service expects a TFLite model absent from the tree and absent from the GGUF catalogue. Fallback character-derived token IDs are not MiniLM tokenization.
+- **SM-AI-05:** audio service fabricates duration, segments, placeholder transcript and confidence; `isAvailable()` always returns true.
+- The remote RAG path can send retrieved document excerpts to external providers. Local-only claims must be scoped to local provider mode and verified with network capture.
+
+No model download, model inference, benchmark, network capture or runtime test was performed.
