@@ -96,3 +96,12 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 - Added SM-DATA-04 (parser/OCR/audio failure markers indexed as source content), SM-DATA-05 (scalar IDs/no enforced cascades), SM-DATA-06 (filesystem/database lifecycle not atomic), SM-PROD-01 (keyword/excerpt fallback is not semantic summarization), SM-CHAT-01 (single hard-coded chat session), and the no-op datasource chunk-save contract finding.
 - Updated database, feature inventory, application-flow and risk reports. These are static findings; no runtime failure was reproduced.
 - Current audit status remains PARTIAL / NOT COMPLETE.
+
+
+## Build, dependency and license review — 28 December 2026
+
+- Reviewed Android build plugin/wrapper versions, ProGuard, iOS Podfile/Xcode target settings, pubspec.lock and repository license metadata.
+- Confirmed README's MIT statement is unsupported by a root license file; GitHub metadata returns `license: null`. Lockfile contains 164 resolved package entries; no SBOM or license/advisory scan exists in the audit evidence.
+- Android AGP 9.3.1 / Gradle 9.5.0 / Kotlin 2.4.20 appears compatible according to official matrices, but compilation is unverified. iOS Podfile/Xcode deployment target mismatch remains.
+- Added [CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md](./CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md) and updated licensing/build risk reports.
+- Audit remains PARTIAL / NOT COMPLETE.
