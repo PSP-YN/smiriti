@@ -46,3 +46,12 @@ Status: PARTIAL / NOT COMPLETE.
 - Confirmed user-visible dead audio playback control, disconnected audio import, indexing of fabricated transcription text, incomplete Clear All Data cleanup, missing point-of-selection cloud consent, app-lock/PIN toggle mismatch and unsupported Markdown import.
 - PDF full-file memory loading was observed; no dynamic file-fuzzing or resource-exhaustion test was performed.
 - No runtime/build/test/device/network/forensic checks were run. Audit remains PARTIAL / NOT COMPLETE.
+
+
+## Data-model continuation — 28 December 2026
+
+- Additional GitHub-only source review covered the error handler, ObjectBox models, domain entities, chat BLoC/page, summarization page and generated ObjectBox schema excerpt.
+- Identified additional static data-integrity risks: non-empty parser/OCR/audio error markers can be indexed; notebook/document cascades are not enforced by explicit ObjectBox relations; filesystem/database operations are not shown as atomic; summary fallback is keyword/excerpt output; chat uses one hard-coded session.
+- No dynamic parser failure, database corruption, partial-delete scenario, summary-quality test or chat session test was executed.
+- No local computer, Desktop Commander, GitHub Actions, app implementation, secrets, deployment or release was used/changed.
+- Audit remains PARTIAL / NOT COMPLETE.
