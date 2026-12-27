@@ -94,7 +94,7 @@ The current implementation does not substantiate several earlier weekly-summary 
 
 ## 8. Test inventory — independent static recount
 
-All nine Dart test files were fetched and their test declarations counted. The result is **22 declared tests and 82 expect() assertions** across the files inspected:
+All nine Dart test files were fetched and their test declarations counted. The result is **22 declared tests and 77 expect() assertions** across the files inspected:
 
 | Test file | Declared tests | Main coverage |
 |---|---:|---|
