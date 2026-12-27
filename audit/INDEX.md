@@ -1,0 +1,28 @@
+# Smriti Audit Index
+
+**Audit snapshot:** 27 December 2026 (Asia/Kolkata)  
+**Status:** PARTIAL / NOT COMPLETE · source-based review, not production certification  
+**Revised portfolio score:** 46/100.
+
+| Document | Scope |
+|---|---|
+| 00_EXECUTIVE_SUMMARY.md | Findings and completion status |
+| 01_REPOSITORY_PROFILE.md | Product identity, stack and repository footprint |
+| 02_ORIGINAL_IDEA_AND_CLAIMS.md | Original thesis and claim verification |
+| 06_FEATURE_INVENTORY.md | Feature-by-feature status |
+| 07_IMPLEMENTATION_STATUS.md | Implementation evidence |
+| 08_GAP_ANALYSIS.md | Prioritised engineering gaps |
+| 09_TECHNICAL_ARCHITECTURE.md | Current and target architecture |
+| 17_CYBERSECURITY_AUDIT.md | Security findings and threat scenarios |
+| 18_PRIVACY_AND_DATA_LIFECYCLE.md | Data flows, disclosure and deletion |
+| 19_DEPENDENCY_AND_LICENSE_REVIEW.md | Dependency/model licensing diligence |
+| 20_TESTING_AND_QUALITY_ASSURANCE.md | Test inventory and acceptance plan |
+| 29_PRODUCT_ROADMAP.md | P0/P1/P2 delivery sequence |
+| 31_BUSINESS_AND_STARTUP_POTENTIAL.md | Buyer, revenue hypotheses, competitors and validation |
+| 37_RISK_REGISTER.md | Prioritised risk register |
+| 40_FINAL_AUDIT_VERDICT.md | Release and company-readiness verdict |
+| evidence/FILE_INVENTORY.md | Inspected file groups and missing artefacts |
+| evidence/TEST_EVIDENCE.md | Test files and execution evidence |
+| evidence/AUDIT_LIMITATIONS.md | Scope and limitations |
+
+The audit contains source-based findings from selected core application paths. It does not certify the entire application or establish production readiness. See the root executive summary and limitations before relying on any finding.
