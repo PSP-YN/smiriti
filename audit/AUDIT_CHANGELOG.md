@@ -65,3 +65,10 @@ All entries are documentation-only audit activity. Application implementation, u
 - Confirmed Clear All Data omits `recordings/` and ordinary SharedPreferences; audio Play is a snackbar-only placeholder; audio import is not wired; placeholder transcription can be indexed as source content; cloud provider switching has no point-of-selection consent; PIN remains required after biometric app-lock toggle is disabled; Markdown is selectable but not supported by the extension dispatch.
 - Confirmed PDF extraction reads the complete file into memory; no explicit size/page resource guard was found in the inspected path. Exploitability is not reproduced.
 - No source or runtime changes, CI runs, deployments or releases were made. Audit remains PARTIAL / NOT COMPLETE.
+
+
+## Audit progress tracker — 28 December 2026
+
+- Added [AUDIT_PROGRESS_TRACKER.md](./evidence/AUDIT_PROGRESS_TRACKER.md) to record the actual static-review coverage, verified source findings and remaining evidence requirements.
+- Tracker explicitly distinguishes inspected source from runtime verification; current audit status remains PARTIAL / NOT COMPLETE.
+- Operating instruction for this continuation: GitHub online integration only; no Desktop Commander/local computer; no Actions execution or settings changes.
