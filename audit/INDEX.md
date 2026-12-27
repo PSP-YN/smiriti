@@ -140,3 +140,5 @@ The documents record inspected evidence, proposed architecture, risks and explic
 - [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md)
 
 - [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md)
+
+- [AUDIT_PROGRESS_TRACKER.md](./evidence/AUDIT_PROGRESS_TRACKER.md)
