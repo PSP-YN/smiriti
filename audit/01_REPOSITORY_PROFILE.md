@@ -9,7 +9,7 @@
 Smriti is described as an offline-first personal document notebook for Android. Its intended workflow is import PDFs, text, images and audio; extract text; index content locally; ask natural-language questions; and return answers with document/page citations.
 
 ## Repository footprint
-The current inspected default-branch tree contains 253 entries: 149 non-audit blob files and 29 audit Markdown files (178 blobs total). The application is primarily Flutter/Dart with Android Kotlin/C++ bridge scaffolding, an iOS Flutter scaffold, ObjectBox persistence, Syncfusion PDF extraction, Google ML Kit text recognition, optional remote LLM adapters, and nine Dart test files.
+The current inspected default-branch tree contains 325 entries: 149 non-audit application/documentation/configuration blobs and 94 audit Markdown files (243 blobs total). The application is primarily Flutter/Dart with Android Kotlin/C++ bridge scaffolding, an iOS Flutter scaffold, ObjectBox persistence, Syncfusion PDF extraction, Google ML Kit text recognition, optional remote LLM adapters, and nine Dart test files.
 
 ## Stack observed
 - Flutter / Dart; pubspec declares Dart SDK ^3.3.0 and app version 1.0.0+1.
