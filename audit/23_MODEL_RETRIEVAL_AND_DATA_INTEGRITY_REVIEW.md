@@ -41,7 +41,7 @@
 ## Import and data consistency
 
 - PDF import extracts selectable text only. Scanned/image-only PDFs receive a placeholder instead of page rasterization plus OCR.
-- Images use ML Kit OCR; only the Latin recognizer is initialized by default in the inspected service path. Multiscript behavior requires explicit verification.
+- Images use ML Kit OCR; only the Latin recognizer is initialized by default. The script selector has explicit Japanese/Korean/Chinese cases, but Devanagari falls through to the Latin recognizer despite being represented in the OCRScript enum and detector. Devanagari OCR is therefore not correctly wired in this path.
 - Audio transcription produces synthetic segments and explanatory placeholder text.
 - Video file types are routed to the audio extraction path without an evidenced frame extraction or audio demux pipeline.
 - Image import may create a document/chunk record and a separate note with extracted text. Deleting a document does not visibly delete the related note.
@@ -58,6 +58,8 @@
 | SM-DATA-05 | High | Database and source files lack visible application-level encryption. | Device forensic test, backup test and encryption-at-rest design review. |
 | SM-DATA-06 | Medium | Scanned PDFs lack OCR fallback. | Test born-digital, scanned and mixed PDFs. |
 | SM-DATA-07 | Medium | Audio/video indexing paths are placeholders or incomplete. | Test real media files and confirm transcription/frame extraction. |
+| SM-DATA-09 | Medium | Devanagari is detected/declared but routes to the Latin OCR recognizer. | Add explicit Devanagari recognizer mapping and a Kannada/Devanagari/Latin corpus test. |
+| SM-DATA-10 | Medium | Notebook deletion leaves linked notes orphaned. | Delete notebook and verify notes are deleted, reassigned or explicitly preserved by product design. |
 | SM-DATA-08 | Medium | RAG scores and citations are heuristic. | Evaluate retrieval and claim-level citations against labelled queries. |
 
 ## Required target pipeline
