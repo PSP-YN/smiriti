@@ -29,3 +29,13 @@ India DPDP Act/rules and other jurisdictional requirements require current quali
 
 ## Research limitations
 No external web research was performed during this continuation. Competitor feature claims and vendor/model license terms are not independently benchmarked or certified. Before launch, verify official current documentation, model cards, licenses, API pricing and app-store policies.
+
+## Official platform guidance checked — 28 December 2026
+
+- Android Developers, [Sign your app](https://developer.android.com/studio/publish/app-signing): debug certificates are insecure by design; release distribution requires the appropriate private signing/upload key. Used to validate the risk of the repository's debug-signing fallback.
+- Android Developers, [Build your app from the command line](https://developer.android.com/build/building-cmdline): release signing requires a configured private key and certificate.
+
+These references support the release-signing recommendation only. They do not establish that Smriti has been built, signed or published.
+
+## Online source evidence
+- [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./CONTINUATION_PLATFORM_REVIEW_2026-12-28.md): remote source paths, model integrity, workflow metadata and privacy findings. GitHub online integration only; no CI run or runtime test.
