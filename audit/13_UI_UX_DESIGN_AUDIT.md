@@ -43,3 +43,14 @@ Keep Material 3 as the baseline. Define semantic color tokens for surface, prima
 ## Verification
 
 No screenshot review, user study, accessibility scan, TalkBack/VoiceOver test, contrast measurement or device-size test was performed.
+
+## Product-flow recheck — 28 December 2026
+
+- **Audio playback is a dead control:** the Play button calls a method that only shows the saved path in a snackbar. Implement playback or remove the control.
+- **Clear All Data is not complete:** the confirmation says settings will be deleted, but the cleanup omits `recordings/` and SharedPreferences. Explain exact scope and verify deletion.
+- **Privacy copy is internally contradictory:** the same policy first promises that no data is ever transmitted, then documents cloud BYOK transmission. Settings/onboarding also repeat absolute offline claims.
+- **Provider selection lacks just-in-time consent:** Settings writes the active provider immediately without explaining the future prompt/document-excerpt egress.
+- **Audio import is not connected to the library:** recorder files are stored separately and are not submitted to document indexing; the document picker excludes audio.
+- **App lock control is inconsistent:** disabling biometric app lock does not disable an existing PIN gate at startup.
+
+Detailed file evidence: [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
