@@ -109,7 +109,7 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 
 ## Final remote checkpoint for this continuation — 28 December 2026
 
-- Verified current main HEAD: `67f84f89dfd9097e05489eee6f6d83b2030b2ef7`.
+- Pre-checkpoint main HEAD snapshot (before the final checkpoint documentation commits): `67f84f89dfd9097e05489eee6f6d83b2030b2ef7`.
 - Remote tree: 330 entries, 248 blobs, 149 non-audit blobs and 99 audit Markdown files.
 - Compared against the source baseline at start of this continuation: 23 changed blobs, all under `audit/`; zero application/configuration/test files changed.
 - Audit INDEX contains 102 relative links with no missing targets; INDEX.md is the only intentionally self-unlinked audit Markdown file.
