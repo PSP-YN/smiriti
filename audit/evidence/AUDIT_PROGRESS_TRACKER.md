@@ -88,3 +88,11 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 - Do not modify application source, tests, secrets, deployments, releases or production data.
 - Continue documentation-only commits under `audit/`.
 - Preserve PARTIAL status until every required area has evidence and limitations are reconciled.
+
+
+## Additional data-model and product logic review — 28 December 2026
+
+- Reviewed the error handler, ObjectBox chat/note/notebook models, domain document/chunk entities, ChatBloc, ChatPage, SummarizePage and generated ObjectBox schema excerpt.
+- Added SM-DATA-04 (parser/OCR/audio failure markers indexed as source content), SM-DATA-05 (scalar IDs/no enforced cascades), SM-DATA-06 (filesystem/database lifecycle not atomic), SM-PROD-01 (keyword/excerpt fallback is not semantic summarization), SM-CHAT-01 (single hard-coded chat session), and the no-op datasource chunk-save contract finding.
+- Updated database, feature inventory, application-flow and risk reports. These are static findings; no runtime failure was reproduced.
+- Current audit status remains PARTIAL / NOT COMPLETE.
