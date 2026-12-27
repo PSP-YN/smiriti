@@ -41,5 +41,18 @@ All entries are documentation-only audit activity. Application implementation, u
 - Reviewed the home/chat screens, shared UI widgets, theme/animation system and domain entities.
 - Cross-checked the original first commit and weekly planning/status files against current main. Historical production-ready and feature-complete claims are not supported by current implementation evidence.
 - Confirmed the current main tree does not contain the previously claimed `lib/core/services/encryption_service.dart`; the file appears in initial history but not the current tree.
-- Independently recounted all nine Dart test files: 22 declared tests and 82 assertions. Coverage is predominantly model serialization/entity and type-definition testing; no runtime tests were executed.
+- Independently recounted all nine Dart test files: 22 declared tests and 77 assertions. Coverage is predominantly model serialization/entity and type-definition testing; no runtime tests were executed.
 - No source, configuration, test or deployment file was modified.
+
+
+## Online-only continuation — 28 December 2026
+
+- Continued using GitHub's online integration only, at the user's direction. No Desktop Commander or local computer was used.
+- Reviewed README, pubspec, Android manifest/Gradle/CMake/JNI bridge, iOS Info.plist/privacy manifest, both workflow YAML files and workflow metadata, model manager, LLM, embedding, OCR, audio transcription, secure storage, remote provider, RAG, dependency injection and splash initialization.
+- Created [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md) and appended verified findings to security, DevOps, native-platform, AI and privacy reports.
+- Confirmed the remote tree at the start of this continuation: 326 entries / 244 blobs / 149 non-audit blobs / 95 audit Markdown files. Current branch HEAD at the start was `7f905feae793fc2eaa58d746932f71080b45c02f`.
+- Android and iOS workflow metadata both reported `active`; the queried Actions runs endpoint returned an empty collection. No workflow was triggered or changed. Repository-level Actions permissions/billing state was not inferred.
+- Corrected the earlier test inventory assertion total to **77** (22 declared tests across nine files); none were executed. The previous 82 figure was a counting error.
+- Newly documented: debug-signing fallback, placeholder model hashes, unpinned model URLs, unenforced RAM metadata, absent embedding model, synthetic tokenizer fallback, fabricated audio transcription, custom PIN hashing/no throttling, privacy claim mismatch and swallowed initializer errors.
+- All changes were audit documentation only. Application code, tests, secrets, workflows, repository settings, releases and deployments were not modified.
+- Audit remains PARTIAL / NOT COMPLETE. Remaining review includes uninspected application paths and runtime/build/device/security validation, which cannot be established by GitHub source inspection alone.
