@@ -39,3 +39,13 @@ These references support the release-signing recommendation only. They do not es
 
 ## Online source evidence
 - [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./CONTINUATION_PLATFORM_REVIEW_2026-12-28.md): remote source paths, model integrity, workflow metadata and privacy findings. GitHub online integration only; no CI run or runtime test.
+
+
+## Build toolchain compatibility references — 28 December 2026
+
+- Android Developers, [About the Android Gradle Plugin](https://developer.android.com/build/releases/about-agp): AGP 9.3 requires Gradle 9.5.0. The repository uses AGP 9.3.1 and Gradle 9.5.0.
+- Kotlin, [Gradle configuration and compatibility](https://kotlinlang.org/docs/gradle-configure-project.html): Kotlin Gradle plugin 2.4.20–2.4.21 supports Gradle 7.6.3–9.7.0 and AGP 8.5.2–9.3.1. The repository's declared Android version trio is compatible on paper; no build was run.
+- Gradle, [9.5.0 release notes](https://docs.gradle.org/9.5.0/release-notes.html): Gradle 9.5.0 release information.
+
+## License/build review evidence
+- [CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md](./CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md): root license absence, lockfile inventory, Android version compatibility and iOS deployment target mismatch.
