@@ -26,3 +26,11 @@ All entries are documentation-only audit activity. Application implementation, u
 - Local working-tree state: unavailable because the registered Desktop Commander device was offline during this continuation.
 - Additional source review confirmed notebook deletion orphaning, incomplete Clear All Data cleanup, Devanagari OCR routing to Latin, weak/conditional test coverage, and added frontend/backend/database/authentication/AI/accessibility audit documents.
 - Next audit work: inspect remaining presentation, platform, configuration and test modules; inspect remaining unreviewed application source files and execute Flutter/build/device/security tests when the local development machine is available. This audit remains partial until those runtime checks are completed.
+
+## Continuation checkpoint — 27 December 2026
+
+- Added [CONTINUATION_SOURCE_REVIEW_2026-12-27.md](./evidence/CONTINUATION_SOURCE_REVIEW_2026-12-27.md), documenting the additional source paths reviewed, confirmed implementation defects and local verification limits.
+- At the report's pre-write remote snapshot, `main` was `c5c78e7cc6d1ad6941fa51ddd14a7eeec50330bb`; recursive tree SHA was `5da995b1d8a32eb89d3e551407f8b0a1e350104b` (325 entries / 243 blobs / 149 non-audit blobs / 94 audit Markdown files).
+- After adding the continuation report, the verified remote HEAD was `cd2d89ae7e3e5d8d72883dadedb7fb22eee20215`; tree SHA `d8e503a23ef4c941a7f4c62cabcf79fb248fadc5` (326 entries / 244 blobs / 149 non-audit blobs / 95 audit Markdown files).
+- The local Desktop Commander device was online, but no local Smriti checkout was found under `/home/psp` to depth 7; `flutter` and `dart` executables were not found in the checked locations. No local tests/builds were run.
+- No application source, Actions configuration, deployment, release or database was changed. Audit remains PARTIAL / NOT COMPLETE.
