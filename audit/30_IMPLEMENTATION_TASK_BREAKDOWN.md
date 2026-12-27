@@ -23,3 +23,15 @@ This is an audit-derived backlog, not authorization to implement. Tasks are orde
 ## Release dependency rule
 
 Do not prioritize visual expansion, accounts, cloud sync, agents or video support before SM-T02 through SM-T12 have objective acceptance evidence.
+
+## Product-flow additions — 28 December 2026
+
+| ID | Priority | Task | Dependencies | Exit evidence |
+|---|---|---|---|---|
+| SM-T16 | P1 | Make Clear All Data remove or explicitly retain every data class; include recordings and preferences | Data inventory | Post-delete file/database/preferences audit and restart test |
+| SM-T17 | P1 | Implement audio playback or remove the non-functional Play action | Audio UX decision | Playback, interruption and lifecycle tests |
+| SM-T18 | P1 | Wire supported audio import/recordings into a real transcription and indexing pipeline; prevent placeholder text indexing | SM-T04, SM-T10 | Audio corpus test proves transcript provenance and retrieval correctness |
+| SM-T19 | P1 | Add point-of-selection cloud provider consent and correct all offline/privacy copy | SM-T05 | Consent UX review and network capture for local/cloud modes |
+| SM-T20 | P1 | Make PIN and biometric app-lock state transitions consistent | SM-AUTH-01/02 | Toggle/PIN state matrix and cold-start/resume tests |
+| SM-T21 | P1 | Remove Markdown from picker or implement Markdown extraction consistently | Import matrix | MD fixture is parsed, indexed and searchable |
+| SM-T22 | P1 | Add import file/page/image size limits and cancellation/resource budgets | Import architecture | Oversized/malformed file tests stay within defined resource limits |
