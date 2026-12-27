@@ -28,8 +28,9 @@ The repository uses Flutter Material, BLoC, GetIt and a layered core/data/domain
 
 1. The UI has two competing chat state ownership paths: root-level GetIt BLoC registration and a page-owned ChatBloc.
 2. The import page bypasses the repository abstraction, so the same domain action can be executed through different persistence paths.
-3. Document import can create both a document/chunk representation and a note containing extracted text. Deletion does not visibly remove all related representations.
+3. Document import can create both a document/chunk representation and a note containing extracted text. Deletion does not visibly remove all related representations. Notebook deletion also removes only the notebook row; notes linked by notebookId are not cascaded or reassigned.
 4. Initialization treats optional AI subsystems as non-fatal, but the status model does not clearly distinguish “app shell ready” from “local AI ready.”
+5. Settings → Clear All Data removes the documents and models directories but does not remove the recordings directory or clear ordinary SharedPreferences keys such as theme/onboarding/active-model state. The UI's broad “all data/settings” promise therefore exceeds the inspected cleanup scope.
 5. Chat and summarization can invoke the selected remote provider; product-level local-only messaging must not imply that cloud mode is local.
 
 ## Recommended target
