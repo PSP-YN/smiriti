@@ -12,7 +12,7 @@
 | 06_FEATURE_INVENTORY.md | Feature-by-feature status |
 | 07_IMPLEMENTATION_STATUS.md | Implementation evidence |
 | 08_GAP_ANALYSIS.md | Prioritised engineering gaps |
-| 09_TECHNICAL_ARCHITECTURE.md | Current and target architecture |
+| 09_TECHNICAL_ARCHITECTURE.md | Current and target architecture |\n| 11_FRONTEND_AUDIT.md | Frontend flow, state management and UI findings |\n| 12_BACKEND_AUDIT.md | Local service architecture and external integration boundary |\n| 14_DATABASE_AND_DATA_ARCHITECTURE.md | ObjectBox entities, data lifecycle and logical ERD |\n| 16_AUTHENTICATION_AND_AUTHORIZATION.md | Device lock, PIN, biometric and identity scope |
 | 17_CYBERSECURITY_AUDIT.md | Security findings and threat scenarios |
 | 18_PRIVACY_AND_DATA_LIFECYCLE.md | Data flows, disclosure and deletion |
 | 19_DEPENDENCY_AND_LICENSE_REVIEW.md | Dependency/model licensing diligence |
@@ -23,7 +23,7 @@
 | 40_FINAL_AUDIT_VERDICT.md | Release and company-readiness verdict |
 | 21_APPLICATION_FLOW_AND_FRONTEND_REVIEW.md | App lifecycle, BLoC ownership, import/deletion paths and UI implementation |
 | 22_ANDROID_IOS_NATIVE_AND_RELEASE_REVIEW.md | Native bridges, speech, manifests, signing and CI configuration |
-| 23_MODEL_RETRIEVAL_AND_DATA_INTEGRITY_REVIEW.md | Model integrity, embeddings, RAG, citations and persistence consistency |
+| 23_AI_AND_MACHINE_LEARNING_AUDIT.md | LLM, embeddings, OCR, speech, RAG and model governance |\n| 23_MODEL_RETRIEVAL_AND_DATA_INTEGRITY_REVIEW.md | Model integrity, embeddings, RAG, citations and persistence consistency |\n| 25_ACCESSIBILITY_AND_COMPATIBILITY.md | Accessibility and platform compatibility status |
 | AUDIT_CHANGELOG.md | Documentation-only audit activity and continuation checkpoints |
 | evidence/FILE_INVENTORY.md | Inspected file groups and missing artefacts |
 | evidence/TEST_EVIDENCE.md | Test files and execution evidence |
