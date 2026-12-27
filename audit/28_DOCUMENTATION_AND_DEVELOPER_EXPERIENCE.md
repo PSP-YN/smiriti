@@ -36,3 +36,12 @@ Keep README limited to verified capabilities. Separate current status from roadm
 ## Status
 
 Static documentation review only. No docs build, link checker, fresh setup on a clean machine or contributor onboarding test was run.
+
+## License/build documentation continuation — 28 December 2026
+
+- README claims MIT and “free for personal and commercial use”, but no root LICENSE file exists and GitHub API metadata has `license: null`. This is a direct documentation/legal identity mismatch.
+- README's feature claims are inconsistent with code (offline-only, audio import/transcription, semantic model download) as documented in the platform/product-flow reports.
+- pubspec.lock contains 164 resolved package entries but no SBOM or license inventory.
+- iOS Podfile/Xcode deployment target mismatch (15.5 vs 15.0) should be resolved and documented in supported platform requirements.
+
+See [build/license continuation](./evidence/CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md).
