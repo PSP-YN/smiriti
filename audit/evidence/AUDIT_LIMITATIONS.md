@@ -70,7 +70,7 @@ Status: PARTIAL / NOT COMPLETE.
 
 ## Final remote consistency check — 28 December 2026
 
-- Current main HEAD: `67f84f89dfd9097e05489eee6f6d83b2030b2ef7`.
+- Pre-checkpoint main HEAD snapshot (before the final checkpoint documentation commits): `67f84f89dfd9097e05489eee6f6d83b2030b2ef7`.
 - Remote tree contains 330 entries / 248 blobs / 149 non-audit blobs / 99 audit Markdown files.
 - Blob comparison to starting baseline `7f905feae793fc2eaa58d746932f71080b45c02f` shows 23 changed paths, all within `audit/`; no source/configuration/test blobs changed.
 - Audit index validation: 102 links, zero missing targets; only INDEX.md itself is not linked.
