@@ -72,3 +72,12 @@ All entries are documentation-only audit activity. Application implementation, u
 - Added [AUDIT_PROGRESS_TRACKER.md](./evidence/AUDIT_PROGRESS_TRACKER.md) to record the actual static-review coverage, verified source findings and remaining evidence requirements.
 - Tracker explicitly distinguishes inspected source from runtime verification; current audit status remains PARTIAL / NOT COMPLETE.
 - Operating instruction for this continuation: GitHub online integration only; no Desktop Commander/local computer; no Actions execution or settings changes.
+
+
+
+## Data-model and product-logic continuation — 28 December 2026
+
+- Reviewed error handling, ObjectBox note/notebook/chat models, document/chunk domain entities, chat state flow, chat page, summarization fallback and generated ObjectBox model.
+- Added findings for indexing parser/OCR/audio error markers, missing relation/cascade enforcement, non-atomic file/database lifecycle, keyword/excerpt summarization fallback, single hard-coded chat session and the no-op datasource chunk persistence method.
+- Updated database/data architecture, feature inventory, application-flow and risk register documents. No application source was modified.
+- Audit remains PARTIAL / NOT COMPLETE; static review does not replace runtime validation.
