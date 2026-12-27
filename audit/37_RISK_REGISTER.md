@@ -33,3 +33,16 @@ Unquantified until dynamic security, privacy, device, licensing and customer tes
 | SM-R21 | Large/malformed document can consume unbounded parse memory/resources | Plausible from source path; exploitability untested | High | P1 | File/page/decoded-image limits, bounded parsing and cancellation. |
 
 See [product-flow continuation evidence](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
+
+
+## Data model and capability risks — 28 December 2026
+
+| ID | Risk | Likelihood | Impact | Priority | Mitigation |
+|---|---|---|---|---|---|
+| SM-R22 | Parser/OCR/audio error markers are stored/indexed as user source text | Certain for non-empty error results in inspected flow | High | P1 | Use typed extraction results and index only validated content. |
+| SM-R23 | Notebook/document deletion leaves orphaned linked notes | Certain in inspected delete methods | Medium/High | P1 | Implement explicit cascade/reassignment and integrity tests. |
+| SM-R24 | Filesystem and ObjectBox operations can partially fail without cross-store recovery | Plausible from code path | Medium/High | P1 | Idempotent workflow, transaction/compensation and reconciliation. |
+| SM-R25 | Summarization fallback is misrepresented as semantic summary | Certain when fallback path is used | Medium | P2 | Label as keyword/extractive preview or disable. |
+| SM-R26 | Chat history fixed to a single hard-coded session | Certain in inspected code | Low/Medium | P3 | Keep as explicit MVP scope or add conversation/session model. |
+
+See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
