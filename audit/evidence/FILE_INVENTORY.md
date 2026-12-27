@@ -1,7 +1,7 @@
 # Evidence — File Inventory
 
-**Repository snapshot:** PSP-YN/smiriti main, recursive tree SHA 5388255690439706c77f4dda82dd326c4944a976.  
-**Tree result:** 149 application files (blob entries); 29 audit Markdown files; 178 blob entries total at 27 December 2026.
+**Repository snapshot:** PSP-YN/smiriti main, recursive tree SHA 81c1eb198810a52120e91120cf591a79a8be68fb (snapshot before final index update).  
+**Tree result:** 149 application files (blob entries); 94 audit Markdown files; 243 blob entries total at 27 December 2026.
 
 ## Main evidence groups
 - Documentation: README.md, DEPLOYMENT.md, SETUP_GUIDE.md, SECURITY.md, CHANGELOG.md, CONTRIBUTING.md.
