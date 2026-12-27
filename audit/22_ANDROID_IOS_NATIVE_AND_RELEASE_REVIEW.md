@@ -98,3 +98,12 @@ These declarations do not establish secure data-at-rest encryption, least-privil
 4. Release signing fails closed without a production signing key.
 5. Android and iOS build, install, upgrade, permission and crash tests pass on declared supported devices.
 6. Privacy manifests, store disclosures and in-app privacy copy match observed behavior.
+
+## Online source and workflow re-verification — 28 December 2026
+
+See [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md) for detailed paths and findings.
+
+- Confirmed the Dart LLM service still uses simulated generation; native C++ is a JNI stub and is not connected to the Dart FFI service.
+- Confirmed both workflow metadata endpoints report `active`; the queried run list was empty. No workflow was executed. Do not equate active workflow configuration with successful CI.
+- Confirmed Android release signing falls back to debug signing when production signing is not configured. Release build must fail closed. Android official guidance: https://developer.android.com/studio/publish/app-signing.
+- Reconfirmed that iOS Runner scaffolding and privacy manifest exist, but build/signing and actual privacy disclosures remain unverified.
