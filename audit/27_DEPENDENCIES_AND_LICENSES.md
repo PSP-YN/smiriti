@@ -28,3 +28,13 @@ Exact resolved versions are recorded in pubspec.lock. The manifest declares Dart
 ## Status
 
 No legal entitlement or third-party license compliance is certified. No full SBOM or vulnerability scan was generated.
+
+## Additional license and toolchain verification — 28 December 2026
+
+- GitHub repository metadata returns `license: null`; no root LICENSE/COPYING file exists in the recursive tree despite README's MIT claim. Treat commercial licensing as unresolved.
+- pubspec.lock has 164 resolved package entries. It pins package versions/hashes but does not provide license identifiers or an SBOM.
+- Syncfusion Flutter PDF/Core resolve to 28.2.12 and ObjectBox packages to 2.5.1; commercial/runtime entitlement remains unverified.
+- Android AGP 9.3.1 + Gradle 9.5.0 + Kotlin 2.4.20 are compatible according to published official version ranges, but no build was executed.
+- iOS Podfile deployment target 15.5 conflicts with Xcode project target 15.0; align before release.
+
+Detailed evidence: [build/license continuation](./evidence/CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md).
