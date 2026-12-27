@@ -19,7 +19,9 @@ Secure Storage protects API keys/settings. It does not, by itself, encrypt the i
 - Document deletion removes the file and its ObjectBox document/chunks.
 - An extracted-text note is separately written with an ID derived from the document ID; the inspected delete path does not remove it.
 - Settings “clear all” removes secure storage, ObjectBox records, document/model directories, but the visible implementation does not remove the recordings folder or all SharedPreferences keys.
-- Test deletion across temporary files, recordings, notes, metadata, chats, backups and cached artifacts.
+- Settings → Clear All Data deletes the documents and models directories, but the inspected implementation does not delete the recordings directory or clear all SharedPreferences values. The current confirmation text promises all documents, embeddings, AI models and settings; that promise is broader than the observed cleanup path.
+- Deleting a notebook removes only its notebook row; notes carrying that notebookId remain stored without a visible parent notebook.
+- Test deletion across temporary files, recordings, notes, metadata, chats, notebooks, backups and cached artifacts.
 
 ## Required user-facing controls
 - Separate local-only mode from cloud AI mode; default to local and require explicit consent before sending query plus source excerpts.
