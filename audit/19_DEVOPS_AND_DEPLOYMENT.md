@@ -35,3 +35,13 @@
 ## Status
 
 CI configuration exists; CI execution, build reproducibility, signing, artifact provenance and deployment are UNVERIFIED. No deployment or release was performed.
+
+## Online workflow metadata check — 28 December 2026
+
+- Android workflow metadata: `state=active`.
+- iOS workflow metadata: `state=active`.
+- Queried repository Actions runs endpoint returned an empty run collection; this is not evidence of a passing pipeline and does not establish repository-level Actions permission/billing settings.
+- No workflow was triggered, enabled, disabled or edited. No artifact was built.
+- Android release build config explicitly falls back to the debug signing config when release signing is absent. Treat this as a release blocker and make the release build fail closed.
+
+See [online platform review](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md) and [official Android signing guidance](https://developer.android.com/studio/publish/app-signing).
