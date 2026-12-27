@@ -77,3 +77,41 @@ Consequently, local Git status, uncommitted changes, local-only branches/remotes
 6. Complete remaining line-by-line review of unreviewed UI/platform/configuration files, then reconcile the central audit verdict and evidence inventory.
 
 **Audit status: PARTIAL / NOT COMPLETE.** No roadmap implementation was authorized or started.
+
+
+## 7. Project history cross-check
+
+The repository commit history and original first-commit planning files establish the following chronology:
+
+- **30 April 2026 — first commit:** the initial workflow described Smriti as a Flutter offline RAG notebook for personal documents, with local PDF/text ingestion, ObjectBox chunk storage, 384-dimensional MiniLM embeddings, llama.cpp inference, source citations, summarization, and local audio transcription as planned milestones.
+- **30 April 2026 — weekly summaries:** Week 2 self-reported AES-256-CBC document encryption and local embeddings; Weeks 3–4 self-reported FFI/native llama.cpp integration; Week 5 self-reported Whisper and multi-script OCR; Weeks 6–7 declared the app production-ready; Weeks 8–9 declared final production readiness. These are historical project-authored claims, not independently verified test evidence.
+- **11 May 2026 — “comprehensive production audit” commit:** the commit message claimed OCR/RAG/STT accuracy improvements, security hardening and zero lint errors.
+- **28 June 2026 — optimisation/auth commit:** the commit message claimed APK reduction from 112 MB to 20 MB, document import and authentication improvements.
+- **26 December 2026 — production-hardening commit:** added Android/iOS CI scaffolding, native platform changes and release configuration.
+- **27 December 2026 — audit work:** source-based audit documentation was added and revised. The continuation commits in this report are documentation-only.
+
+The current implementation does not substantiate several earlier weekly-summary claims. In particular, current main has no `lib/core/services/encryption_service.dart` (it is present in the first commit/history but absent from the current tree), no working llama.cpp inference, no Whisper transcription and no delivered embedding-model download. Historical “production-ready” labels must therefore be treated as self-reported milestones, not proof of current product readiness.
+
+## 8. Test inventory — independent static recount
+
+All nine Dart test files were fetched and their test declarations counted. The result is **22 declared tests and 82 expect() assertions** across the files inspected:
+
+| Test file | Declared tests | Main coverage |
+|---|---:|---|
+| `test/core/services/error_handler_test.dart` | 5 | Exception construction and user-facing error formatting |
+| `test/data/models/objectbox_chat_message_test.dart` | 3 | Chat entity construction/default ID |
+| `test/data/models/objectbox_chunk_test.dart` | 2 | Embedding byte-vector round-trip/null behavior |
+| `test/data/models/objectbox_document_test.dart` | 3 | JSON serialization/deserialization |
+| `test/data/models/objectbox_note_test.dart` | 3 | Note entity construction/default ID |
+| `test/data/models/objectbox_notebook_test.dart` | 1 | Notebook entity construction |
+| `test/widget_test.dart` | 1 | App constants only; this is not a widget-rendering test |
+| `test/core/services/embedding_service_test.dart` | 1 | Vocabulary JSON shape only; no real TFLite inference |
+| `test/presentation/bloc/chat/chat_bloc_test.dart` | 3 | Initial state and event/state type definitions |
+
+The suite has no declared end-to-end import-to-answer test, real ObjectBox persistence integration test, local inference test, real embedding output test, OCR corpus test, Whisper test, cloud-provider contract test, document deletion/clear-all test, authorization test, or UI interaction/accessibility test. This is a static inventory only; none of the 22 tests was executed.
+
+## 9. Additional UI surface reviewed
+
+The continuation also inspected `home_page.dart`, `chat_page.dart`, `chat_bubble.dart`, `empty_state.dart`, `loading_indicator.dart`, `app_theme.dart`, `app_animations.dart`, `document.dart`, `document_chunk.dart` and chat event definitions. The existing audit's core UI/database conclusions remain consistent: home notebook deletion does not cascade notes; chat history uses the single hard-coded `default_session`; the app's theme and animation primitives are present but their accessibility/performance behavior has not been device-tested.
+
+**Status remains PARTIAL / NOT COMPLETE.** The source/history review has increased, but no runtime verification or user/customer validation has been substituted for it.
