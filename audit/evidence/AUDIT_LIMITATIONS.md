@@ -36,3 +36,13 @@ Status: detailed source review remains PARTIAL / NOT COMPLETE.
 - Static test inventory remains 22 declared tests across nine files; the corrected static assertion count is 77. Tests were not executed.
 
 Status: PARTIAL / NOT COMPLETE.
+
+
+## Product-flow continuation — 28 December 2026
+
+- Reviewed nine additional user-facing/data-flow files and supporting datasource/repository/ObjectBox paths through GitHub online integration only.
+- Created `evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md`; no local computer or Desktop Commander was used.
+- Current remote tree at the time of the previous checkpoint was 327 entries / 245 blobs / 149 non-audit blobs / 96 audit Markdown files. The product-flow report adds one audit Markdown file; no application file was changed.
+- Confirmed user-visible dead audio playback control, disconnected audio import, indexing of fabricated transcription text, incomplete Clear All Data cleanup, missing point-of-selection cloud consent, app-lock/PIN toggle mismatch and unsupported Markdown import.
+- PDF full-file memory loading was observed; no dynamic file-fuzzing or resource-exhaustion test was performed.
+- No runtime/build/test/device/network/forensic checks were run. Audit remains PARTIAL / NOT COMPLETE.
