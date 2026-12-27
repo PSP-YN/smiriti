@@ -78,3 +78,34 @@ Evidence: import picker allows `md`; datasource dispatches only configured docum
 ## Explicit limitations
 
 No runtime test, device test, network capture, forensic deletion test, accessibility test or file-fuzzing run was performed. This is source evidence, not a reproduced runtime exploit. Audit remains PARTIAL / NOT COMPLETE. No application implementation was changed.
+
+
+## Additional data-model and summarization review — 28 December 2026
+
+### SM-DATA-04 — Parser/OCR error and placeholder strings can become indexed content
+**Severity:** Medium/High | **Status:** CONFIRMED FROM SOURCE  
+Evidence: `DocumentLocalDataSourceImpl._extractPdf`, `_extractTxt`, `_extractImage` and `_extractAudio` return non-empty bracketed error/placeholder strings on failure or no-content conditions. `ImageCapturePage._processFiles` indexes any non-empty `savedDoc.extractedText` and creates a note from any non-empty joined text.  
+**Impact:** error messages such as extraction failure or “no text detected” can be persisted as source content and appear in search/RAG/citations. Store extraction status separately; index only verified extracted content.
+
+### SM-DATA-05 — ObjectBox relationships are represented as scalar IDs without enforced cascades
+**Severity:** Medium | **Status:** CONFIRMED FROM SOURCE  
+Evidence: `ObjectBoxNote.notebookId` and `ObjectBoxDocument.notebookId` are nullable strings; generated ObjectBox model shows no relations/backlinks for these entities. `ObjectBoxStore.deleteNotebook` removes only the notebook row. `deleteDocument` removes the document and chunks but does not remove the extracted-text note created by import.  
+**Impact:** orphan notes and stale notebook/document references can remain after deletion. Define explicit ownership and transactional cascade semantics.
+
+### SM-DATA-06 — File/database lifecycle is not atomic
+**Severity:** Medium | **Status:** SOURCE REVIEW FINDING  
+Evidence: `DocumentLocalDataSourceImpl.saveDocument` copies the source file before extraction and ObjectBox metadata insertion. `deleteDocument` deletes the file before deleting the ObjectBox row. These steps span filesystem and database without a demonstrated transaction/compensation protocol. `ObjectBoxStore.clearAll` removes each entity box sequentially.  
+**Impact:** failures between operations can leave orphan files, stale metadata or partially cleared data. Add idempotent cleanup, recovery markers and consistency reconciliation.
+
+### SM-PROD-01 — Summarize fallback is keyword/excerpt output, not semantic summarization
+**Severity:** Medium | **Status:** CONFIRMED FROM SOURCE  
+Evidence: `SummarizePage._summarize` counts words, selects five frequent terms and returns either the original text (when short) or a prefix excerpt plus topics. It does not synthesize a summary. The local LLM path itself is simulated (see platform review).  
+**Impact:** users can interpret a keyword/excerpt fallback as AI summarization. Label it as an extractive preview or disable it until genuine summarization is available.
+
+### SM-CHAT-01 — Chat persistence uses one hard-coded session
+**Severity:** Low/Medium product limitation | **Status:** CONFIRMED FROM SOURCE  
+Evidence: `ChatBloc` sets `_sessionId = 'default_session'`; `ChatPage` loads and exports the same fixed session. There is no conversation/session creation or selection model in the inspected path.  
+**Impact:** chat history is one persistent thread, not multiple conversations. Acceptable only if explicitly scoped as a single-thread MVP; otherwise add conversation entities and session lifecycle.
+
+### Additional architecture note
+`DocumentLocalDataSource.saveDocumentChunks` is an empty method even though the datasource interface exposes it; the current repository instead calls `RAGOrchestrator.indexDocument` directly. This leaves a misleading abstraction contract and increases coupling. Consolidate indexing behind one repository/use-case boundary.
