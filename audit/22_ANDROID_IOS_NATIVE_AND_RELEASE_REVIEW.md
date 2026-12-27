@@ -107,3 +107,12 @@ See [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFOR
 - Confirmed both workflow metadata endpoints report `active`; the queried run list was empty. No workflow was executed. Do not equate active workflow configuration with successful CI.
 - Confirmed Android release signing falls back to debug signing when production signing is not configured. Release build must fail closed. Android official guidance: https://developer.android.com/studio/publish/app-signing.
 - Reconfirmed that iOS Runner scaffolding and privacy manifest exist, but build/signing and actual privacy disclosures remain unverified.
+
+
+## Build toolchain and iOS target continuation — 28 December 2026
+
+- Android plugin configuration: AGP 9.3.1, Kotlin Gradle plugin 2.4.20, Gradle wrapper 9.5.0. Official compatibility documentation places AGP 9.3 at Gradle 9.5 minimum and Kotlin 2.4.20 within supported ranges for these versions. Configuration appears compatible on paper; no build was run.
+- iOS deployment target mismatch: `ios/Podfile` specifies iOS 15.5; `Runner.xcodeproj/project.pbxproj` contains 15.0 deployment settings. Align these values before release and verify the resulting build.
+- R8/ProGuard has broad keep rules for Flutter, AndroidX, ObjectBox, ML Kit, TFLite and networking packages. Measure release size and review rule necessity; obfuscation is not a tamper-resistance control.
+
+Detailed evidence: [build/license continuation](./evidence/CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md).
