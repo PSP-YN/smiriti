@@ -56,3 +56,12 @@ All entries are documentation-only audit activity. Application implementation, u
 - Newly documented: debug-signing fallback, placeholder model hashes, unpinned model URLs, unenforced RAM metadata, absent embedding model, synthetic tokenizer fallback, fabricated audio transcription, custom PIN hashing/no throttling, privacy claim mismatch and swallowed initializer errors.
 - All changes were audit documentation only. Application code, tests, secrets, workflows, repository settings, releases and deployments were not modified.
 - Audit remains PARTIAL / NOT COMPLETE. Remaining review includes uninspected application paths and runtime/build/device/security validation, which cannot be established by GitHub source inspection alone.
+
+
+## Product-flow and data lifecycle continuation — 28 December 2026
+
+- Reviewed audio recording, image/document import, note editing, notebook detail, onboarding, privacy policy, settings, summarization, home, datasource, repository, ObjectBox, splash authentication and model settings paths through GitHub online integration.
+- Created [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md); appended findings/tasks to feature inventory, UI/UX, auth, application-flow, implementation task and risk reports.
+- Confirmed Clear All Data omits `recordings/` and ordinary SharedPreferences; audio Play is a snackbar-only placeholder; audio import is not wired; placeholder transcription can be indexed as source content; cloud provider switching has no point-of-selection consent; PIN remains required after biometric app-lock toggle is disabled; Markdown is selectable but not supported by the extension dispatch.
+- Confirmed PDF extraction reads the complete file into memory; no explicit size/page resource guard was found in the inspected path. Exploitability is not reproduced.
+- No source or runtime changes, CI runs, deployments or releases were made. Audit remains PARTIAL / NOT COMPLETE.
