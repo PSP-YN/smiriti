@@ -30,7 +30,7 @@ The generic offline document-chat category has established competitors. No paid 
 6. Dependency/model licensing evidence, a root license and strict release signing.
 
 ## Evidence and limitations
-- Inspected repository tree: 150 files; nine Dart test files found.
+- Inspected current repository tree: 149 non-audit blob files plus 23 audit Markdown files (172 blobs total); nine Dart test files found.
 - The code paths and exact limitations are documented in [audit/INDEX.md](./INDEX.md).
 - No Flutter tests, static analysis, Android/iOS build, device installation, network capture, penetration test, release-signature check or customer validation was performed.
 - GitHub remote APIs cannot reveal laptop-local dirty files, ignored files, unpushed commits or local-only branches.
