@@ -48,3 +48,13 @@ Additional source evidence and finding IDs are recorded in [CONTINUATION_PLATFOR
 - Reconfirmed **SM-SEC-04**: remote provider requests receive RAG prompts assembled with retrieved document chunks.
 
 No penetration test, runtime test, credential access or device inspection was performed.
+
+
+## Product-flow security continuation — 28 December 2026
+
+- **SM-SEC-14 (High):** Clear All Data leaves the `recordings/` directory and ordinary SharedPreferences values. This is a data-remanence and misleading-deletion issue; the secure-storage and ObjectBox clearing calls do not cover those paths.
+- **SM-SEC-15 (High):** Audio transcription returns non-empty placeholder text; datasource treats it as extracted text and the import page indexes it and creates a note. This creates integrity/provenance risk: fabricated output can be treated as user-source evidence.
+- **SM-SEC-16 (High):** Settings switches active cloud provider without a point-of-selection consent dialog explaining that queries and retrieved excerpts are sent to a third party.
+- **SM-SEC-17 (Medium):** file import path has no explicit maximum size/page/decompression budget in the reviewed path; PDF parsing reads the entire file into memory. Resource-exhaustion exploitability is untested.
+
+See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md). No file fuzzing, forensic deletion test or runtime exploit was performed.
