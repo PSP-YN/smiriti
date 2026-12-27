@@ -19,3 +19,17 @@
 
 ## Residual risk
 Unquantified until dynamic security, privacy, device, licensing and customer tests are completed. This register is a source-review planning artefact, not a statement that each exploit or impact has been reproduced.
+
+## Additional product-flow risks — 28 December 2026
+
+| ID | Risk | Likelihood | Impact | Priority | Mitigation |
+|---|---|---|---|---|---|
+| SM-R15 | Clear All Data leaves recordings and SharedPreferences | Certain in inspected cleanup code | High | P1 | Include all data roots/preferences in an idempotent deletion workflow and verify after restart. |
+| SM-R16 | Audio recorder advertises playback but does not play | Certain in inspected code | Medium | P2 | Implement playback or remove the dead control. |
+| SM-R17 | Placeholder audio transcript is stored/indexed as source content | Certain when audio path is used | High | P1 | Block placeholder/error text from persistence, search, RAG and citations. |
+| SM-R18 | Cloud provider can be selected without point-of-selection data-egress consent | Certain in inspected settings path | High | P1 | Explicit provider-specific consent before switching or transmitting. |
+| SM-R19 | PIN gate remains after biometric app-lock toggle is disabled | Certain when PIN exists | Medium | P1 | Unify lock policy and settings state machine. |
+| SM-R20 | Markdown import picker accepts unsupported type | Certain in inspected constants/dispatch | Medium | P2 | Implement extraction or remove MD from picker. |
+| SM-R21 | Large/malformed document can consume unbounded parse memory/resources | Plausible from source path; exploitability untested | High | P1 | File/page/decoded-image limits, bounded parsing and cancellation. |
+
+See [product-flow continuation evidence](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
