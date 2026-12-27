@@ -1,6 +1,6 @@
 # Evidence — File Inventory
 
-**Repository snapshot:** PSP-YN/smiriti main, recursive tree SHA 81c1eb198810a52120e91120cf591a79a8be68fb (snapshot before final index update).  
+**Repository snapshot:** PSP-YN/smiriti main, recursive tree SHA 5e18a527853ae53809501e0f850653704e0d0f06, captured at commit e2f06bd706c502bbfab8672f92ae84c993dd9d95 before the evidence refresh.  
 **Tree result:** 149 application files (blob entries); 94 audit Markdown files; 243 blob entries total at 27 December 2026.
 
 ## Main evidence groups
@@ -22,4 +22,4 @@
 - Bundled GGUF, TFLite embedding or Whisper model weights.
 - A dedicated Android/iOS offline inference integration that passes native model acceptance.
 
-The current recursive tree contains 247 entries: 149 non-audit application/documentation/configuration blobs and 23 audit Markdown blobs. The inventory is remote default-branch evidence only; not a local working-tree or full dependency SBOM.
+The captured recursive tree contains 325 entries: 149 non-audit application/documentation/configuration blobs and 94 audit Markdown blobs. The inventory is remote default-branch evidence only; not a local working-tree or full dependency SBOM.
