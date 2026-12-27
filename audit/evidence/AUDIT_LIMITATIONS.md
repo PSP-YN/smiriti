@@ -1,0 +1,14 @@
+# Audit Limitations — Smriti
+
+1. Scope was static source/document inspection of selected default-branch files, not an exhaustive file-by-file review of all 150 files.
+2. No local working tree, ignored files, unpushed commits, local branches or developer environment were inspected.
+3. No tests, static analysis, formatter, Gradle build, APK/AAB, iOS archive or device execution was performed.
+4. No packet capture, penetration test, rooted-device test, backup/restore test, deletion-forensics test or keychain/keystore assessment was performed.
+5. No third-party API credentials were read, used or changed; no remote LLM call was made.
+6. Model URLs, versions, licences and integrity were not downloaded/verified. Model weights were not present in the inspected repository tree.
+7. No legal advice, Syncfusion/ObjectBox licence entitlement or app-store policy determination is offered.
+8. Competitor feature statements are based on published product documentation/listings and were not independently benchmarked.
+9. No customer interviews, pricing tests, retention analysis, paid pilots or revenue were verified.
+10. No application source code, user data, deployment, release, visibility setting or Actions setting was modified by these audit documents.
+
+Status: detailed source review remains PARTIAL / NOT COMPLETE.
