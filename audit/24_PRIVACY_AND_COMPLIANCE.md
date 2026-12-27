@@ -45,3 +45,12 @@ README contains absolute statements that all AI processing is on-device and no d
 The iOS privacy manifest currently declares no collected data. This must be reviewed against actual app behavior, applicable Apple privacy-manifest requirements and the complete third-party SDK data inventory; source inspection alone cannot determine the final store declaration.
 
 No packet capture, provider call, privacy-label submission or legal review was performed.
+
+
+## Product-flow privacy continuation — 28 December 2026
+
+- **SM-PRIV-02:** Settings `_saveProvider` immediately persists OpenAI/Anthropic/Google selection without a confirmation step that explains query and retrieved-excerpt transmission. A setting selection alone is not a sufficient just-in-time disclosure for sensitive document content.
+- **SM-PRIV-03:** the same Privacy Policy screen first says no data is transmitted to any server/cloud service, then later discloses BYOK transmission of queries and note excerpts. Onboarding and Settings repeat absolute offline claims.
+- **SM-DATA-01:** Clear All Data removes secure storage, ObjectBox, documents and models, but leaves `recordings/` and ordinary SharedPreferences values. It must not claim a complete wipe until all data classes are covered and verified.
+
+See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md). No network capture, forensic deletion test or legal review was performed.
