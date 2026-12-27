@@ -36,3 +36,14 @@ Status labels are based on inspected source, not runtime acceptance.
 | Cloud provider consent | INCOMPLETE | Settings changes active provider directly without a point-of-selection consent/data-flow confirmation. |
 | PIN/app-lock toggle | INCONSISTENT | Turning biometric app lock off leaves a configured PIN enforced by SplashPage's separate PIN-presence branch. |
 | Markdown import | NOT IMPLEMENTED | Picker permits `.md`, but AppConstants.documentExtensions excludes `md`; datasource does not extract it. |
+
+
+### Further data/summarization findings — 28 December 2026
+
+- Extraction failure/no-content strings can be stored as notes and indexed as document content: BROKEN data-provenance behavior.
+- Notebook deletion does not cascade to notes linked by notebookId; document deletion does not cascade to the derived extracted-text note.
+- Summarize fallback is keyword-frequency plus raw excerpt/original text, not semantic summarization. Local LLM summarization remains simulated.
+- Chat history is a single hard-coded `default_session`, not a multi-conversation feature.
+- Datasource `saveDocumentChunks` is a no-op while indexing is performed directly by the repository through RAGOrchestrator.
+
+See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
