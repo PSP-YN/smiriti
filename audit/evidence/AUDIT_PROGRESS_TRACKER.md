@@ -8,7 +8,7 @@
 
 ## Current status
 
-<badge>PARTIAL / NOT COMPLETE</badge>
+**PARTIAL / NOT COMPLETE**
 
 The audit pack is substantial, but a complete repository audit cannot be claimed. The source tree contains 149 non-audit blobs, including 59 Dart files and 9 Dart test files. Selected major source paths have been inspected, but not every non-audit blob has been read line-by-line. No tests/builds/device checks/security runtime tests were executed.
 
