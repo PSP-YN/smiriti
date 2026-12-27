@@ -1,6 +1,6 @@
 # Audit Limitations — Smriti
 
-1. Scope was static source/document inspection of selected default-branch files, not an exhaustive file-by-file review of all 150 files.
+1. Scope was static source/document inspection of selected default-branch files. The remote tree contains 149 non-audit blobs and 94 audit Markdown artifacts; not every application file was reviewed line-by-line.
 2. No local working tree, ignored files, unpushed commits, local branches or developer environment were inspected.
 3. No tests, static analysis, formatter, Gradle build, APK/AAB, iOS archive or device execution was performed.
 4. No packet capture, penetration test, rooted-device test, backup/restore test, deletion-forensics test or keychain/keystore assessment was performed.
