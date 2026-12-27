@@ -81,3 +81,12 @@ All entries are documentation-only audit activity. Application implementation, u
 - Added findings for indexing parser/OCR/audio error markers, missing relation/cascade enforcement, non-atomic file/database lifecycle, keyword/excerpt summarization fallback, single hard-coded chat session and the no-op datasource chunk persistence method.
 - Updated database/data architecture, feature inventory, application-flow and risk register documents. No application source was modified.
 - Audit remains PARTIAL / NOT COMPLETE; static review does not replace runtime validation.
+
+
+## Build, dependency and licensing continuation — 28 December 2026
+
+- Reviewed Android root/app Gradle configuration, wrapper, ProGuard rules, iOS Podfile/Xcode project, .gitignore, pubspec.lock and repository license metadata through GitHub online integration.
+- Created [CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md](./evidence/CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md) and appended evidence to dependency/license, developer-experience, native-platform and risk reports.
+- Confirmed README's MIT assertion has no matching root license file; GitHub metadata reports `license: null`. pubspec.lock contains 164 resolved package entries but no SBOM/license/advisory report.
+- Android AGP 9.3.1 / Gradle 9.5.0 / Kotlin 2.4.20 appears compatible on paper according to official documentation; no build was executed. iOS Podfile 15.5 and Xcode project 15.0 targets disagree.
+- No package install, license entitlement check, SBOM, dependency scan, build, CI run or code change was performed.
