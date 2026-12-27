@@ -12,7 +12,14 @@ The inspected main-branch tree contains nine Dart test files:
 - chat_bloc_test.dart
 - widget_test.dart
 
-The visible widget smoke test checks app constants. ChatBloc tests check initial state and event/state class construction. Model tests exist for selected ObjectBox entities. These do not constitute end-to-end RAG, offline inference, OCR, audio transcription, deletion, privacy or release acceptance.
+The file named widget_test.dart does not pump or assert a widget; it checks AppConstants only. The embedding test checks the vocabulary JSON only when the asset exists, so it can pass without exercising EmbeddingService or loading a model. ChatBloc tests check initial state and event/state class construction, not event handlers or persistence. ObjectBox tests exercise entity construction/serialization and embedding byte conversion, not an initialized database or repository integration. The nine files contain approximately 22 declared test cases by static count. These tests do not constitute end-to-end RAG, offline inference, OCR, audio transcription, deletion, privacy or release acceptance.
+
+## Static test-quality findings
+- Test inventory: 9 Dart test files and approximately 22 declared test cases.
+- The current suite is concentrated on model/value-object behavior and basic class construction.
+- No tests exercise real model inference, model download integrity, semantic embedding output, RAG retrieval ranking, citation grounding, document import/deletion cascades, cloud-data disclosure, Android speech, audio file transcription or actual playback.
+- The file named widget_test.dart is not a widget test: it asserts constants without building a widget tree.
+- The embedding test is conditional on the vocab file existing and does not fail when the asset is absent; it does not initialize the TFLite interpreter.
 
 ## Tests executed during this audit
 **None.** GitHub Actions were not enabled or triggered, and no local Flutter/Android/iOS command was run in this remote source review.
