@@ -35,3 +35,13 @@ The product's operating entity, target markets, age profile, controller/processo
 ## Status
 
 No legal opinion, privacy impact assessment, data protection audit, store submission review or jurisdictional compliance certification was performed. Compliance status is UNVERIFIED.
+
+## Additional privacy-source verification — 28 December 2026
+
+See [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md).
+
+README contains absolute statements that all AI processing is on-device and no data leaves the phone. Source inspection confirms the active provider can be set to OpenAI, Anthropic or Google; the RAG orchestrator builds prompts from retrieved document chunks and the remote service sends those prompts to provider endpoints. The correct disclosure must state that cloud mode transmits user queries and retrieved excerpts, name the selected provider and obtain explicit informed consent before transmission.
+
+The iOS privacy manifest currently declares no collected data. This must be reviewed against actual app behavior, applicable Apple privacy-manifest requirements and the complete third-party SDK data inventory; source inspection alone cannot determine the final store declaration.
+
+No packet capture, provider call, privacy-label submission or legal review was performed.
