@@ -83,3 +83,15 @@ Additional confirmed defects from the user-facing path:
 8. **Import resource limits:** PDF parser reads the full file into memory; no explicit size/page/resource ceiling was found in the inspected path. Treat exploitability as untested.
 
 Detailed evidence and remediation gates: [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
+
+
+## Data integrity and capability continuation — 28 December 2026
+
+- **SM-DATA-04:** datasource parser/OCR/audio failures and no-content conditions return non-empty text markers. Import page indexes any non-empty extracted text and creates a note from it; failure markers can therefore become search/RAG source material.
+- **SM-DATA-05:** ObjectBox uses scalar IDs without explicit relation/backlink definitions. Notebook deletion removes only the notebook; document deletion removes chunks/document but leaves the derived extracted-text note.
+- **SM-DATA-06:** file copy/delete and ObjectBox metadata operations are not shown as atomic across filesystem/database boundaries. Clear-all box removal is sequential; partial failures can leave inconsistent state.
+- **SM-PROD-01:** SummarizePage fallback counts frequent words and returns an excerpt or the original text; this is not a semantic summary. Label as extractive preview or disable until a genuine summarizer is available.
+- **SM-CHAT-01:** ChatBloc and ChatPage use a fixed `default_session`; only one persistent chat thread is supported by the inspected path.
+- `DocumentLocalDataSource.saveDocumentChunks` is an empty method; indexing bypasses it through RAGOrchestrator, weakening the datasource/repository contract.
+
+Detailed evidence: [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
