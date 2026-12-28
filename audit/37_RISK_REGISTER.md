@@ -70,8 +70,6 @@ See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026
 See [native platform deep-dive evidence](./evidence/CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md).
 
 
-| SM-R35 | Android workflow references a secret directly in step `if:`; GitHub Actions documentation disallows secrets in `if` conditionals | Certain from workflow source and official docs; runtime not triggered | High CI/release reliability | P1 | Move secret to job/step environment and use `env` in condition; validate workflow and enforce release-signing fail-closed gate. |
-
 
 ## CI and chat-state continuation risks — 28 December 2026
 
