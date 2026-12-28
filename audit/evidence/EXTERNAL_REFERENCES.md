@@ -49,3 +49,9 @@ These references support the release-signing recommendation only. They do not es
 
 ## License/build review evidence
 - [CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md](./CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md): root license absence, lockfile inventory, Android version compatibility and iOS deployment target mismatch.
+
+
+## GitHub Actions secret conditional syntax — 28 December 2026
+
+- GitHub Docs, [Workflow syntax — Example: Using secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets): secrets cannot be directly referenced in `if:` conditionals; map them to an environment variable and reference `env` in the condition.
+- Applied to `.github/workflows/android.yml` step condition using `secrets.ANDROID_KEYSTORE_BASE64`; recorded as SM-CI-01. No workflow execution was performed.
