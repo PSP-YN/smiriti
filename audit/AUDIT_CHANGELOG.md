@@ -115,3 +115,9 @@ All entries are documentation-only audit activity. Application implementation, u
 - Verified the Android signing step's direct `secrets.*` use in `if:` conflicts with GitHub's official workflow syntax; documented as SM-CI-01 in DevOps and native platform evidence. No workflow was triggered.
 - Re-read ChatBloc, ObjectBox chat persistence and tests. Documented unguarded `sourcesJson` decoding during history load and weak handler-level test coverage as SM-CHAT-02.
 - Updated the risk register and testing/application-flow reports. No application source, tests, workflows, secrets, releases or deployments were changed.
+
+## Theme and accessibility continuation — 28 December 2026
+
+- Reviewed theme colors and shared UI/animation widgets; created [CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md](./evidence/CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
+- Added static contrast calculations showing multiple source-defined text/color pairs below WCAG AA normal-text threshold, plus animation lifecycle and semantic-control review points. No rendered UI or assistive-technology test was performed.
+- Updated accessibility, risk and progress reports. Audit remains PARTIAL / NOT COMPLETE.
