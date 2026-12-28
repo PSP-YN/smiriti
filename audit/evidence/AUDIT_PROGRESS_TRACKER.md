@@ -137,3 +137,9 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 - Re-read theme tokens, animation utilities and shared chat/document/empty/loading widgets. Calculated contrast ratios for source-defined combinations; added SM-UX-01 and [CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md](./CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
 - Identified multiple color-token pairs below WCAG AA normal-text contrast (including light primary gold 2.17:1 and dark input hint 3.40:1). These are static token calculations, not a rendered-screen or full WCAG assessment.
 - Documented animation lifecycle and semantic-control review points. No screenshot, screen reader, text scaling, device or automated accessibility test was performed.
+
+## Dart test source re-review — 28 December 2026
+
+- Re-read all nine Dart test files, including embedding/error-handler tests, all five ObjectBox model tests, ChatBloc tests and widget_test.dart.
+- Confirmed test intent remains predominantly entity/value-object construction, serialization and byte-vector conversion. The embedding test silently skips its assertions when the vocab asset is absent; ChatBloc tests do not execute handlers; widget_test.dart does not pump a widget. The inventory remains 22 declared tests / 77 assertions by static count.
+- No test command was run. Test execution, Flutter analyzer/formatter and Android/iOS builds remain unverified.
