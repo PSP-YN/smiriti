@@ -71,3 +71,13 @@ See [native platform deep-dive evidence](./evidence/CONTINUATION_NATIVE_PLATFORM
 
 
 | SM-R35 | Android workflow references a secret directly in step `if:`; GitHub Actions documentation disallows secrets in `if` conditionals | Certain from workflow source and official docs; runtime not triggered | High CI/release reliability | P1 | Move secret to job/step environment and use `env` in condition; validate workflow and enforce release-signing fail-closed gate. |
+
+
+## CI and chat-state continuation risks — 28 December 2026
+
+| ID | Risk | Likelihood | Impact | Priority | Mitigation |
+|---|---|---|---|---|---|
+| SM-R35 | Android workflow references a secret directly in step `if:`; GitHub Actions documentation disallows secrets in `if` conditionals | Certain from workflow source and official docs; runtime not triggered | High CI/release reliability | P1 | Move secret to job/step environment and use `env` in condition; validate workflow and enforce release-signing fail-closed gate. |
+| SM-R36 | Chat history loader decodes stored source JSON without a guarded parse path; malformed persisted JSON can abort history loading | Plausible from code; corruption not reproduced | Medium reliability | P2 | Validate/parse each row defensively, preserve recoverable messages, report corrupt rows and add malformed-persistence tests. |
+
+Official CI syntax reference: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets.
