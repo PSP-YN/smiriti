@@ -115,3 +115,12 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 - Audit INDEX contains 102 relative links with no missing targets; INDEX.md is the only intentionally self-unlinked audit Markdown file.
 - No tests, formatter, analyzer, Android/iOS builds, Actions workflows, device tests, network captures or security runtime tests were run.
 - Current audit status: PARTIAL / NOT COMPLETE.
+
+
+## Native platform deep-dive — 28 December 2026
+
+- Re-reviewed Android JNI/CMake bridge, Kotlin native bridge, MainActivity channels, manifest, transport config and FileProvider paths; Android signing/build configuration; iOS project, Podfile, privacy manifest, Info.plist, AppDelegate/SceneDelegate, xcconfigs and RunnerTests; pubspec dependency override and both CI workflow YAML files.
+- Added [CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md](./CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md).
+- Confirmed JNI is a global stub returning canned generation and hard-coded model metadata; file transcription returns placeholder text; Android generic speech recognizer does not guarantee on-device recognition; iOS RunnerTests is empty; privacy manifest requires data-flow reconciliation; dependency override rationale is absent.
+- Android workflow builds and uploads release artifacts while app Gradle can fall back to debug signing if release credentials are absent. No workflow was triggered and no build/test was run.
+- Source coverage is broader, but remaining non-audit files still require explicit classification/review; dynamic tests, device/network/privacy/security checks and market validation remain outstanding. Audit status remains PARTIAL / NOT COMPLETE.
