@@ -101,3 +101,10 @@ All entries are documentation-only audit activity. Application implementation, u
 - Audit index has 102 relative links, zero missing targets; the only unlinked audit Markdown file is INDEX.md itself.
 - Corrected static test inventory remains 22 declared tests / 77 assertions across nine Dart test files; no tests were executed.
 - Audit status remains PARTIAL / NOT COMPLETE.
+
+
+## Native platform deep-dive continuation — 28 December 2026
+
+- Created [CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md](./evidence/CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md) after reviewing Android JNI/CMake, Kotlin channels, manifest and signing, iOS project/Podfile/privacy manifest/tests, workflow YAML and the pubspec dependency override.
+- Documented additional findings: native JNI bridge is a global canned-response stub; file transcription returns a placeholder; live speech does not guarantee on-device execution; iOS native test target is empty; privacy declarations require data-flow reconciliation; dependency override rationale is undocumented.
+- No application source, tests, build configuration, workflows, secrets, releases or deployments were changed. No CI/build/test/device execution occurred. Audit remains PARTIAL / NOT COMPLETE.
