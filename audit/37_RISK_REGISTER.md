@@ -55,3 +55,16 @@ See [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026
 | SM-R27 | README asserts MIT but repository has no root license file and GitHub metadata license is null | Certain from repository metadata/tree | High commercial/legal | P1 | Confirm ownership and add explicit approved license; verify all third-party/model rights. |
 | SM-R28 | iOS Podfile and Xcode project minimum deployment targets disagree (15.5 vs 15.0) | Certain from configuration | Medium | P1 | Align deployment targets and compile/test supported iOS matrix. |
 | SM-R29 | 164-package lockfile lacks SBOM/license/advisory evidence | Certain from current audit artifacts | Medium/High | P1 | Generate SBOM, package license report and dependency advisory scan. |
+
+
+## Native platform continuation risks — 28 December 2026
+
+| ID | Risk | Likelihood | Impact | Priority | Mitigation |
+|---|---|---|---|---|---|
+| SM-R30 | Android JNI bridge is a global stub returning canned output and hard-coded model metadata, not real inference | Certain in inspected code | Critical product integrity | P0 | Integrate a real model runtime with per-instance context ownership or remove inference claims. |
+| SM-R31 | Android file transcription endpoint returns placeholder text; generic speech recognizer may use a remote service | Certain placeholder / offline behavior unverified | High privacy and data integrity | P1 | Reject unsupported file transcription; explicitly test/require on-device recognition for offline mode. |
+| SM-R32 | iOS privacy manifest's empty collected-data declaration may not reflect optional cloud AI data flows | Declaration mismatch requires formal classification | High compliance | P1 | Inventory SDK and first-party flows; reconcile privacy manifest, App Store answers and consent. |
+| SM-R33 | iOS RunnerTests target contains no meaningful tests | Certain from source | Medium quality/release confidence | P2 | Add platform launch, permissions, storage and integration tests. |
+| SM-R34 | `record_platform_interface` dependency override lacks documented rationale/compatibility evidence | Certain from manifest | Medium compatibility | P2 | Trace dependency constraints and add regression evidence before retaining/updating override. |
+
+See [native platform deep-dive evidence](./evidence/CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md).
