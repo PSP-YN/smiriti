@@ -54,3 +54,10 @@ No screenshot review, user study, accessibility scan, TalkBack/VoiceOver test, c
 - **App lock control is inconsistent:** disabling biometric app lock does not disable an existing PIN gate at startup.
 
 Detailed file evidence: [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
+
+
+## Theme contrast continuation — 28 December 2026
+
+- Static color-token review identified several normal-text combinations below 4.5:1, including light primary gold on the light surface (2.17:1), light secondary on light surface (4.26:1), light bodySmall (4.41:1), dark bodySmall (3.82:1) and dark input hint (3.40:1).
+- Shared animation widgets also need lifecycle-safe delays, explicit button semantics and reduced-motion support review.
+- See [theme/accessibility evidence](./evidence/CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md). No rendered-screen or assistive-technology test was performed.
