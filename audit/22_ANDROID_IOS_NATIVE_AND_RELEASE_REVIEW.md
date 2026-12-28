@@ -116,3 +116,13 @@ See [CONTINUATION_PLATFORM_REVIEW_2026-12-28.md](./evidence/CONTINUATION_PLATFOR
 - R8/ProGuard has broad keep rules for Flutter, AndroidX, ObjectBox, ML Kit, TFLite and networking packages. Measure release size and review rule necessity; obfuscation is not a tamper-resistance control.
 
 Detailed evidence: [build/license continuation](./evidence/CONTINUATION_BUILD_LICENSE_REVIEW_2026-12-28.md).
+## Native platform deep-dive continuation — 28 December 2026
+
+See [CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md](./evidence/CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md).
+
+- Re-read the current Android CMake/JNI/Kotlin bridge and confirmed the native code only stores a path, returns canned text and hard-coded Gemma metadata; it does not load weights or run inference. The JNI context is process-global and free ignores the passed context pointer.
+- Confirmed Android `transcribeFile` returns a fixed placeholder, while generic SpeechRecognizer is not constrained to on-device recognition. Offline speech behavior remains unverified.
+- Reviewed iOS project build settings, Podfile, empty RunnerTests, AppDelegate/SceneDelegate and privacy manifest. RunnerTests has no assertions; privacy manifest declares an empty collected-data array that must be reconciled with optional cloud-provider data flows.
+- Reconfirmed Android release workflow can upload release-labelled artifacts while Gradle falls back to debug signing. No workflow or build was run.
+- Reviewed `pubspec.yaml`: `record_platform_interface` is pinned via dependency override to 1.0.2; rationale and compatibility evidence are missing. Dart guidance warns overrides can break dependency compatibility; do not change without tracing constraints and testing.
+- No application source/configuration/test files were changed. Audit remains PARTIAL / NOT COMPLETE.
