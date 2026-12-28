@@ -108,3 +108,10 @@ All entries are documentation-only audit activity. Application implementation, u
 - Created [CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md](./evidence/CONTINUATION_NATIVE_PLATFORM_DEEP_DIVE_2026-12-28.md) after reviewing Android JNI/CMake, Kotlin channels, manifest and signing, iOS project/Podfile/privacy manifest/tests, workflow YAML and the pubspec dependency override.
 - Documented additional findings: native JNI bridge is a global canned-response stub; file transcription returns a placeholder; live speech does not guarantee on-device execution; iOS native test target is empty; privacy declarations require data-flow reconciliation; dependency override rationale is undocumented.
 - No application source, tests, build configuration, workflows, secrets, releases or deployments were changed. No CI/build/test/device execution occurred. Audit remains PARTIAL / NOT COMPLETE.
+
+
+## CI syntax and chat persistence continuation — 28 December 2026
+
+- Verified the Android signing step's direct `secrets.*` use in `if:` conflicts with GitHub's official workflow syntax; documented as SM-CI-01 in DevOps and native platform evidence. No workflow was triggered.
+- Re-read ChatBloc, ObjectBox chat persistence and tests. Documented unguarded `sourcesJson` decoding during history load and weak handler-level test coverage as SM-CHAT-02.
+- Updated the risk register and testing/application-flow reports. No application source, tests, workflows, secrets, releases or deployments were changed.
