@@ -37,3 +37,9 @@ The file named widget_test.dart does not pump or assert a widget; it checks AppC
 
 ## Acceptance threshold
 Define minimum supported phone specs and measurable latency, answer quality, OCR WER, citation accuracy, crash-free sessions, storage footprint and battery/thermal budgets before public launch. Retain test corpus versions and model hashes so results can be reproduced.
+
+## Additional test review — 28 December 2026
+
+- Re-read `test/presentation/bloc/chat/chat_bloc_test.dart` and `test/widget_test.dart`. The ChatBloc suite only checks initial state and event/state class construction; it does not exercise event handlers, ObjectBox persistence, malformed `sourcesJson`, RAG success/failure or export. The file named widget_test.dart does not build a widget; it asserts four constants.
+- `ChatBloc._onLoadHistory` performs unguarded JSON decode/cast of persisted source metadata. Add a regression test for malformed JSON and mixed-validity rows, plus event-handler tests with a controlled persistence/RAG boundary.
+- No tests were executed; these are static coverage findings.
