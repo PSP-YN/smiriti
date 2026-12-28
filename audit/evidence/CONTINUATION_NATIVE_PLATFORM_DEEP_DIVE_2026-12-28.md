@@ -73,3 +73,11 @@ Android workflow builds release APK/AAB regardless of whether a production keyst
 ## Evidence boundary
 
 Static source/configuration review only. No native code compiled, no model loaded, no speech recognition exercised, no Apple privacy submission assessed, no package solver executed, no tests run, no CI workflow triggered, and no release artifact inspected. Audit remains **PARTIAL / NOT COMPLETE**.
+
+
+### SM-CI-01 — Android signing step uses secrets directly in an `if` expression
+**Severity:** High CI reliability blocker | **Status:** CONFIRMED AGAINST OFFICIAL WORKFLOW SYNTAX
+
+`.github/workflows/android.yml` sets the keystore decode step condition to `${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}`. GitHub's official Actions documentation explicitly states that secrets cannot be directly referenced in `if:` conditionals; it recommends mapping the secret to a job-level environment variable and testing the `env` context instead. This means the conditional is invalid under the documented workflow syntax and can prevent the workflow from being accepted/executed as intended. The workflow was not triggered, so no runtime error log was collected. The workflow also has a separate release-signing fallback risk (SM-PLAT-08). See https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets.
+
+**Required:** map the secret into a narrowly scoped environment variable, use `if: env.<name> != ''`, avoid exposing its value, and add a release gate that fails if a production key is missing. Validate through a user-authorized CI run before claiming fixed.
