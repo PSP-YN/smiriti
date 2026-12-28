@@ -121,3 +121,8 @@ All entries are documentation-only audit activity. Application implementation, u
 - Reviewed theme colors and shared UI/animation widgets; created [CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md](./evidence/CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
 - Added static contrast calculations showing multiple source-defined text/color pairs below WCAG AA normal-text threshold, plus animation lifecycle and semantic-control review points. No rendered UI or assistive-technology test was performed.
 - Updated accessibility, risk and progress reports. Audit remains PARTIAL / NOT COMPLETE.
+
+## Dart test-source re-review — 28 December 2026
+
+- Re-read all nine Dart test files. Confirmed the suite is predominantly model/value-object construction, serialization and byte-vector conversion; the embedding test skips assertions if the vocab file is missing; ChatBloc handler behavior and actual widget rendering are not tested.
+- Retained the corrected static inventory of 22 declared tests / 77 assertions. No tests were executed.
