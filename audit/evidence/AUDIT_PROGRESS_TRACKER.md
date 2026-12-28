@@ -124,3 +124,10 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 - Confirmed JNI is a global stub returning canned generation and hard-coded model metadata; file transcription returns placeholder text; Android generic speech recognizer does not guarantee on-device recognition; iOS RunnerTests is empty; privacy manifest requires data-flow reconciliation; dependency override rationale is absent.
 - Android workflow builds and uploads release artifacts while app Gradle can fall back to debug signing if release credentials are absent. No workflow was triggered and no build/test was run.
 - Source coverage is broader, but remaining non-audit files still require explicit classification/review; dynamic tests, device/network/privacy/security checks and market validation remain outstanding. Audit status remains PARTIAL / NOT COMPLETE.
+
+
+## CI syntax and chat-state review — 28 December 2026
+
+- Cross-checked the Android workflow's direct secret reference in a step-level `if:` against GitHub's official workflow syntax. GitHub explicitly prohibits direct `secrets` references in `if:`; documented as **SM-CI-01**. No workflow was triggered.
+- Re-read ChatBloc event/state handlers, ObjectBox chat storage and related tests. Added **SM-CHAT-02**: malformed persisted `sourcesJson` can throw during history load; test coverage does not exercise handlers or corrupt persistence.
+- The current static pass still does not replace a Flutter test run, Android/iOS build, device test or runtime verification. Audit remains PARTIAL / NOT COMPLETE.
