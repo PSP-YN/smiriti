@@ -79,3 +79,12 @@ See [native platform deep-dive evidence](./evidence/CONTINUATION_NATIVE_PLATFORM
 | SM-R36 | Chat history loader decodes stored source JSON without a guarded parse path; malformed persisted JSON can abort history loading | Plausible from code; corruption not reproduced | Medium reliability | P2 | Validate/parse each row defensively, preserve recoverable messages, report corrupt rows and add malformed-persistence tests. |
 
 Official CI syntax reference: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets.
+
+## Accessibility and theme risks — 28 December 2026
+
+| ID | Risk | Likelihood | Impact | Priority | Mitigation |
+|---|---|---|---|---|---|
+| SM-R37 | Several source-defined light/dark theme text combinations fall below WCAG AA normal-text contrast thresholds | Certain for listed color-token pairs; rendered coverage not established | Medium accessibility | P1 | Adjust foreground tokens and verify all rendered states against WCAG 2.2 SC 1.4.3. |
+| SM-R38 | Shared animation/button widgets may restart delays or lack explicit semantics/reduced-motion handling | Source-observed; runtime impact unverified | Medium accessibility/usability | P2 | Use lifecycle-safe animation controllers, semantic button controls and reduced-motion support; test with TalkBack/VoiceOver. |
+
+See [theme/accessibility evidence](./evidence/CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
