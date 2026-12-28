@@ -37,3 +37,9 @@ The following criteria are proposed release gates. None are claimed as passed.
 ## Status
 
 All criteria remain OPEN or UNVERIFIED until execution evidence is recorded.
+
+## Accessibility acceptance gate — 28 December 2026
+
+- Verify all normal text, placeholders and interactive text against WCAG 2.2 SC 1.4.3 (minimum 4.5:1; qualifying large text 3:1) in both themes and all interaction states.
+- Validate semantic roles/labels, focus order, TalkBack/VoiceOver, 200% text scaling and reduced-motion behavior on supported devices.
+- Current source-token calculations show contrast failures; acceptance remains NOT MET until corrected and retested. Evidence: [theme/accessibility review](./evidence/CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
