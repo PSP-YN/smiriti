@@ -131,3 +131,9 @@ See the two continuation reports and linked security, privacy, AI, DevOps, featu
 - Cross-checked the Android workflow's direct secret reference in a step-level `if:` against GitHub's official workflow syntax. GitHub explicitly prohibits direct `secrets` references in `if:`; documented as **SM-CI-01**. No workflow was triggered.
 - Re-read ChatBloc event/state handlers, ObjectBox chat storage and related tests. Added **SM-CHAT-02**: malformed persisted `sourcesJson` can throw during history load; test coverage does not exercise handlers or corrupt persistence.
 - The current static pass still does not replace a Flutter test run, Android/iOS build, device test or runtime verification. Audit remains PARTIAL / NOT COMPLETE.
+
+## Theme and accessibility continuation — 28 December 2026
+
+- Re-read theme tokens, animation utilities and shared chat/document/empty/loading widgets. Calculated contrast ratios for source-defined combinations; added SM-UX-01 and [CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md](./CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
+- Identified multiple color-token pairs below WCAG AA normal-text contrast (including light primary gold 2.17:1 and dark input hint 3.40:1). These are static token calculations, not a rendered-screen or full WCAG assessment.
+- Documented animation lifecycle and semantic-control review points. No screenshot, screen reader, text scaling, device or automated accessibility test was performed.
