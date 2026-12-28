@@ -95,3 +95,10 @@ Detailed evidence and remediation gates: [CONTINUATION_PRODUCT_FLOW_REVIEW_2026-
 - `DocumentLocalDataSource.saveDocumentChunks` is an empty method; indexing bypasses it through RAGOrchestrator, weakening the datasource/repository contract.
 
 Detailed evidence: [product-flow continuation](./evidence/CONTINUATION_PRODUCT_FLOW_REVIEW_2026-12-28.md).
+
+
+## Chat persistence and BLoC continuation — 28 December 2026
+
+- **SM-CHAT-02 (Medium / resilience):** `ChatBloc._onLoadHistory` decodes each persisted `sourcesJson` with `jsonDecode` and casts the result without a local error boundary. A malformed row or schema mismatch can throw out of the event handler and prevent the history load from emitting a usable state. This is a source-derived failure path; no corrupted database was created and no runtime failure was reproduced.
+- The `ChatBloc` tests cover only initial state and event/state class construction; they do not execute history loading, message sending, persistence, export, malformed JSON or failure recovery. `widget_test.dart` only asserts constants and does not pump a widget.
+- Recommended: defensive per-row decoding, typed source schema validation, recoverable diagnostics and tests using malformed persisted source payloads.
