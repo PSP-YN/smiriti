@@ -55,3 +55,9 @@ These references support the release-signing recommendation only. They do not es
 
 - GitHub Docs, [Workflow syntax — Example: Using secrets](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets): secrets cannot be directly referenced in `if:` conditionals; map them to an environment variable and reference `env` in the condition.
 - Applied to `.github/workflows/android.yml` step condition using `secrets.ANDROID_KEYSTORE_BASE64`; recorded as SM-CI-01. No workflow execution was performed.
+
+
+## Accessibility contrast — 28 December 2026
+
+- W3C WAI, [Understanding WCAG 2.2 Success Criterion 1.4.3 — Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum): normal text requires at least 4.5:1; qualifying large text requires at least 3:1.
+- Applied to source-defined theme token combinations in [CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md](./CONTINUATION_THEME_ACCESSIBILITY_REVIEW_2026-12-28.md).
