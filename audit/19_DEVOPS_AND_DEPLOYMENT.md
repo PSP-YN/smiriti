@@ -45,3 +45,11 @@ CI configuration exists; CI execution, build reproducibility, signing, artifact 
 - Android release build config explicitly falls back to the debug signing config when release signing is absent. Treat this as a release blocker and make the release build fail closed.
 
 See [online platform review](./evidence/CONTINUATION_PLATFORM_REVIEW_2026-12-28.md) and [official Android signing guidance](https://developer.android.com/studio/publish/app-signing).
+
+
+## Android workflow conditional defect — 28 December 2026
+
+- **SM-CI-01 (High):** `.github/workflows/android.yml` references `secrets.ANDROID_KEYSTORE_BASE64` directly in a step-level `if:` expression. GitHub's official Actions workflow syntax documentation says secrets cannot be directly referenced in `if:` conditionals; map the secret to an environment variable and test `env` instead. This is a confirmed static configuration defect; no workflow was triggered to collect a runtime failure log.
+- This is independent of the existing debug-signing fallback: even if the conditional were corrected, release packaging must fail closed without a production signing key and verify the certificate fingerprint.
+- Official reference: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#example-using-secrets.
+- No workflow or repository setting was changed.
